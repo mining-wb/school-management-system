@@ -133,6 +133,25 @@
 			.navs li a:hover {
 				background: var(--accent-color);
 				color: #fff;
+				box-shadow: inset 0 0 10px rgba(255,255,255,0.2);
+			}
+
+			.navs li.current::after {
+				content: '';
+				position: absolute;
+				bottom: 0;
+				left: 50%;
+				transform: translateX(-50%);
+				width: 60%;
+				height: 3px;
+				background: #fff;
+				border-radius: 2px;
+				box-shadow: 0 0 8px rgba(255,255,255,0.6);
+			}
+
+			.navs li.current i {
+				color: #fff;
+				text-shadow: 0 0 8px rgba(255,255,255,0.6);
 			}
 
 			.navs li i {
@@ -248,28 +267,28 @@
 				<div class="navs">
 					<div class="list">
 						<ul>
-							<li class="current">
+							<li :class="{ current: isCurrentPage('home') }">
 								<a href="javascript:void(0)" @click="navPage('./pages/home/home.html')">
 									<i class="layui-icon layui-icon-home"></i>首页
 								</a>
 							</li>
-							<li v-for="(item,index) in indexNav" :key="index">
+							<li v-for="(item,index) in indexNav" :key="index" :class="{ current: isCurrentPage(item.name) }">
 								<a href="javascript:void(0)" @click="navPage(item.url)">
 									<i class="layui-icon" :class="iconArr[index]"></i>{{item.name}}
 								</a>
 							</li>
-							<li>
+							<li :class="{ current: isCurrentPage('center') }">
 								<a href="javascript:void(0)" @click="centerPage()">
 									<i class="layui-icon layui-icon-user"></i>个人中心
 								</a>
 							</li>
-							<li>
+							<li :class="{ current: isCurrentPage('news') }">
 								<a href="javascript:void(0)" @click="navPage('./pages/news/list.html')">
 									<i class="layui-icon layui-icon-notice"></i>平台咨讯
 								</a>
 							</li>
-							<li>
-								<a href="" @click="navPage('./pages/resource/index.html')">
+							<li :class="{ current: isCurrentPage('resource') }">
+								<a href="javascript:void(0)" @click="navPage('./pages/resource/index.html')">
 									<i class="layui-icon layui-icon-star"></i>资源中心
 								</a>
 							</li>
@@ -303,18 +322,23 @@
 		<!-- 脚本加载 -->
 		<script>
 				var vue = new Vue({
-					el: '#header',
+					el: '#app',
 					data: {
 						iconArr: ['layui-icon-read','layui-icon-form','layui-icon-app','layui-icon-file','layui-icon-note','layui-icon-edit','layui-icon-tabs','layui-icon-app','layui-icon-file','layui-icon-read','layui-icon-form','layui-icon-app'],
 						indexNav: window.indexNav,
 						cartFlag: window.cartFlag,
 						adminurl: window.adminurl,
 						chatFlag: window.chatFlag,
-						projectName: window.projectName
+						projectName: window.projectName,
+						currentPage: 'home' // 当前页面状态
 					},
 					methods: {
 						navPage(url) {
 							document.getElementById('iframe').src = url;
+							// 根据URL更新当前页面状态
+							this.updateCurrentPage(url);
+							// 强制更新Vue实例
+							this.$forceUpdate();
 						},
 						centerPage() {
 							let token = localStorage.getItem('Token');
@@ -324,12 +348,47 @@
 							}
 							let centerUrl = './pages/' + localStorage.getItem('userTable') + '/center.html';
 							document.getElementById('iframe').src = centerUrl;
+							this.currentPage = 'center';
 						},
-					isAuth(tableName, key) {
-						return window.isAuth(tableName, key);
+						isAuth(tableName, key) {
+							return window.isAuth(tableName, key);
+						},
+						updateCurrentPage(url) {
+							// 根据URL判断当前页面
+							console.log('更新页面状态，URL:', url);
+							if (url.includes('home.html')) {
+								this.currentPage = 'home';
+							} else if (url.includes('resource')) {
+								this.currentPage = 'resource';
+							} else if (url.includes('news')) {
+								this.currentPage = 'news';
+							} else if (url.includes('kechengxinxi')) {
+								this.currentPage = '课程信息';
+							} else if (url.includes('kechengzuoye')) {
+								this.currentPage = '课程作业';
+							} else if (url.includes('exampaper')) {
+								this.currentPage = '试卷列表';
+							} else if (url.includes('center.html')) {
+								this.currentPage = 'center';
+							} else {
+								this.currentPage = 'other';
+							}
+							console.log('当前页面状态:', this.currentPage);
+						},
+						isCurrentPage(page) {
+							console.log('检查页面状态:', page, '当前状态:', this.currentPage, '结果:', this.currentPage === page);
+							return this.currentPage === page;
 						}
+					},
+					mounted() {
+						// 监听iframe加载完成事件
+						const iframe = document.getElementById('iframe');
+						iframe.addEventListener('load', () => {
+							const src = iframe.src;
+							this.updateCurrentPage(src);
+						});
 					}
-			});
+				});
 
 			var vue2 = new Vue({
 				el: '#tabbar'
