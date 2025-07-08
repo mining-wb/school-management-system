@@ -1,0 +1,98 @@
+# Tomcat
+server:
+    tomcat:
+        uri-encoding: UTF-8
+    port: 8080
+    servlet:
+        context-path: /management-system
+
+spring:
+    datasource:
+        driver-class-name: com.mysql.cj.jdbc.Driver
+        url: jdbc:mysql://localhost:3306/management-system?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&useSSL=false
+        username: root
+        password: 123456    # 请根据您的MySQL实际密码修改
+        hikari:
+            connection-timeout: 30000
+            minimum-idle: 5
+            maximum-pool-size: 20
+            auto-commit: true
+            idle-timeout: 600000
+            pool-name: DataSourceHikariCP
+            max-lifetime: 1800000
+            connection-test-query: SELECT 1
+
+    redis:
+        # Redis数据库索引（默认为0）
+        database: 0
+        # Redis服务器地址
+        host: 127.0.0.1
+        # Redis服务器连接端口
+        port: 6379
+        # Redis服务器连接密码（默认为空）
+        password: 
+        # 连接超时时间（毫秒）
+        timeout: 6000
+        # 连接池配置
+        lettuce:
+            pool:
+                # 连接池最大连接数
+                max-active: 8
+                # 连接池最大阻塞等待时间（使用负值表示没有限制）
+                max-wait: -1
+                # 连接池中的最大空闲连接
+                max-idle: 8
+                # 连接池中的最小空闲连接
+                min-idle: 0
+
+#        driverClassName: com.microsoft.sqlserver.jdbc.SQLServerDriver
+#        url: jdbc:sqlserver://127.0.0.1:1433;DatabaseName=management-system
+#        username: sa
+#        password: 123456
+
+    resources:
+      static-locations: 
+        - classpath:/static/
+        - classpath:/front/front/
+        - classpath:/admin/admin/
+        - classpath:/admin/static/
+    mvc:
+      static-path-pattern: /**
+    servlet:
+      multipart:
+        max-file-size: 100MB
+        max-request-size: 100MB
+
+upload:
+  path: ./upload/  # 文件上传路径
+  mapping: /upload/  # 文件访问映射路径
+
+#mybatis
+mybatis-plus:
+  mapper-locations: classpath*:mapper/*.xml
+  #实体扫描，多个package用逗号或者分号分隔
+  typeAliasesPackage: com.entity
+  global-config:
+    #主键类型  0:"数据库ID自增", 1:"用户输入ID",2:"全局唯一ID (数字类型唯一ID)", 3:"全局唯一ID UUID";
+    id-type: 1
+    #字段策略 0:"忽略判断",1:"非 NULL 判断"),2:"非空判断"
+    field-strategy: 2
+    #驼峰下划线转换
+    db-column-underline: true
+    #刷新mapper 调试神器
+    refresh-mapper: true
+    #逻辑删除配置
+    logic-delete-value: 1
+    logic-not-delete-value: 0
+    #自定义SQL注入器
+    sql-injector: com.baomidou.mybatisplus.mapper.LogicSqlInjector
+    db-config:
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+  configuration:
+    map-underscore-to-camel-case: true
+    cache-enabled: false
+    call-setters-on-nulls: true
+    #springboot 项目mybatis plus 设置 jdbcTypeForNull (oracle数据库需配置JdbcType.NULL, 默认是Other)
+    jdbc-type-for-null: 'null'
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl

@@ -1,0 +1,189 @@
+.form-content {
+background: #ffffff;
+padding: 10px 10px 0 10px;
+}
+.table-content {
+background: #ffffff;
+padding: 0 10px;
+}
+.pagination-content {
+margin-top: 10px;
+padding-bottom: 10px;
+text-align: right;
+}
+.detail-form-content{
+background: #ffffff;
+padding: 10px;
+.el-input{
+    min-width: 200px;
+    max-width: 600px;
+}
+}
+.bg {
+position: absolute;
+top: 0;
+left: 0;
+height: 100%;
+}
+.login-form {
+position: absolute;
+top: 0;
+right: 0;
+width: 350px;
+height: 100%;
+background: #ffffff;
+padding: 0 60px;
+font-size: 18px;
+font-weight: bold;
+}
+.h1 {
+margin-top: 80px;
+font-size: 20px;
+font-weight: bold;
+}
+.btn-login {
+margin-top: 50px;
+width: 100%;
+}
+
+/* 全局样式定义 */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--color-background);
+}
+
+/* 卡片样式优化 */
+.el-card {
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  margin-bottom: 20px;
+  border: none;
+  box-shadow: 0 2px 12px 0 rgba(0,0,0,0.1);
+  
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  }
+}
+
+/* 按钮样式优化 */
+.el-button {
+  border-radius: 4px;
+  transition: all 0.3s ease;
+  
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+  
+  &--primary {
+    background: linear-gradient(45deg, #409EFF, #36D1DC);
+    border: none;
+    
+    &:hover {
+      background: linear-gradient(45deg, #36D1DC, #409EFF);
+    }
+  }
+}
+
+/* 表单样式优化 */
+.el-form-item {
+  margin-bottom: 22px;
+  
+  .el-input__inner {
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    
+    &:focus {
+      border-color: #409EFF;
+      box-shadow: 0 0 0 2px rgba(64,158,255,0.2);
+    }
+  }
+}
+
+/* 表格样式优化 */
+.el-table {
+  border-radius: 8px;
+  overflow: hidden;
+  
+  th {
+    background-color: #f5f7fa;
+    color: #606266;
+    font-weight: 600;
+  }
+  
+  td {
+    padding: 12px 0;
+  }
+  
+  tr {
+    transition: all 0.3s ease;
+    
+    &:hover {
+      background-color: #f5f7fa;
+    }
+  }
+}
+
+/* 导航菜单样式优化 */
+.el-menu {
+  border: none;
+  
+  .el-menu-item {
+    height: 50px;
+    line-height: 50px;
+    
+    &:hover {
+      background: linear-gradient(90deg, rgba(64,158,255,0.1), transparent);
+    }
+    
+    &.is-active {
+      background: linear-gradient(90deg, rgba(64,158,255,0.2), transparent);
+      border-right: 3px solid #409EFF;
+    }
+  }
+}
+
+/* 动画效果 */
+.fade-enter-active, .fade-leave-active {
+  transition: opacity 0.5s ease;
+}
+
+.fade-enter, .fade-leave-to {
+  opacity: 0;
+}
+
+/* 响应式布局优化 */
+@media screen and (max-width: 768px) {
+  .el-card {
+    margin: 10px;
+  }
+  
+  .el-form-item {
+    margin-bottom: 15px;
+  }
+}
+
+/* 滚动条美化 */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 3px;
+  
+  &:hover {
+    background: #a8a8a8;
+  }
+}

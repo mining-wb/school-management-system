@@ -1,0 +1,461 @@
+<!-- 个人中心 -->
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+		<title>个人中心</title>
+		<link rel="stylesheet" href="../../layui/css/layui.css">
+		<!-- 样式 -->
+		<link rel="stylesheet" href="../../css/style.css" />
+		<!-- 主题（主要颜色设置） -->
+		<link rel="stylesheet" href="../../css/theme.css" />
+		<!-- 通用的css -->
+		<link rel="stylesheet" href="../../css/common.css" />
+		<style>
+			/* 全局样式 */
+			html, body {
+				margin: 0;
+				padding: 0;
+				background-color: #f5f5f5;
+			}
+
+			.center-container {
+				max-width: 1200px;
+				margin: 20px auto;
+				display: flex;
+				gap: 20px;
+				padding: 0 20px;
+			}
+
+			/* 左侧菜单 */
+			.left-container {
+				width: 250px;
+				background: #fff;
+				border-radius: 8px;
+				box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+				padding: 20px 0;
+			}
+
+			.left-container .layui-nav {
+				background: none;
+				padding: 0;
+			}
+
+			.left-container .layui-nav-item {
+				margin: 5px 10px;
+				border-radius: 6px;
+				overflow: hidden;
+			}
+
+			.left-container .layui-nav-item a {
+				color: #333;
+				font-size: 15px;
+				padding: 15px 20px;
+				transition: all 0.3s;
+			}
+
+			.left-container .layui-nav-item a:hover {
+				background: #ecf5ff;
+				color: #409EFF;
+			}
+
+			.left-container .layui-nav-item.layui-this a {
+				background: #409EFF;
+				color: #fff;
+			}
+
+			/* 右侧内容 */
+			.right-container {
+				flex: 1;
+				background: #fff;
+				border-radius: 8px;
+				box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+				padding: 30px;
+			}
+
+			/* 表单样式 */
+			.layui-form-item {
+				margin-bottom: 25px;
+				background: #fff;
+				border-radius: 8px;
+				padding: 20px;
+				box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+				transition: all 0.3s;
+			}
+
+			.layui-form-item:hover {
+				box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+			}
+
+			.layui-form-label {
+				width: 120px;
+				font-size: 15px;
+				color: #333;
+				font-weight: 500;
+			}
+
+			.layui-input-block {
+				margin-left: 150px;
+			}
+
+			.layui-input, .layui-select {
+				height: 40px;
+				line-height: 40px;
+				border: 1px solid #dcdfe6;
+				border-radius: 4px;
+				padding: 0 15px;
+				transition: all 0.3s;
+			}
+
+			.layui-input:focus, .layui-select:focus {
+				border-color: #409EFF;
+				box-shadow: 0 0 0 2px rgba(64,158,255,0.2);
+			}
+
+			/* 头像上传 */
+			.layui-upload {
+				text-align: center;
+			}
+
+			.layui-upload-img {
+				width: 120px;
+				height: 120px;
+				border-radius: 60px;
+				object-fit: cover;
+				margin-bottom: 10px;
+				border: 2px solid #eee;
+			}
+
+			/* 按钮样式 */
+			.layui-btn {
+				height: 40px;
+				line-height: 40px;
+				padding: 0 25px;
+				font-size: 14px;
+				border-radius: 4px;
+				background-color: #409EFF;
+				transition: all 0.3s;
+			}
+
+			.layui-btn:hover {
+				opacity: 0.8;
+				transform: translateY(-1px);
+			}
+
+			/* 响应式布局 */
+			@media screen and (max-width: 768px) {
+				.center-container {
+					flex-direction: column;
+					padding: 10px;
+				}
+
+				.left-container {
+					width: 100%;
+					margin-bottom: 20px;
+				}
+
+				.right-container {
+					padding: 20px;
+				}
+
+				.layui-form-label {
+					width: 100px;
+				}
+
+				.layui-input-block {
+					margin-left: 130px;
+				}
+			}
+		</style>
+	</head>
+	<body>
+
+		<div id="app">
+			<!-- 轮播图 -->
+			<div class="layui-carousel" id="swiper">
+				<div carousel-item>
+					<div v-for="(item,index) in swiperList" :key="index">
+						<img style="width: 100%;height: 100%;object-fit:cover;" :src="item.img" />
+					</div>
+				</div>
+			</div>
+
+			<!-- 标题 -->
+			<div class="index-title">
+				<span>USER CENTER</span>
+				<span>个人中心</span>
+			</div>
+
+			<div class="center-container">
+				<!-- 左侧菜单 -->
+				<div class="left-container">
+					<ul class="layui-nav layui-nav-tree">
+						<li class="layui-nav-item layui-this">
+							<a href="javascript:void(0)">个人信息</a>
+						</li>
+						<li class="layui-nav-item">
+							<a href="javascript:void(0)" @click="jump('../storeup/list.html')">我的收藏</a>
+						</li>
+						<li class="layui-nav-item">
+							<a href="javascript:void(0)" @click="jump('../examrecord/list.html')">考试记录</a>
+						</li>
+						<li class="layui-nav-item">
+							<a href="javascript:void(0)" @click="jump('../examfailrecord/list.html')">错题本</a>
+						</li>
+					</ul>
+				</div>
+
+				<!-- 右侧内容 -->
+				<div class="right-container">
+					<form class="layui-form" lay-filter="myForm">
+						<input type="hidden" name="id" id="id" />
+						
+						<div class="layui-form-item">
+							<label class="layui-form-label">学号</label>
+							<div class="layui-input-block">
+								<input type="text" name="xuehao" id="xuehao" placeholder="学号" autocomplete="off" class="layui-input" readonly>
+							</div>
+						</div>
+
+						<div class="layui-form-item">
+							<label class="layui-form-label">密码</label>
+							<div class="layui-input-block">
+								<input type="password" name="mima" id="mima" placeholder="密码" autocomplete="off" class="layui-input">
+							</div>
+						</div>
+
+						<div class="layui-form-item">
+							<label class="layui-form-label">学生姓名</label>
+							<div class="layui-input-block">
+								<input type="text" name="xueshengxingming" id="xueshengxingming" placeholder="学生姓名" autocomplete="off" class="layui-input">
+							</div>
+						</div>
+
+						<div class="layui-form-item">
+							<label class="layui-form-label">性别</label>
+							<div class="layui-input-block">
+								<select name="xingbie" id="xingbie" lay-verify="required">
+									<option value="">请选择</option>
+									<option v-for="(item,index) in xingbie" v-bind:key="index" :value="item">{{item}}</option>
+								</select>
+							</div>
+						</div>
+
+						<div class="layui-form-item">
+							<label class="layui-form-label">头像</label>
+							<div class="layui-input-block">
+								<div class="layui-upload">
+									<img id="touxiangImg" style="width: 120px;height: 120px;border-radius: 50%;margin-bottom: 10px;" :src="touxiang?touxiang:'../../img/avator.png'">
+									<input type="hidden" id="touxiang" name="touxiang" />
+									<button type="button" class="layui-btn" id="touxiangUpload">
+										<i class="layui-icon">&#xe67c;</i>上传图片
+									</button>
+								</div>
+							</div>
+						</div>
+
+						<div class="layui-form-item">
+							<label class="layui-form-label">手机</label>
+							<div class="layui-input-block">
+								<input type="text" name="shouji" id="shouji" placeholder="手机" autocomplete="off" class="layui-input">
+							</div>
+						</div>
+
+						<div class="layui-form-item">
+							<label class="layui-form-label">班级</label>
+							<div class="layui-input-block">
+								<input type="text" name="banji" id="banji" placeholder="班级" autocomplete="off" class="layui-input">
+							</div>
+						</div>
+
+						<div class="layui-form-item">
+							<label class="layui-form-label">邮箱</label>
+							<div class="layui-input-block">
+								<input type="text" name="youxiang" id="youxiang" placeholder="邮箱" autocomplete="off" class="layui-input">
+							</div>
+						</div>
+
+						<div class="layui-form-item">
+							<div class="layui-input-block">
+								<button class="layui-btn" lay-submit lay-filter="*">更新信息</button>
+							</div>
+						</div>
+					</form>
+				</div>
+			</div>
+
+		</div>
+
+		<!-- layui -->
+		<script src="../../layui/layui.js"></script>
+		<!-- vue -->
+		<script src="../../js/vue.js"></script>
+		<!-- 组件配置信息 -->
+		<script src="../../js/config.js"></script>
+		<!-- 扩展插件配置信息 -->
+		<script src="../../modules/config.js"></script>
+		<!-- 工具方法 -->
+		<script src="../../js/utils.js"></script>
+		<!-- 校验格式工具类 -->
+		<script src="../../js/validate.js"></script>
+
+		<script>
+			var vue = new Vue({
+				el: '#app',
+				data: {
+					// 轮播图
+					swiperList: [{
+						img: '../../img/banner.jpg'
+					}],
+					centerMenu: [{
+						name: "个人信息",
+						url: './pages/xuesheng/center.html'
+					}, {
+						name: "我的收藏",
+						url: './pages/storeup/list.html'
+					}, {
+						name: "考试记录",
+						url: './pages/examrecord/list.html'
+					}, {
+						name: "错题本",
+						url: './pages/examfailrecord/list.html'
+					}],
+					touxiang: '',
+					xuehao: '',
+					mima: '',
+					xingming: '',
+					xingbie: '',
+					shouji: '',
+					userid: '',
+					layuiForm: null
+				},
+				methods: {
+					jump(url) {
+						jump(url)
+					}
+				},
+				mounted: function() {
+					var that = this;
+					
+					// 初始化layui
+					layui.use(['layer', 'element', 'carousel', 'http', 'jquery', 'form', 'upload', 'laydate'], function() {
+						var layer = layui.layer;
+						var element = layui.element;
+						var carousel = layui.carousel;
+						var http = layui.http;
+						var jquery = layui.jquery;
+						var form = layui.form;
+						var upload = layui.upload;
+						var laydate = layui.laydate;
+						
+						that.layuiForm = form;
+						
+						// 获取个人信息
+						let table = localStorage.getItem("userTable");
+						if(!table) {
+							window.location.href = '../login/login.html';
+							return;
+						}
+						let id = localStorage.getItem("userid");
+						if(!id) {
+							window.location.href = '../login/login.html';
+							return;
+						}
+						http.request(`${table}/info/${id}`, 'get', {}, function(res) {
+							if(res.code == 0) {
+								that.touxiang = res.data.touxiang;
+								that.xuehao = res.data.xuehao;
+								that.mima = res.data.mima;
+								that.xingming = res.data.xingming;
+								that.xingbie = res.data.xingbie;
+								that.shouji = res.data.shouji;
+								that.userid = res.data.id;
+								
+								// 设置表单值
+								jquery("#xuehao").val(res.data.xuehao);
+								jquery("#mima").val(res.data.mima);
+								jquery("#xueshengxingming").val(res.data.xueshengxingming);
+								jquery("#xingbie").val(res.data.xingbie);
+								jquery("#shouji").val(res.data.shouji);
+								jquery("#banji").val(res.data.banji);
+								jquery("#youxiang").val(res.data.youxiang);
+								jquery("#touxiang").val(res.data.touxiang);
+								if(res.data.touxiang) {
+									jquery("#touxiangImg").attr("src", res.data.touxiang);
+								}
+								
+								// 更新表单渲染
+								form.render();
+							}
+						});
+						
+						// 性别选项
+						that.xingbie = '男,女'.split(',');
+						
+						// 上传图片
+						var touxiangUpload = upload.render({
+							//绑定元素
+							elem: '#touxiangUpload',
+							//上传接口
+							url: http.baseurl + 'file/upload',
+							// 请求头
+							headers: {
+								Token: localStorage.getItem('Token')
+							},
+							// 允许上传时校验的文件类型
+							accept: 'images',
+							before: function() {
+								//loading层
+								var index = layer.load(1, {
+									shade: [0.1, '#fff'] //0.1透明度的白色背景
+								});
+							},
+							// 上传成功
+							done: function(res) {
+								console.log(res);
+								layer.closeAll();
+								if (res.code == 0) {
+									layer.msg("上传成功", {
+										time: 2000,
+										icon: 6
+									})
+									var url = http.baseurl + 'upload/' + res.file;
+									jquery('#touxiang').val(url);
+									jquery('#touxiangImg').attr('src', url)
+								} else {
+									layer.msg(res.msg, {
+										time: 2000,
+										icon: 5
+									})
+								}
+							},
+							//请求异常回调
+							error: function() {
+								layer.closeAll();
+								layer.msg("请求接口异常", {
+									time: 2000,
+									icon: 5
+								})
+							}
+						});
+						
+						// 提交表单
+						form.on('submit(*)', function(data) {
+							data = data.field;
+							http.requestJson(table + '/update', 'post', data, function(res) {
+								layer.msg('修改成功', {
+									time: 2000,
+									icon: 6
+								}, function() {
+									window.location.reload();
+								});
+							});
+							return false
+						});
+					});
+				}
+			})
+		</script>
+	</body>
+</html>
