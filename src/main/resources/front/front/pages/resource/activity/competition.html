@@ -1,0 +1,534 @@
+<!-- 学术竞赛 -->
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+		<title>学术竞赛</title>
+		<link rel="stylesheet" href="../../../layui/css/layui.css">
+		<!-- 样式 -->
+		<link rel="stylesheet" href="../../../css/style.css" />
+		<!-- 主题（主要颜色设置） -->
+		<link rel="stylesheet" href="../../../css/theme.css" />
+		<!-- 通用的css -->
+		<link rel="stylesheet" href="../../../css/common.css" />
+		<style>
+			.competition-container {
+				max-width: 1200px;
+				margin: 20px auto;
+				padding: 0 20px;
+			}
+			
+			.competition-header {
+				background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+				color: white;
+				padding: 40px;
+				border-radius: 12px;
+				text-align: center;
+				margin-bottom: 30px;
+			}
+			
+			.competition-header h2 {
+				margin: 0 0 10px 0;
+				font-size: 32px;
+				font-weight: 600;
+			}
+			
+			.competition-header p {
+				margin: 0;
+				font-size: 16px;
+				opacity: 0.9;
+			}
+			
+			.competition-grid {
+				display: grid;
+				grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+				gap: 25px;
+				margin-top: 30px;
+			}
+			
+			.competition-card {
+				background: #fff;
+				border-radius: 12px;
+				box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+				overflow: hidden;
+				transition: all 0.3s ease;
+			}
+			
+			.competition-card:hover {
+				transform: translateY(-5px);
+				box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+			}
+			
+			.competition-card-image {
+				height: 200px;
+				background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				color: white;
+				font-size: 48px;
+				position: relative;
+			}
+			
+			.competition-status {
+				position: absolute;
+				top: 15px;
+				right: 15px;
+				padding: 5px 15px;
+				border-radius: 20px;
+				font-size: 12px;
+				font-weight: bold;
+			}
+			
+			.status-active {
+				background: #52c41a;
+				color: white;
+			}
+			
+			.status-upcoming {
+				background: #faad14;
+				color: white;
+			}
+			
+			.status-ended {
+				background: #d9d9d9;
+				color: #666;
+			}
+			
+			.competition-card-content {
+				padding: 25px;
+			}
+			
+			.competition-card-title {
+				font-size: 20px;
+				font-weight: 600;
+				margin-bottom: 10px;
+				color: #333;
+			}
+			
+			.competition-card-desc {
+				color: #666;
+				margin-bottom: 20px;
+				line-height: 1.6;
+			}
+			
+			.competition-info {
+				display: grid;
+				grid-template-columns: repeat(2, 1fr);
+				gap: 15px;
+				margin-bottom: 20px;
+			}
+			
+			.info-item {
+				display: flex;
+				align-items: center;
+				font-size: 14px;
+				color: #555;
+			}
+			
+			.info-item i {
+				margin-right: 8px;
+				color: #667eea;
+				font-size: 16px;
+			}
+			
+			.competition-card-stats {
+				display: flex;
+				justify-content: space-between;
+				margin-bottom: 20px;
+				padding: 15px;
+				background: #f8f9fa;
+				border-radius: 8px;
+			}
+			
+			.stat-item {
+				text-align: center;
+			}
+			
+			.stat-number {
+				font-size: 18px;
+				font-weight: bold;
+				color: #667eea;
+			}
+			
+			.stat-label {
+				font-size: 12px;
+				color: #666;
+				margin-top: 5px;
+			}
+			
+			.competition-card-actions {
+				display: flex;
+				gap: 10px;
+			}
+			
+			.layui-btn {
+				flex: 1;
+				text-align: center;
+			}
+			
+			.back-btn {
+				position: fixed;
+				top: 20px;
+				left: 20px;
+				z-index: 1000;
+				background: rgba(0,0,0,0.7);
+				color: white;
+				border: none;
+				padding: 10px 20px;
+				border-radius: 25px;
+				cursor: pointer;
+				transition: all 0.3s ease;
+			}
+			
+			.back-btn:hover {
+				background: rgba(0,0,0,0.9);
+			}
+		</style>
+	</head>
+	<body>
+		<div id="app">
+			<!-- 返回按钮 -->
+			<button class="back-btn" @click="goBack">
+				<i class="layui-icon layui-icon-left"></i> 返回活动管理
+			</button>
+			
+			<!-- 轮播图 -->
+			<div class="layui-carousel" id="swiper" :style='{"boxShadow":"3px 0 6px","margin":"0 auto","borderColor":"rgba(0,0,0,.3)","borderRadius":"00px","borderWidth":"0","width":"100%","borderStyle":"solid"}'>
+			  <div carousel-item id="swiper-item">
+				<div v-for="(item,index) in swiperList" :key="index">
+					<img style="width: 100%;height: 100%;object-fit:cover;" :src="item.img" />
+				</div>
+			  </div>
+			</div>
+			<!-- 轮播图 -->
+			
+			<!-- 标题 -->
+			<div class="index-title" :style='{"padding":"10px","boxShadow":"0 0 6px","margin":"10px auto","borderColor":"rgba(0,0,0,.3)","backgroundColor":"rgba(117, 138, 153, 1)","color":"rgba(226, 156, 69, 1)","borderRadius":"4px","borderWidth":"0","fontSize":"28px","borderStyle":"solid","height":"100px"}'>
+			  <span>COMPETITION / LIST</span><span>学术竞赛</span>
+			</div>
+			<!-- 标题 -->
+
+			<!-- 学术竞赛内容 -->
+			<div class="competition-container">
+				<!-- 欢迎横幅 -->
+				<div class="competition-header">
+					<h2>学术竞赛</h2>
+					<p>参与各类学术竞赛，展示专业技能，获得荣誉证书和丰厚奖励</p>
+				</div>
+				
+				<!-- 竞赛卡片网格 -->
+				<div class="competition-grid">
+					<!-- 程序设计竞赛 -->
+					<div class="competition-card">
+						<div class="competition-card-image">
+							<i class="layui-icon layui-icon-code-circle"></i>
+							<div class="competition-status status-active">进行中</div>
+						</div>
+						<div class="competition-card-content">
+							<div class="competition-card-title">程序设计竞赛</div>
+							<div class="competition-card-desc">
+								全国大学生程序设计竞赛，考验算法思维和编程能力，为IT行业培养优秀人才。
+							</div>
+							<div class="competition-info">
+								<div class="info-item">
+									<i class="layui-icon layui-icon-time"></i>
+									<span>2025年3月15日-4月15日</span>
+								</div>
+								<div class="info-item">
+									<i class="layui-icon layui-icon-location"></i>
+									<span>线上+线下</span>
+								</div>
+								<div class="info-item">
+									<i class="layui-icon layui-icon-user"></i>
+									<span>个人/团队</span>
+								</div>
+								<div class="info-item">
+									<i class="layui-icon layui-icon-dollar"></i>
+									<span>奖金总额：50万</span>
+								</div>
+							</div>
+							<div class="competition-card-stats">
+								<div class="stat-item">
+									<div class="stat-number">{{programmingStats.participants}}</div>
+									<div class="stat-label">参赛人数</div>
+								</div>
+								<div class="stat-item">
+									<div class="stat-number">{{programmingStats.teams}}</div>
+									<div class="stat-label">参赛队伍</div>
+								</div>
+								<div class="stat-item">
+									<div class="stat-number">{{programmingStats.days}}</div>
+									<div class="stat-label">剩余天数</div>
+								</div>
+							</div>
+							<div class="competition-card-actions">
+								<button class="layui-btn layui-btn-primary" @click="jump('./competition/detail.html?id=1')">查看详情</button>
+								<button class="layui-btn" @click="jump('./competition/apply.html?id=1')">立即报名</button>
+							</div>
+						</div>
+					</div>
+					
+					<!-- 数学建模竞赛 -->
+					<div class="competition-card">
+						<div class="competition-card-image">
+							<i class="layui-icon layui-icon-chart"></i>
+							<div class="competition-status status-upcoming">即将开始</div>
+						</div>
+						<div class="competition-card-content">
+							<div class="competition-card-title">数学建模竞赛</div>
+							<div class="competition-card-desc">
+								全国大学生数学建模竞赛，运用数学方法解决实际问题，培养创新思维和团队协作能力。
+							</div>
+							<div class="competition-info">
+								<div class="info-item">
+									<i class="layui-icon layui-icon-time"></i>
+									<span>2025年5月1日-5月3日</span>
+								</div>
+								<div class="info-item">
+									<i class="layui-icon layui-icon-location"></i>
+									<span>线上进行</span>
+								</div>
+								<div class="info-item">
+									<i class="layui-icon layui-icon-user"></i>
+									<span>3人团队</span>
+								</div>
+								<div class="info-item">
+									<i class="layui-icon layui-icon-dollar"></i>
+									<span>奖金总额：30万</span>
+								</div>
+							</div>
+							<div class="competition-card-stats">
+								<div class="stat-item">
+									<div class="stat-number">{{mathStats.participants}}</div>
+									<div class="stat-label">参赛人数</div>
+								</div>
+								<div class="stat-item">
+									<div class="stat-number">{{mathStats.teams}}</div>
+									<div class="stat-label">参赛队伍</div>
+								</div>
+								<div class="stat-item">
+									<div class="stat-number">{{mathStats.days}}</div>
+									<div class="stat-label">剩余天数</div>
+								</div>
+							</div>
+							<div class="competition-card-actions">
+								<button class="layui-btn layui-btn-primary" @click="jump('./competition/detail.html?id=2')">查看详情</button>
+								<button class="layui-btn" @click="jump('./competition/apply.html?id=2')">立即报名</button>
+							</div>
+						</div>
+					</div>
+					
+					<!-- 创新创业大赛 -->
+					<div class="competition-card">
+						<div class="competition-card-image">
+							<i class="layui-icon layui-icon-lightbulb"></i>
+							<div class="competition-status status-active">进行中</div>
+						</div>
+						<div class="competition-card-content">
+							<div class="competition-card-title">创新创业大赛</div>
+							<div class="competition-card-desc">
+								中国"互联网+"大学生创新创业大赛，展示创新项目，获得投资机会和创业指导。
+							</div>
+							<div class="competition-info">
+								<div class="info-item">
+									<i class="layui-icon layui-icon-time"></i>
+									<span>2025年2月1日-6月30日</span>
+								</div>
+								<div class="info-item">
+									<i class="layui-icon layui-icon-location"></i>
+									<span>全国赛区</span>
+								</div>
+								<div class="info-item">
+									<i class="layui-icon layui-icon-user"></i>
+									<span>2-5人团队</span>
+								</div>
+								<div class="info-item">
+									<i class="layui-icon layui-icon-dollar"></i>
+									<span>奖金总额：100万</span>
+								</div>
+							</div>
+							<div class="competition-card-stats">
+								<div class="stat-item">
+									<div class="stat-number">{{innovationStats.participants}}</div>
+									<div class="stat-label">参赛人数</div>
+								</div>
+								<div class="stat-item">
+									<div class="stat-number">{{innovationStats.teams}}</div>
+									<div class="stat-label">参赛队伍</div>
+								</div>
+								<div class="stat-item">
+									<div class="stat-number">{{innovationStats.days}}</div>
+									<div class="stat-label">剩余天数</div>
+								</div>
+							</div>
+							<div class="competition-card-actions">
+								<button class="layui-btn layui-btn-primary" @click="jump('./competition/detail.html?id=3')">查看详情</button>
+								<button class="layui-btn" @click="jump('./competition/apply.html?id=3')">立即报名</button>
+							</div>
+						</div>
+					</div>
+					
+					<!-- 人工智能挑战赛 -->
+					<div class="competition-card">
+						<div class="competition-card-image">
+							<i class="layui-icon layui-icon-robot"></i>
+							<div class="competition-status status-upcoming">即将开始</div>
+						</div>
+						<div class="competition-card-content">
+							<div class="competition-card-title">人工智能挑战赛</div>
+							<div class="competition-card-desc">
+								全国大学生人工智能挑战赛，运用AI技术解决实际问题，推动人工智能技术发展。
+							</div>
+							<div class="competition-info">
+								<div class="info-item">
+									<i class="layui-icon layui-icon-time"></i>
+									<span>2025年4月1日-5月31日</span>
+								</div>
+								<div class="info-item">
+									<i class="layui-icon layui-icon-location"></i>
+									<span>线上平台</span>
+								</div>
+								<div class="info-item">
+									<i class="layui-icon layui-icon-user"></i>
+									<span>个人/团队</span>
+								</div>
+								<div class="info-item">
+									<i class="layui-icon layui-icon-dollar"></i>
+									<span>奖金总额：80万</span>
+								</div>
+							</div>
+							<div class="competition-card-stats">
+								<div class="stat-item">
+									<div class="stat-number">{{aiStats.participants}}</div>
+									<div class="stat-label">参赛人数</div>
+								</div>
+								<div class="stat-item">
+									<div class="stat-number">{{aiStats.teams}}</div>
+									<div class="stat-label">参赛队伍</div>
+								</div>
+								<div class="stat-item">
+									<div class="stat-number">{{aiStats.days}}</div>
+									<div class="stat-label">剩余天数</div>
+								</div>
+							</div>
+							<div class="competition-card-actions">
+								<button class="layui-btn layui-btn-primary" @click="jump('./competition/detail.html?id=4')">查看详情</button>
+								<button class="layui-btn" @click="jump('./competition/apply.html?id=4')">立即报名</button>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<!-- 学术竞赛内容 -->
+		</div>
+
+		<!-- layui -->
+		<script src="../../../layui/layui.js"></script>
+		<!-- vue -->
+		<script src="../../../js/vue.js"></script>
+		<!-- 组件配置信息 -->
+		<script src="../../../js/config.js"></script>
+		<!-- 扩展插件配置信息 -->
+		<script src="../../../modules/config.js"></script>
+		<!-- 工具方法 -->
+		<script src="../../../js/utils.js"></script>
+		<script>
+			var vue = new Vue({
+				el: '#app',
+				data: {
+					// 轮播图
+					swiperList: [{
+						img: '../../../img/banner.jpg'
+					}],
+					// 程序设计竞赛统计
+					programmingStats: {
+						participants: 1200,
+						teams: 400,
+						days: 15
+					},
+					// 数学建模竞赛统计
+					mathStats: {
+						participants: 800,
+						teams: 267,
+						days: 45
+					},
+					// 创新创业大赛统计
+					innovationStats: {
+						participants: 2000,
+						teams: 500,
+						days: 120
+					},
+					// 人工智能挑战赛统计
+					aiStats: {
+						participants: 600,
+						teams: 200,
+						days: 60
+					}
+				},
+				methods: {
+					jump(url) {
+						jump(url)
+					},
+					goBack() {
+						window.location.href = './index.html';
+					}
+				},
+				mounted: function() {
+					// 检查登录状态
+					let token = localStorage.getItem('Token');
+					if (!token) {
+						layer.msg('请先登录', {
+							time: 2000,
+							icon: 5
+						}, function() {
+							window.location.href = '../../login/login.html';
+						});
+						return;
+					}
+				}
+			})
+
+			layui.use(['layer', 'element', 'carousel', 'http', 'jquery'], function() {
+				var layer = layui.layer;
+				var element = layui.element;
+				var carousel = layui.carousel;
+				var http = layui.http;
+				var jquery = layui.jquery;
+
+				// 获取轮播图 数据
+				http.request('config/list', 'get', {
+					page: 1,
+					limit: 5
+				}, function(res) {
+					if (res.data.list.length > 0) {
+						var swiperItemHtml = '';
+						for (let item of res.data.list) {
+							if (item.name.indexOf('picture') >= 0 && item.value && item.value != "" && item.value != null) {
+								swiperItemHtml +=
+									'<div>' +
+									'<img class="swiper-item" style="width: 100%;height: 100%;object-fit:cover;" src="' + item.value + '">' +
+									'</div>';
+							}
+						}
+						jquery('#swiper-item').html(swiperItemHtml);
+						// 轮播图
+						vue.$nextTick(() => {
+							carousel.render({
+								elem: '#swiper',
+								width: '100%',
+								height: '520px',
+								arrow: 'hover',
+								anim: 'default',
+								autoplay: 'true',
+								interval: '3000',
+								indicator: 'inside'
+							});
+						})
+					}
+				});
+			})
+		</script>
+	</body>
+</html> 

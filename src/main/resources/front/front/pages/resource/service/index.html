@@ -1,0 +1,502 @@
+<!-- 对外服务管理 -->
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+		<title>对外服务管理</title>
+		<link rel="stylesheet" href="../../../layui/css/layui.css">
+		<!-- 样式 -->
+		<link rel="stylesheet" href="../../../css/style.css" />
+		<!-- 主题（主要颜色设置） -->
+		<link rel="stylesheet" href="../../../css/theme.css" />
+		<!-- 通用的css -->
+		<link rel="stylesheet" href="../../../css/common.css" />
+		<style>
+			.service-container {
+				max-width: 1200px;
+				margin: 20px auto;
+				padding: 0 20px;
+			}
+			
+			.service-header {
+				background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+				color: white;
+				padding: 40px;
+				border-radius: 12px;
+				text-align: center;
+				margin-bottom: 30px;
+			}
+			
+			.service-header h2 {
+				margin: 0 0 10px 0;
+				font-size: 32px;
+				font-weight: 600;
+			}
+			
+			.service-header p {
+				margin: 0;
+				font-size: 16px;
+				opacity: 0.9;
+			}
+			
+			.service-grid {
+				display: grid;
+				grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+				gap: 25px;
+				margin-top: 30px;
+			}
+			
+			.service-card {
+				background: #fff;
+				border-radius: 12px;
+				box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+				overflow: hidden;
+				transition: all 0.3s ease;
+			}
+			
+			.service-card:hover {
+				transform: translateY(-5px);
+				box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+			}
+			
+			.service-card-image {
+				height: 200px;
+				background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				color: white;
+				font-size: 48px;
+			}
+			
+			.service-card-content {
+				padding: 25px;
+			}
+			
+			.service-card-title {
+				font-size: 20px;
+				font-weight: 600;
+				margin-bottom: 10px;
+				color: #333;
+			}
+			
+			.service-card-desc {
+				color: #666;
+				margin-bottom: 20px;
+				line-height: 1.6;
+			}
+			
+			.service-card-features {
+				margin-bottom: 20px;
+			}
+			
+			.feature-item {
+				display: flex;
+				align-items: center;
+				margin-bottom: 8px;
+				font-size: 14px;
+				color: #555;
+			}
+			
+			.feature-item i {
+				margin-right: 8px;
+				color: #667eea;
+				font-size: 16px;
+			}
+			
+			.service-card-stats {
+				display: flex;
+				justify-content: space-between;
+				margin-bottom: 20px;
+				padding: 15px;
+				background: #f8f9fa;
+				border-radius: 8px;
+			}
+			
+			.stat-item {
+				text-align: center;
+			}
+			
+			.stat-number {
+				font-size: 18px;
+				font-weight: bold;
+				color: #667eea;
+			}
+			
+			.stat-label {
+				font-size: 12px;
+				color: #666;
+				margin-top: 5px;
+			}
+			
+			.service-card-actions {
+				display: flex;
+				gap: 10px;
+			}
+			
+			.layui-btn {
+				flex: 1;
+				text-align: center;
+			}
+			
+			.back-btn {
+				position: fixed;
+				top: 20px;
+				left: 20px;
+				z-index: 1000;
+				background: rgba(0,0,0,0.7);
+				color: white;
+				border: none;
+				padding: 10px 20px;
+				border-radius: 25px;
+				cursor: pointer;
+				transition: all 0.3s ease;
+			}
+			
+			.back-btn:hover {
+				background: rgba(0,0,0,0.9);
+			}
+		</style>
+	</head>
+	<body>
+		<div id="app">
+			<!-- 返回按钮 -->
+			<button class="back-btn" @click="goBack">
+				<i class="layui-icon layui-icon-left"></i> 返回资源中心
+			</button>
+			
+			<!-- 轮播图 -->
+			<div class="layui-carousel" id="swiper" :style='{"boxShadow":"3px 0 6px","margin":"0 auto","borderColor":"rgba(0,0,0,.3)","borderRadius":"00px","borderWidth":"0","width":"100%","borderStyle":"solid"}'>
+			  <div carousel-item id="swiper-item">
+				<div v-for="(item,index) in swiperList" :key="index">
+					<img style="width: 100%;height: 100%;object-fit:cover;" :src="item.img" />
+				</div>
+			  </div>
+			</div>
+			<!-- 轮播图 -->
+			
+			<!-- 标题 -->
+			<div class="index-title" :style='{"padding":"10px","boxShadow":"0 0 6px","margin":"10px auto","borderColor":"rgba(0,0,0,.3)","backgroundColor":"rgba(117, 138, 153, 1)","color":"rgba(226, 156, 69, 1)","borderRadius":"4px","borderWidth":"0","fontSize":"28px","borderStyle":"solid","height":"100px"}'>
+			  <span>SERVICE / MANAGEMENT</span><span>对外服务管理</span>
+			</div>
+			<!-- 标题 -->
+
+			<!-- 对外服务管理内容 -->
+			<div class="service-container">
+				<!-- 欢迎横幅 -->
+				<div class="service-header">
+					<h2>对外服务管理</h2>
+					<p>提供专业的技术支持和咨询服务，助力企业数字化转型</p>
+				</div>
+				
+				<!-- 服务卡片网格 -->
+				<div class="service-grid">
+					<!-- 技术咨询 -->
+					<div class="service-card">
+						<div class="service-card-image">
+							<i class="layui-icon layui-icon-service"></i>
+						</div>
+						<div class="service-card-content">
+							<div class="service-card-title">技术咨询</div>
+							<div class="service-card-desc">
+								提供专业的技术咨询服务，帮助企业解决技术难题，优化业务流程，提升运营效率。
+							</div>
+							<div class="service-card-features">
+								<div class="feature-item">
+									<i class="layui-icon layui-icon-ok"></i>
+									<span>系统架构设计</span>
+								</div>
+								<div class="feature-item">
+									<i class="layui-icon layui-icon-ok"></i>
+									<span>技术选型建议</span>
+								</div>
+								<div class="feature-item">
+									<i class="layui-icon layui-icon-ok"></i>
+									<span>性能优化方案</span>
+								</div>
+								<div class="feature-item">
+									<i class="layui-icon layui-icon-ok"></i>
+									<span>安全风险评估</span>
+								</div>
+							</div>
+							<div class="service-card-stats">
+								<div class="stat-item">
+									<div class="stat-number">{{consultingStats.projects}}</div>
+									<div class="stat-label">咨询项目</div>
+								</div>
+								<div class="stat-item">
+									<div class="stat-number">{{consultingStats.clients}}</div>
+									<div class="stat-label">服务客户</div>
+								</div>
+								<div class="stat-item">
+									<div class="stat-number">{{consultingStats.satisfaction}}%</div>
+									<div class="stat-label">满意度</div>
+								</div>
+							</div>
+							<div class="service-card-actions">
+								<button class="layui-btn layui-btn-primary" @click="jump('./consulting.html')">查看详情</button>
+								<button class="layui-btn" @click="jump('./consulting/apply.html')">预约咨询</button>
+							</div>
+						</div>
+					</div>
+					
+					<!-- 培训服务 -->
+					<div class="service-card">
+						<div class="service-card-image">
+							<i class="layui-icon layui-icon-upload"></i>
+						</div>
+						<div class="service-card-content">
+							<div class="service-card-title">培训服务</div>
+							<div class="service-card-desc">
+								提供专业的技术培训服务，帮助企业员工提升技能水平，适应数字化转型需求。
+							</div>
+							<div class="service-card-features">
+								<div class="feature-item">
+									<i class="layui-icon layui-icon-ok"></i>
+									<span>定制化培训方案</span>
+								</div>
+								<div class="feature-item">
+									<i class="layui-icon layui-icon-ok"></i>
+									<span>线上线下结合</span>
+								</div>
+								<div class="feature-item">
+									<i class="layui-icon layui-icon-ok"></i>
+									<span>实战项目演练</span>
+								</div>
+								<div class="feature-item">
+									<i class="layui-icon layui-icon-ok"></i>
+									<span>培训效果评估</span>
+								</div>
+							</div>
+							<div class="service-card-stats">
+								<div class="stat-item">
+									<div class="stat-number">{{trainingStats.courses}}</div>
+									<div class="stat-label">培训课程</div>
+								</div>
+								<div class="stat-item">
+									<div class="stat-number">{{trainingStats.trainees}}</div>
+									<div class="stat-label">培训学员</div>
+								</div>
+								<div class="stat-item">
+									<div class="stat-number">{{trainingStats.completion}}%</div>
+									<div class="stat-label">完成率</div>
+								</div>
+							</div>
+							<div class="service-card-actions">
+								<button class="layui-btn layui-btn-primary" @click="jump('./training.html')">查看详情</button>
+								<button class="layui-btn" @click="jump('./training/apply.html')">预约培训</button>
+							</div>
+						</div>
+					</div>
+					
+					<!-- 技术支持 -->
+					<div class="service-card">
+						<div class="service-card-image">
+							<i class="layui-icon layui-icon-util"></i>
+						</div>
+						<div class="service-card-content">
+							<div class="service-card-title">技术支持</div>
+							<div class="service-card-desc">
+								提供7×24小时技术支持服务，快速响应客户需求，确保系统稳定运行。
+							</div>
+							<div class="service-card-features">
+								<div class="feature-item">
+									<i class="layui-icon layui-icon-ok"></i>
+									<span>7×24小时服务</span>
+								</div>
+								<div class="feature-item">
+									<i class="layui-icon layui-icon-ok"></i>
+									<span>远程技术支持</span>
+								</div>
+								<div class="feature-item">
+									<i class="layui-icon layui-icon-ok"></i>
+									<span>现场技术支持</span>
+								</div>
+								<div class="feature-item">
+									<i class="layui-icon layui-icon-ok"></i>
+									<span>故障快速处理</span>
+								</div>
+							</div>
+							<div class="service-card-stats">
+								<div class="stat-item">
+									<div class="stat-number">{{supportStats.tickets}}</div>
+									<div class="stat-label">工单数量</div>
+								</div>
+								<div class="stat-item">
+									<div class="stat-number">{{supportStats.response}}分钟</div>
+									<div class="stat-label">平均响应</div>
+								</div>
+								<div class="stat-item">
+									<div class="stat-number">{{supportStats.resolution}}%</div>
+									<div class="stat-label">解决率</div>
+								</div>
+							</div>
+							<div class="service-card-actions">
+								<button class="layui-btn layui-btn-primary" @click="jump('./support.html')">查看详情</button>
+								<button class="layui-btn" @click="jump('./support/contact.html')">联系支持</button>
+							</div>
+						</div>
+					</div>
+					
+					<!-- 合作项目 -->
+					<div class="service-card">
+						<div class="service-card-image">
+							<i class="layui-icon layui-icon-dialogue"></i>
+						</div>
+						<div class="service-card-content">
+							<div class="service-card-title">合作项目</div>
+							<div class="service-card-desc">
+								与企业建立长期合作关系，共同开发创新项目，实现互利共赢。
+							</div>
+							<div class="service-card-features">
+								<div class="feature-item">
+									<i class="layui-icon layui-icon-ok"></i>
+									<span>联合研发项目</span>
+								</div>
+								<div class="feature-item">
+									<i class="layui-icon layui-icon-ok"></i>
+									<span>技术成果转化</span>
+								</div>
+								<div class="feature-item">
+									<i class="layui-icon layui-icon-ok"></i>
+									<span>人才培养合作</span>
+								</div>
+								<div class="feature-item">
+									<i class="layui-icon layui-icon-ok"></i>
+									<span>产学研合作</span>
+								</div>
+							</div>
+							<div class="service-card-stats">
+								<div class="stat-item">
+									<div class="stat-number">{{cooperationStats.projects}}</div>
+									<div class="stat-label">合作项目</div>
+								</div>
+								<div class="stat-item">
+									<div class="stat-number">{{cooperationStats.partners}}</div>
+									<div class="stat-label">合作伙伴</div>
+								</div>
+								<div class="stat-item">
+									<div class="stat-number">{{cooperationStats.revenue}}万</div>
+									<div class="stat-label">合作收益</div>
+								</div>
+							</div>
+							<div class="service-card-actions">
+								<button class="layui-btn layui-btn-primary" @click="jump('./cooperation.html')">查看详情</button>
+								<button class="layui-btn" @click="jump('./cooperation/propose.html')">提出合作</button>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<!-- 对外服务管理内容 -->
+		</div>
+
+		<!-- layui -->
+		<script src="../../../layui/layui.js"></script>
+		<!-- vue -->
+		<script src="../../../js/vue.js"></script>
+		<!-- 组件配置信息 -->
+		<script src="../../../js/config.js"></script>
+		<!-- 扩展插件配置信息 -->
+		<script src="../../../modules/config.js"></script>
+		<!-- 工具方法 -->
+		<script src="../../../js/utils.js"></script>
+		<script>
+			var vue = new Vue({
+				el: '#app',
+				data: {
+					// 轮播图
+					swiperList: [{
+						img: '../../../img/banner.jpg'
+					}],
+					// 技术咨询统计
+					consultingStats: {
+						projects: 25,
+						clients: 18,
+						satisfaction: 98
+					},
+					// 培训服务统计
+					trainingStats: {
+						courses: 15,
+						trainees: 320,
+						completion: 95
+					},
+					// 技术支持统计
+					supportStats: {
+						tickets: 156,
+						response: 15,
+						resolution: 99
+					},
+					// 合作项目统计
+					cooperationStats: {
+						projects: 8,
+						partners: 12,
+						revenue: 280
+					}
+				},
+				methods: {
+					jump(url) {
+						jump(url)
+					},
+					goBack() {
+						window.location.href = '../index.html';
+					}
+				},
+				mounted: function() {
+					// 检查登录状态
+					let token = localStorage.getItem('Token');
+					if (!token) {
+						layer.msg('请先登录', {
+							time: 2000,
+							icon: 5
+						}, function() {
+							window.location.href = '../../login/login.html';
+						});
+						return;
+					}
+				}
+			})
+
+			layui.use(['layer', 'element', 'carousel', 'http', 'jquery'], function() {
+				var layer = layui.layer;
+				var element = layui.element;
+				var carousel = layui.carousel;
+				var http = layui.http;
+				var jquery = layui.jquery;
+
+				// 获取轮播图 数据
+				http.request('config/list', 'get', {
+					page: 1,
+					limit: 5
+				}, function(res) {
+					if (res.data.list.length > 0) {
+						var swiperItemHtml = '';
+						for (let item of res.data.list) {
+							if (item.name.indexOf('picture') >= 0 && item.value && item.value != "" && item.value != null) {
+								swiperItemHtml +=
+									'<div>' +
+									'<img class="swiper-item" style="width: 100%;height: 100%;object-fit:cover;" src="' + item.value + '">' +
+									'</div>';
+							}
+						}
+						jquery('#swiper-item').html(swiperItemHtml);
+						// 轮播图
+						vue.$nextTick(() => {
+							carousel.render({
+								elem: '#swiper',
+								width: '100%',
+								height: '520px',
+								arrow: 'hover',
+								anim: 'default',
+								autoplay: 'true',
+								interval: '3000',
+								indicator: 'inside'
+							});
+						})
+					}
+				});
+			})
+		</script>
+	</body>
+</html> 

@@ -113,7 +113,7 @@
             <el-option label="2021级" value="2021级"></el-option>
             <el-option label="2022级" value="2022级"></el-option>
             <el-option label="2023级" value="2023级"></el-option>
-            <el-option label="2024级" value="2024级"></el-option>
+            <el-option label="2025级" value="2025级"></el-option>
           </el-select>
         </el-form-item>
         <el-form-item label="专业" prop="zhuanye">

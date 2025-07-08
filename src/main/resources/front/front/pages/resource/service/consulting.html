@@ -1,0 +1,534 @@
+<!-- 技术咨询 -->
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+		<title>技术咨询</title>
+		<link rel="stylesheet" href="../../../layui/css/layui.css">
+		<!-- 样式 -->
+		<link rel="stylesheet" href="../../../css/style.css" />
+		<!-- 主题（主要颜色设置） -->
+		<link rel="stylesheet" href="../../../css/theme.css" />
+		<!-- 通用的css -->
+		<link rel="stylesheet" href="../../../css/common.css" />
+		<style>
+			.consulting-container {
+				max-width: 1200px;
+				margin: 20px auto;
+				padding: 0 20px;
+			}
+			
+			.consulting-header {
+				background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+				color: white;
+				padding: 40px;
+				border-radius: 12px;
+				text-align: center;
+				margin-bottom: 30px;
+			}
+			
+			.consulting-header h2 {
+				margin: 0 0 10px 0;
+				font-size: 32px;
+				font-weight: 600;
+			}
+			
+			.consulting-header p {
+				margin: 0;
+				font-size: 16px;
+				opacity: 0.9;
+			}
+			
+			.consulting-grid {
+				display: grid;
+				grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+				gap: 25px;
+				margin-top: 30px;
+			}
+			
+			.consulting-card {
+				background: #fff;
+				border-radius: 12px;
+				box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+				overflow: hidden;
+				transition: all 0.3s ease;
+			}
+			
+			.consulting-card:hover {
+				transform: translateY(-5px);
+				box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+			}
+			
+			.consulting-card-image {
+				height: 200px;
+				background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				color: white;
+				font-size: 48px;
+				position: relative;
+			}
+			
+			.consulting-status {
+				position: absolute;
+				top: 15px;
+				right: 15px;
+				padding: 5px 15px;
+				border-radius: 20px;
+				font-size: 12px;
+				font-weight: bold;
+			}
+			
+			.status-available {
+				background: #52c41a;
+				color: white;
+			}
+			
+			.status-busy {
+				background: #faad14;
+				color: white;
+			}
+			
+			.status-offline {
+				background: #d9d9d9;
+				color: #666;
+			}
+			
+			.consulting-card-content {
+				padding: 25px;
+			}
+			
+			.consulting-card-title {
+				font-size: 20px;
+				font-weight: 600;
+				margin-bottom: 10px;
+				color: #333;
+			}
+			
+			.consulting-card-desc {
+				color: #666;
+				margin-bottom: 20px;
+				line-height: 1.6;
+			}
+			
+			.consulting-info {
+				display: grid;
+				grid-template-columns: repeat(2, 1fr);
+				gap: 15px;
+				margin-bottom: 20px;
+			}
+			
+			.info-item {
+				display: flex;
+				align-items: center;
+				font-size: 14px;
+				color: #555;
+			}
+			
+			.info-item i {
+				margin-right: 8px;
+				color: #667eea;
+				font-size: 16px;
+			}
+			
+			.consulting-card-stats {
+				display: flex;
+				justify-content: space-between;
+				margin-bottom: 20px;
+				padding: 15px;
+				background: #f8f9fa;
+				border-radius: 8px;
+			}
+			
+			.stat-item {
+				text-align: center;
+			}
+			
+			.stat-number {
+				font-size: 18px;
+				font-weight: bold;
+				color: #667eea;
+			}
+			
+			.stat-label {
+				font-size: 12px;
+				color: #666;
+				margin-top: 5px;
+			}
+			
+			.consulting-card-actions {
+				display: flex;
+				gap: 10px;
+			}
+			
+			.layui-btn {
+				flex: 1;
+				text-align: center;
+			}
+			
+			.back-btn {
+				position: fixed;
+				top: 20px;
+				left: 20px;
+				z-index: 1000;
+				background: rgba(0,0,0,0.7);
+				color: white;
+				border: none;
+				padding: 10px 20px;
+				border-radius: 25px;
+				cursor: pointer;
+				transition: all 0.3s ease;
+			}
+			
+			.back-btn:hover {
+				background: rgba(0,0,0,0.9);
+			}
+		</style>
+	</head>
+	<body>
+		<div id="app">
+			<!-- 返回按钮 -->
+			<button class="back-btn" @click="goBack">
+				<i class="layui-icon layui-icon-left"></i> 返回服务管理
+			</button>
+			
+			<!-- 轮播图 -->
+			<div class="layui-carousel" id="swiper" :style='{"boxShadow":"3px 0 6px","margin":"0 auto","borderColor":"rgba(0,0,0,.3)","borderRadius":"00px","borderWidth":"0","width":"100%","borderStyle":"solid"}'>
+			  <div carousel-item id="swiper-item">
+				<div v-for="(item,index) in swiperList" :key="index">
+					<img style="width: 100%;height: 100%;object-fit:cover;" :src="item.img" />
+				</div>
+			  </div>
+			</div>
+			<!-- 轮播图 -->
+			
+			<!-- 标题 -->
+			<div class="index-title" :style='{"padding":"10px","boxShadow":"0 0 6px","margin":"10px auto","borderColor":"rgba(0,0,0,.3)","backgroundColor":"rgba(117, 138, 153, 1)","color":"rgba(226, 156, 69, 1)","borderRadius":"4px","borderWidth":"0","fontSize":"28px","borderStyle":"solid","height":"100px"}'>
+			  <span>CONSULTING / SERVICES</span><span>技术咨询</span>
+			</div>
+			<!-- 标题 -->
+
+			<!-- 技术咨询内容 -->
+			<div class="consulting-container">
+				<!-- 欢迎横幅 -->
+				<div class="consulting-header">
+					<h2>技术咨询</h2>
+					<p>提供专业的技术咨询服务，帮助企业解决技术难题，优化业务流程</p>
+				</div>
+				
+				<!-- 咨询卡片网格 -->
+				<div class="consulting-grid">
+					<!-- 系统架构设计 -->
+					<div class="consulting-card">
+						<div class="consulting-card-image">
+							<i class="layui-icon layui-icon-set"></i>
+							<div class="consulting-status status-available">可预约</div>
+						</div>
+						<div class="consulting-card-content">
+							<div class="consulting-card-title">系统架构设计</div>
+							<div class="consulting-card-desc">
+								为企业提供专业的系统架构设计服务，包括微服务架构、云原生架构、分布式系统设计等。
+							</div>
+							<div class="consulting-info">
+								<div class="info-item">
+									<i class="layui-icon layui-icon-time"></i>
+									<span>2-4周交付</span>
+								</div>
+								<div class="info-item">
+									<i class="layui-icon layui-icon-dollar"></i>
+									<span>5-20万</span>
+								</div>
+								<div class="info-item">
+									<i class="layui-icon layui-icon-user"></i>
+									<span>资深架构师</span>
+								</div>
+								<div class="info-item">
+									<i class="layui-icon layui-icon-location"></i>
+									<span>线上+现场</span>
+								</div>
+							</div>
+							<div class="consulting-card-stats">
+								<div class="stat-item">
+									<div class="stat-number">{{architectureStats.projects}}</div>
+									<div class="stat-label">完成项目</div>
+								</div>
+								<div class="stat-item">
+									<div class="stat-number">{{architectureStats.clients}}</div>
+									<div class="stat-label">服务客户</div>
+								</div>
+								<div class="stat-item">
+									<div class="stat-number">{{architectureStats.satisfaction}}%</div>
+									<div class="stat-label">满意度</div>
+								</div>
+							</div>
+							<div class="consulting-card-actions">
+								<button class="layui-btn layui-btn-primary" @click="jump('./consulting/detail.html?id=1')">查看详情</button>
+								<button class="layui-btn" @click="jump('./consulting/apply.html?id=1')">预约咨询</button>
+							</div>
+						</div>
+					</div>
+					
+					<!-- 技术选型建议 -->
+					<div class="consulting-card">
+						<div class="consulting-card-image">
+							<i class="layui-icon layui-icon-app"></i>
+							<div class="consulting-status status-available">可预约</div>
+						</div>
+						<div class="consulting-card-content">
+							<div class="consulting-card-title">技术选型建议</div>
+							<div class="consulting-card-desc">
+								根据企业业务需求，提供最适合的技术栈选型建议，包括前端框架、后端技术、数据库等。
+							</div>
+							<div class="consulting-info">
+								<div class="info-item">
+									<i class="layui-icon layui-icon-time"></i>
+									<span>1-2周交付</span>
+								</div>
+								<div class="info-item">
+									<i class="layui-icon layui-icon-dollar"></i>
+									<span>2-8万</span>
+								</div>
+								<div class="info-item">
+									<i class="layui-icon layui-icon-user"></i>
+									<span>技术专家</span>
+								</div>
+								<div class="info-item">
+									<i class="layui-icon layui-icon-location"></i>
+									<span>线上咨询</span>
+								</div>
+							</div>
+							<div class="consulting-card-stats">
+								<div class="stat-item">
+									<div class="stat-number">{{techStackStats.projects}}</div>
+									<div class="stat-label">完成项目</div>
+								</div>
+								<div class="stat-item">
+									<div class="stat-number">{{techStackStats.clients}}</div>
+									<div class="stat-label">服务客户</div>
+								</div>
+								<div class="stat-item">
+									<div class="stat-number">{{techStackStats.satisfaction}}%</div>
+									<div class="stat-label">满意度</div>
+								</div>
+							</div>
+							<div class="consulting-card-actions">
+								<button class="layui-btn layui-btn-primary" @click="jump('./consulting/detail.html?id=2')">查看详情</button>
+								<button class="layui-btn" @click="jump('./consulting/apply.html?id=2')">预约咨询</button>
+							</div>
+						</div>
+					</div>
+					
+					<!-- 性能优化方案 -->
+					<div class="consulting-card">
+						<div class="consulting-card-image">
+							<i class="layui-icon layui-icon-chart"></i>
+							<div class="consulting-status status-busy">预约中</div>
+						</div>
+						<div class="consulting-card-content">
+							<div class="consulting-card-title">性能优化方案</div>
+							<div class="consulting-card-desc">
+								针对系统性能瓶颈，提供专业的优化方案，包括数据库优化、代码优化、架构优化等。
+							</div>
+							<div class="consulting-info">
+								<div class="info-item">
+									<i class="layui-icon layui-icon-time"></i>
+									<span>1-3周交付</span>
+								</div>
+								<div class="info-item">
+									<i class="layui-icon layui-icon-dollar"></i>
+									<span>3-15万</span>
+								</div>
+								<div class="info-item">
+									<i class="layui-icon layui-icon-user"></i>
+									<span>性能专家</span>
+								</div>
+								<div class="info-item">
+									<i class="layui-icon layui-icon-location"></i>
+									<span>现场+远程</span>
+								</div>
+							</div>
+							<div class="consulting-card-stats">
+								<div class="stat-item">
+									<div class="stat-number">{{performanceStats.projects}}</div>
+									<div class="stat-label">完成项目</div>
+								</div>
+								<div class="stat-item">
+									<div class="stat-number">{{performanceStats.clients}}</div>
+									<div class="stat-label">服务客户</div>
+								</div>
+								<div class="stat-item">
+									<div class="stat-number">{{performanceStats.satisfaction}}%</div>
+									<div class="stat-label">满意度</div>
+								</div>
+							</div>
+							<div class="consulting-card-actions">
+								<button class="layui-btn layui-btn-primary" @click="jump('./consulting/detail.html?id=3')">查看详情</button>
+								<button class="layui-btn" @click="jump('./consulting/apply.html?id=3')">预约咨询</button>
+							</div>
+						</div>
+					</div>
+					
+					<!-- 安全风险评估 -->
+					<div class="consulting-card">
+						<div class="consulting-card-image">
+							<i class="layui-icon layui-icon-shield"></i>
+							<div class="consulting-status status-available">可预约</div>
+						</div>
+						<div class="consulting-card-content">
+							<div class="consulting-card-title">安全风险评估</div>
+							<div class="consulting-card-desc">
+								对企业信息系统进行全面的安全风险评估，识别潜在安全威胁，提供安全加固方案。
+							</div>
+							<div class="consulting-info">
+								<div class="info-item">
+									<i class="layui-icon layui-icon-time"></i>
+									<span>2-4周交付</span>
+								</div>
+								<div class="info-item">
+									<i class="layui-icon layui-icon-dollar"></i>
+									<span>5-25万</span>
+								</div>
+								<div class="info-item">
+									<i class="layui-icon layui-icon-user"></i>
+									<span>安全专家</span>
+								</div>
+								<div class="info-item">
+									<i class="layui-icon layui-icon-location"></i>
+									<span>现场评估</span>
+								</div>
+							</div>
+							<div class="consulting-card-stats">
+								<div class="stat-item">
+									<div class="stat-number">{{securityStats.projects}}</div>
+									<div class="stat-label">完成项目</div>
+								</div>
+								<div class="stat-item">
+									<div class="stat-number">{{securityStats.clients}}</div>
+									<div class="stat-label">服务客户</div>
+								</div>
+								<div class="stat-item">
+									<div class="stat-number">{{securityStats.satisfaction}}%</div>
+									<div class="stat-label">满意度</div>
+								</div>
+							</div>
+							<div class="consulting-card-actions">
+								<button class="layui-btn layui-btn-primary" @click="jump('./consulting/detail.html?id=4')">查看详情</button>
+								<button class="layui-btn" @click="jump('./consulting/apply.html?id=4')">预约咨询</button>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<!-- 技术咨询内容 -->
+		</div>
+
+		<!-- layui -->
+		<script src="../../../layui/layui.js"></script>
+		<!-- vue -->
+		<script src="../../../js/vue.js"></script>
+		<!-- 组件配置信息 -->
+		<script src="../../../js/config.js"></script>
+		<!-- 扩展插件配置信息 -->
+		<script src="../../../modules/config.js"></script>
+		<!-- 工具方法 -->
+		<script src="../../../js/utils.js"></script>
+		<script>
+			var vue = new Vue({
+				el: '#app',
+				data: {
+					// 轮播图
+					swiperList: [{
+						img: '../../../img/banner.jpg'
+					}],
+					// 系统架构设计统计
+					architectureStats: {
+						projects: 15,
+						clients: 12,
+						satisfaction: 98
+					},
+					// 技术选型建议统计
+					techStackStats: {
+						projects: 25,
+						clients: 20,
+						satisfaction: 96
+					},
+					// 性能优化方案统计
+					performanceStats: {
+						projects: 18,
+						clients: 15,
+						satisfaction: 97
+					},
+					// 安全风险评估统计
+					securityStats: {
+						projects: 12,
+						clients: 10,
+						satisfaction: 99
+					}
+				},
+				methods: {
+					jump(url) {
+						jump(url)
+					},
+					goBack() {
+						window.location.href = './index.html';
+					}
+				},
+				mounted: function() {
+					// 检查登录状态
+					let token = localStorage.getItem('Token');
+					if (!token) {
+						layer.msg('请先登录', {
+							time: 2000,
+							icon: 5
+						}, function() {
+							window.location.href = '../../login/login.html';
+						});
+						return;
+					}
+				}
+			})
+
+			layui.use(['layer', 'element', 'carousel', 'http', 'jquery'], function() {
+				var layer = layui.layer;
+				var element = layui.element;
+				var carousel = layui.carousel;
+				var http = layui.http;
+				var jquery = layui.jquery;
+
+				// 获取轮播图 数据
+				http.request('config/list', 'get', {
+					page: 1,
+					limit: 5
+				}, function(res) {
+					if (res.data.list.length > 0) {
+						var swiperItemHtml = '';
+						for (let item of res.data.list) {
+							if (item.name.indexOf('picture') >= 0 && item.value && item.value != "" && item.value != null) {
+								swiperItemHtml +=
+									'<div>' +
+									'<img class="swiper-item" style="width: 100%;height: 100%;object-fit:cover;" src="' + item.value + '">' +
+									'</div>';
+							}
+						}
+						jquery('#swiper-item').html(swiperItemHtml);
+						// 轮播图
+						vue.$nextTick(() => {
+							carousel.render({
+								elem: '#swiper',
+								width: '100%',
+								height: '520px',
+								arrow: 'hover',
+								anim: 'default',
+								autoplay: 'true',
+								interval: '3000',
+								indicator: 'inside'
+							});
+						})
+					}
+				});
+			})
+		</script>
+	</body>
+</html> 

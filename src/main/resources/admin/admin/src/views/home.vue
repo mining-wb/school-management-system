@@ -121,14 +121,14 @@ export default {
         { label: '成绩管理', icon: 'el-icon-s-data', route: '/index/xueshengchengji' }
       ],
       recentCourses: [
-        { content: '新增教师账号', time: '2024-03-20 10:00', type: 'primary' },
-        { content: '更新系统配置', time: '2024-03-19 14:30', type: 'success' },
-        { content: '修改权限设置', time: '2024-03-18 16:00', type: 'warning' }
+        { content: '新增教师账号', time: '2025-03-20 10:00', type: 'primary' },
+{ content: '更新系统配置', time: '2025-03-19 14:30', type: 'success' },
+{ content: '修改权限设置', time: '2025-03-18 16:00', type: 'warning' }
       ],
       todoList: [
-        { title: '审核新教师申请', deadline: '2024-03-25', status: '进行中' },
-        { title: '系统数据备份', deadline: '2024-03-23', status: '未开始' },
-        { title: '更新系统公告', deadline: '2024-03-21', status: '已完成' }
+        { title: '审核新教师申请', deadline: '2025-03-25', status: '进行中' },
+{ title: '系统数据备份', deadline: '2025-03-23', status: '未开始' },
+{ title: '更新系统公告', deadline: '2025-03-21', status: '已完成' }
       ]
     }
   },

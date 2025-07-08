@@ -1,0 +1,366 @@
+<!-- 资源中心 -->
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+		<title>资源中心</title>
+		<link rel="stylesheet" href="../../layui/css/layui.css">
+		<!-- 样式 -->
+		<link rel="stylesheet" href="../../css/style.css" />
+		<!-- 主题（主要颜色设置） -->
+		<link rel="stylesheet" href="../../css/theme.css" />
+		<!-- 通用的css -->
+		<link rel="stylesheet" href="../../css/common.css" />
+		<style>
+			.resource-container {
+				max-width: 1200px;
+				margin: 20px auto;
+				padding: 0 20px;
+			}
+			
+			.resource-grid {
+				display: grid;
+				grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+				gap: 30px;
+				margin-top: 30px;
+			}
+			
+			.resource-card {
+				background: #fff;
+				border-radius: 12px;
+				box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+				overflow: hidden;
+				transition: all 0.3s ease;
+				cursor: pointer;
+			}
+			
+			.resource-card:hover {
+				transform: translateY(-5px);
+				box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+			}
+			
+			.resource-card-header {
+				background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+				color: white;
+				padding: 25px;
+				text-align: center;
+			}
+			
+			.resource-card-header h3 {
+				margin: 0;
+				font-size: 24px;
+				font-weight: 600;
+			}
+			
+			.resource-card-header p {
+				margin: 10px 0 0 0;
+				opacity: 0.9;
+				font-size: 14px;
+			}
+			
+			.resource-card-body {
+				padding: 25px;
+			}
+			
+			.resource-card-body ul {
+				list-style: none;
+				padding: 0;
+				margin: 0;
+			}
+			
+			.resource-card-body li {
+				padding: 12px 0;
+				border-bottom: 1px solid #f0f0f0;
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+			}
+			
+			.resource-card-body li:last-child {
+				border-bottom: none;
+			}
+			
+			.resource-card-body li i {
+				margin-right: 10px;
+				color: #667eea;
+			}
+			
+			.resource-card-body li a {
+				color: #333;
+				text-decoration: none;
+				flex: 1;
+			}
+			
+			.resource-card-body li a:hover {
+				color: #667eea;
+			}
+			
+			.resource-card-body .layui-btn {
+				padding: 5px 15px;
+				font-size: 12px;
+			}
+			
+			.resource-stats {
+				display: flex;
+				justify-content: space-around;
+				margin-top: 20px;
+				padding-top: 20px;
+				border-top: 1px solid #f0f0f0;
+			}
+			
+			.stat-item {
+				text-align: center;
+			}
+			
+			.stat-number {
+				font-size: 24px;
+				font-weight: bold;
+				color: #667eea;
+			}
+			
+			.stat-label {
+				font-size: 12px;
+				color: #666;
+				margin-top: 5px;
+			}
+			
+			.welcome-banner {
+				background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+				color: white;
+				padding: 40px;
+				border-radius: 12px;
+				text-align: center;
+				margin-bottom: 30px;
+			}
+			
+			.welcome-banner h2 {
+				margin: 0 0 10px 0;
+				font-size: 32px;
+				font-weight: 600;
+			}
+			
+			.welcome-banner p {
+				margin: 0;
+				font-size: 16px;
+				opacity: 0.9;
+			}
+		</style>
+	</head>
+	<body>
+		<div id="app">
+			<!-- 轮播图 -->
+			<div class="layui-carousel" id="swiper" :style='{"boxShadow":"3px 0 6px","margin":"0 auto","borderColor":"rgba(0,0,0,.3)","borderRadius":"00px","borderWidth":"0","width":"100%","borderStyle":"solid"}'>
+			  <div carousel-item id="swiper-item">
+				<div v-for="(item,index) in swiperList" :key="index">
+					<img style="width: 100%;height: 100%;object-fit:cover;" :src="item.img" />
+				</div>
+			  </div>
+			</div>
+			<!-- 轮播图 -->
+			
+			<!-- 标题 -->
+			<div class="index-title" :style='{"padding":"10px","boxShadow":"0 0 6px","margin":"10px auto","borderColor":"rgba(0,0,0,.3)","backgroundColor":"rgba(117, 138, 153, 1)","color":"rgba(226, 156, 69, 1)","borderRadius":"4px","borderWidth":"0","fontSize":"28px","borderStyle":"solid","height":"100px"}'>
+			  <span>RESOURCE / CENTER</span><span>资源中心</span>
+			</div>
+			<!-- 标题 -->
+
+			<!-- 资源中心内容 -->
+			<div class="resource-container">
+				<!-- 欢迎横幅 -->
+				<div class="welcome-banner">
+					<h2>欢迎来到资源中心</h2>
+					<p>这里汇集了丰富的教学资源和活动信息，助力您的学习和成长</p>
+				</div>
+				
+				<!-- 资源卡片网格 -->
+				<div class="resource-grid">
+					<!-- 活动大赛管理 -->
+					<div class="resource-card" @click="jump('./activity/index.html')">
+						<div class="resource-card-header">
+							<h3>活动大赛管理</h3>
+							<p>参与各类学术竞赛和实践活动</p>
+						</div>
+						<div class="resource-card-body">
+							<ul>
+								<li>
+									<i class="layui-icon layui-icon-trophy"></i>
+									<a href="javascript:void(0)" @click="jump('./activity/competition.html')">学术竞赛</a>
+									<span class="layui-badge layui-bg-blue">热门</span>
+								</li>
+								<li>
+									<i class="layui-icon layui-icon-group"></i>
+									<a href="javascript:void(0)" @click="jump('./activity/workshop.html')">实践工作坊</a>
+									<span class="layui-badge layui-bg-green">进行中</span>
+								</li>
+								<li>
+									<i class="layui-icon layui-icon-presentation"></i>
+									<a href="javascript:void(0)" @click="jump('./activity/seminar.html')">学术讲座</a>
+									<span class="layui-badge layui-bg-orange">即将开始</span>
+								</li>
+								<li>
+									<i class="layui-icon layui-icon-chart"></i>
+									<a href="javascript:void(0)" @click="jump('./activity/innovation.html')">创新项目</a>
+									<span class="layui-badge layui-bg-red">新</span>
+								</li>
+							</ul>
+							<div class="resource-stats">
+								<div class="stat-item">
+									<div class="stat-number">{{activityStats.total}}</div>
+									<div class="stat-label">总活动数</div>
+								</div>
+								<div class="stat-item">
+									<div class="stat-number">{{activityStats.active}}</div>
+									<div class="stat-label">进行中</div>
+								</div>
+								<div class="stat-item">
+									<div class="stat-number">{{activityStats.participants}}</div>
+									<div class="stat-label">参与人数</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					
+					<!-- 对外服务管理 -->
+					<div class="resource-card" @click="jump('./service/index.html')">
+						<div class="resource-card-header">
+							<h3>对外服务管理</h3>
+							<p>提供专业的技术支持和咨询服务</p>
+						</div>
+						<div class="resource-card-body">
+							<ul>
+								<li>
+									<i class="layui-icon layui-icon-service"></i>
+									<a href="javascript:void(0)" @click="jump('./service/consulting.html')">技术咨询</a>
+									<span class="layui-badge layui-bg-blue">专业</span>
+								</li>
+								<li>
+									<i class="layui-icon layui-icon-upload"></i>
+									<a href="javascript:void(0)" @click="jump('./service/training.html')">培训服务</a>
+									<span class="layui-badge layui-bg-green">可预约</span>
+								</li>
+								<li>
+									<i class="layui-icon layui-icon-util"></i>
+									<a href="javascript:void(0)" @click="jump('./service/support.html')">技术支持</a>
+									<span class="layui-badge layui-bg-orange">24/7</span>
+								</li>
+								<li>
+									<i class="layui-icon layui-icon-dialogue"></i>
+									<a href="javascript:void(0)" @click="jump('./service/cooperation.html')">合作项目</a>
+									<span class="layui-badge layui-bg-red">新</span>
+								</li>
+							</ul>
+							<div class="resource-stats">
+								<div class="stat-item">
+									<div class="stat-number">{{serviceStats.total}}</div>
+									<div class="stat-label">服务项目</div>
+								</div>
+								<div class="stat-item">
+									<div class="stat-number">{{serviceStats.available}}</div>
+									<div class="stat-label">可预约</div>
+								</div>
+								<div class="stat-item">
+									<div class="stat-number">{{serviceStats.clients}}</div>
+									<div class="stat-label">服务客户</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<!-- 资源中心内容 -->
+		</div>
+
+		<!-- layui -->
+		<script src="../../layui/layui.js"></script>
+		<!-- vue -->
+		<script src="../../js/vue.js"></script>
+		<!-- 组件配置信息 -->
+		<script src="../../js/config.js"></script>
+		<!-- 扩展插件配置信息 -->
+		<script src="../../modules/config.js"></script>
+		<!-- 工具方法 -->
+		<script src="../../js/utils.js"></script>
+		<script>
+			var vue = new Vue({
+				el: '#app',
+				data: {
+					// 轮播图
+					swiperList: [{
+						img: '../../img/banner.jpg'
+					}],
+					// 活动大赛统计
+					activityStats: {
+						total: 15,
+						active: 8,
+						participants: 1200
+					},
+					// 对外服务统计
+					serviceStats: {
+						total: 12,
+						available: 10,
+						clients: 85
+					}
+				},
+				methods: {
+					jump(url) {
+						jump(url)
+					}
+				},
+				mounted: function() {
+					// 检查登录状态
+					let token = localStorage.getItem('Token');
+					if (!token) {
+						layer.msg('请先登录', {
+							time: 2000,
+							icon: 5
+						}, function() {
+							window.location.href = '../login/login.html';
+						});
+						return;
+					}
+				}
+			})
+
+			layui.use(['layer', 'element', 'carousel', 'http', 'jquery'], function() {
+				var layer = layui.layer;
+				var element = layui.element;
+				var carousel = layui.carousel;
+				var http = layui.http;
+				var jquery = layui.jquery;
+
+				// 获取轮播图 数据
+				http.request('config/list', 'get', {
+					page: 1,
+					limit: 5
+				}, function(res) {
+					if (res.data.list.length > 0) {
+						var swiperItemHtml = '';
+						for (let item of res.data.list) {
+							if (item.name.indexOf('picture') >= 0 && item.value && item.value != "" && item.value != null) {
+								swiperItemHtml +=
+									'<div>' +
+									'<img class="swiper-item" style="width: 100%;height: 100%;object-fit:cover;" src="' + item.value + '">' +
+									'</div>';
+							}
+						}
+						jquery('#swiper-item').html(swiperItemHtml);
+						// 轮播图
+						vue.$nextTick(() => {
+							carousel.render({
+								elem: '#swiper',
+								width: '100%',
+								height: '520px',
+								arrow: 'hover',
+								anim: 'default',
+								autoplay: 'true',
+								interval: '3000',
+								indicator: 'inside'
+							});
+						})
+					}
+				});
+			})
+		</script>
+	</body>
+</html> 

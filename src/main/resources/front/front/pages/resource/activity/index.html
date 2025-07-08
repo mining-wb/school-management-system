@@ -1,0 +1,412 @@
+<!-- 活动大赛管理 -->
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+		<title>活动大赛管理</title>
+		<link rel="stylesheet" href="../../../layui/css/layui.css">
+		<!-- 样式 -->
+		<link rel="stylesheet" href="../../../css/style.css" />
+		<!-- 主题（主要颜色设置） -->
+		<link rel="stylesheet" href="../../../css/theme.css" />
+		<!-- 通用的css -->
+		<link rel="stylesheet" href="../../../css/common.css" />
+		<style>
+			.activity-container {
+				max-width: 1200px;
+				margin: 20px auto;
+				padding: 0 20px;
+			}
+			
+			.activity-header {
+				background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+				color: white;
+				padding: 40px;
+				border-radius: 12px;
+				text-align: center;
+				margin-bottom: 30px;
+			}
+			
+			.activity-header h2 {
+				margin: 0 0 10px 0;
+				font-size: 32px;
+				font-weight: 600;
+			}
+			
+			.activity-header p {
+				margin: 0;
+				font-size: 16px;
+				opacity: 0.9;
+			}
+			
+			.activity-grid {
+				display: grid;
+				grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+				gap: 25px;
+				margin-top: 30px;
+			}
+			
+			.activity-card {
+				background: #fff;
+				border-radius: 12px;
+				box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+				overflow: hidden;
+				transition: all 0.3s ease;
+			}
+			
+			.activity-card:hover {
+				transform: translateY(-5px);
+				box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+			}
+			
+			.activity-card-image {
+				height: 200px;
+				background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				color: white;
+				font-size: 48px;
+			}
+			
+			.activity-card-content {
+				padding: 25px;
+			}
+			
+			.activity-card-title {
+				font-size: 20px;
+				font-weight: 600;
+				margin-bottom: 10px;
+				color: #333;
+			}
+			
+			.activity-card-desc {
+				color: #666;
+				margin-bottom: 20px;
+				line-height: 1.6;
+			}
+			
+			.activity-card-stats {
+				display: flex;
+				justify-content: space-between;
+				margin-bottom: 20px;
+				padding: 15px;
+				background: #f8f9fa;
+				border-radius: 8px;
+			}
+			
+			.stat-item {
+				text-align: center;
+			}
+			
+			.stat-number {
+				font-size: 18px;
+				font-weight: bold;
+				color: #667eea;
+			}
+			
+			.stat-label {
+				font-size: 12px;
+				color: #666;
+				margin-top: 5px;
+			}
+			
+			.activity-card-actions {
+				display: flex;
+				gap: 10px;
+			}
+			
+			.layui-btn {
+				flex: 1;
+				text-align: center;
+			}
+			
+			.back-btn {
+				position: fixed;
+				top: 20px;
+				left: 20px;
+				z-index: 1000;
+				background: rgba(0,0,0,0.7);
+				color: white;
+				border: none;
+				padding: 10px 20px;
+				border-radius: 25px;
+				cursor: pointer;
+				transition: all 0.3s ease;
+			}
+			
+			.back-btn:hover {
+				background: rgba(0,0,0,0.9);
+			}
+		</style>
+	</head>
+	<body>
+		<div id="app">
+			<!-- 返回按钮 -->
+			<button class="back-btn" @click="goBack">
+				<i class="layui-icon layui-icon-left"></i> 返回资源中心
+			</button>
+			
+			<!-- 轮播图 -->
+			<div class="layui-carousel" id="swiper" :style='{"boxShadow":"3px 0 6px","margin":"0 auto","borderColor":"rgba(0,0,0,.3)","borderRadius":"00px","borderWidth":"0","width":"100%","borderStyle":"solid"}'>
+			  <div carousel-item id="swiper-item">
+				<div v-for="(item,index) in swiperList" :key="index">
+					<img style="width: 100%;height: 100%;object-fit:cover;" :src="item.img" />
+				</div>
+			  </div>
+			</div>
+			<!-- 轮播图 -->
+			
+			<!-- 标题 -->
+			<div class="index-title" :style='{"padding":"10px","boxShadow":"0 0 6px","margin":"10px auto","borderColor":"rgba(0,0,0,.3)","backgroundColor":"rgba(117, 138, 153, 1)","color":"rgba(226, 156, 69, 1)","borderRadius":"4px","borderWidth":"0","fontSize":"28px","borderStyle":"solid","height":"100px"}'>
+			  <span>ACTIVITY / MANAGEMENT</span><span>活动大赛管理</span>
+			</div>
+			<!-- 标题 -->
+
+			<!-- 活动大赛管理内容 -->
+			<div class="activity-container">
+				<!-- 欢迎横幅 -->
+				<div class="activity-header">
+					<h2>活动大赛管理</h2>
+					<p>参与各类学术竞赛和实践活动，提升专业技能和综合素质</p>
+				</div>
+				
+				<!-- 活动卡片网格 -->
+				<div class="activity-grid">
+					<!-- 学术竞赛 -->
+					<div class="activity-card">
+						<div class="activity-card-image">
+							<i class="layui-icon layui-icon-trophy"></i>
+						</div>
+						<div class="activity-card-content">
+							<div class="activity-card-title">学术竞赛</div>
+							<div class="activity-card-desc">
+								参与各类学术竞赛，展示专业技能，获得荣誉证书和丰厚奖励。包括程序设计竞赛、数学建模竞赛、创新创业大赛等。
+							</div>
+							<div class="activity-card-stats">
+								<div class="stat-item">
+									<div class="stat-number">{{competitionStats.total}}</div>
+									<div class="stat-label">竞赛项目</div>
+								</div>
+								<div class="stat-item">
+									<div class="stat-number">{{competitionStats.active}}</div>
+									<div class="stat-label">进行中</div>
+								</div>
+								<div class="stat-item">
+									<div class="stat-number">{{competitionStats.participants}}</div>
+									<div class="stat-label">参与人数</div>
+								</div>
+							</div>
+							<div class="activity-card-actions">
+								<button class="layui-btn layui-btn-primary" @click="jump('./competition.html')">查看详情</button>
+								<button class="layui-btn" @click="jump('./competition/apply.html')">立即报名</button>
+							</div>
+						</div>
+					</div>
+					
+					<!-- 实践工作坊 -->
+					<div class="activity-card">
+						<div class="activity-card-image">
+							<i class="layui-icon layui-icon-group"></i>
+						</div>
+						<div class="activity-card-content">
+							<div class="activity-card-title">实践工作坊</div>
+							<div class="activity-card-desc">
+								参与专业实践工作坊，通过实际操作提升技能水平。涵盖软件开发、数据分析、人工智能等多个领域。
+							</div>
+							<div class="activity-card-stats">
+								<div class="stat-item">
+									<div class="stat-number">{{workshopStats.total}}</div>
+									<div class="stat-label">工作坊</div>
+								</div>
+								<div class="stat-item">
+									<div class="stat-number">{{workshopStats.available}}</div>
+									<div class="stat-label">可预约</div>
+								</div>
+								<div class="stat-item">
+									<div class="stat-number">{{workshopStats.participants}}</div>
+									<div class="stat-label">参与人数</div>
+								</div>
+							</div>
+							<div class="activity-card-actions">
+								<button class="layui-btn layui-btn-primary" @click="jump('./workshop.html')">查看详情</button>
+								<button class="layui-btn" @click="jump('./workshop/apply.html')">立即预约</button>
+							</div>
+						</div>
+					</div>
+					
+					<!-- 学术讲座 -->
+					<div class="activity-card">
+						<div class="activity-card-image">
+							<i class="layui-icon layui-icon-presentation"></i>
+						</div>
+						<div class="activity-card-content">
+							<div class="activity-card-title">学术讲座</div>
+							<div class="activity-card-desc">
+								参加专业学术讲座，了解前沿技术动态，与行业专家面对面交流，拓展知识视野。
+							</div>
+							<div class="activity-card-stats">
+								<div class="stat-item">
+									<div class="stat-number">{{seminarStats.total}}</div>
+									<div class="stat-label">讲座场次</div>
+								</div>
+								<div class="stat-item">
+									<div class="stat-number">{{seminarStats.upcoming}}</div>
+									<div class="stat-label">即将开始</div>
+								</div>
+								<div class="stat-item">
+									<div class="stat-number">{{seminarStats.attendees}}</div>
+									<div class="stat-label">参与人数</div>
+								</div>
+							</div>
+							<div class="activity-card-actions">
+								<button class="layui-btn layui-btn-primary" @click="jump('./seminar.html')">查看详情</button>
+								<button class="layui-btn" @click="jump('./seminar/register.html')">立即报名</button>
+							</div>
+						</div>
+					</div>
+					
+					<!-- 创新项目 -->
+					<div class="activity-card">
+						<div class="activity-card-image">
+							<i class="layui-icon layui-icon-chart"></i>
+						</div>
+						<div class="activity-card-content">
+							<div class="activity-card-title">创新项目</div>
+							<div class="activity-card-desc">
+								参与创新项目开发，将理论知识转化为实际应用，培养创新思维和团队协作能力。
+							</div>
+							<div class="activity-card-stats">
+								<div class="stat-item">
+									<div class="stat-number">{{innovationStats.total}}</div>
+									<div class="stat-label">项目数量</div>
+								</div>
+								<div class="stat-item">
+									<div class="stat-number">{{innovationStats.recruiting}}</div>
+									<div class="stat-label">招募中</div>
+								</div>
+								<div class="stat-item">
+									<div class="stat-number">{{innovationStats.members}}</div>
+									<div class="stat-label">项目成员</div>
+								</div>
+							</div>
+							<div class="activity-card-actions">
+								<button class="layui-btn layui-btn-primary" @click="jump('./innovation.html')">查看详情</button>
+								<button class="layui-btn" @click="jump('./innovation/join.html')">加入项目</button>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<!-- 活动大赛管理内容 -->
+		</div>
+
+		<!-- layui -->
+		<script src="../../../layui/layui.js"></script>
+		<!-- vue -->
+		<script src="../../../js/vue.js"></script>
+		<!-- 组件配置信息 -->
+		<script src="../../../js/config.js"></script>
+		<!-- 扩展插件配置信息 -->
+		<script src="../../../modules/config.js"></script>
+		<!-- 工具方法 -->
+		<script src="../../../js/utils.js"></script>
+		<script>
+			var vue = new Vue({
+				el: '#app',
+				data: {
+					// 轮播图
+					swiperList: [{
+						img: '../../../img/banner.jpg'
+					}],
+					// 学术竞赛统计
+					competitionStats: {
+						total: 8,
+						active: 5,
+						participants: 450
+					},
+					// 实践工作坊统计
+					workshopStats: {
+						total: 12,
+						available: 8,
+						participants: 320
+					},
+					// 学术讲座统计
+					seminarStats: {
+						total: 25,
+						upcoming: 6,
+						attendees: 1200
+					},
+					// 创新项目统计
+					innovationStats: {
+						total: 15,
+						recruiting: 7,
+						members: 180
+					}
+				},
+				methods: {
+					jump(url) {
+						jump(url)
+					},
+					goBack() {
+						window.location.href = '../index.html';
+					}
+				},
+				mounted: function() {
+					// 检查登录状态
+					let token = localStorage.getItem('Token');
+					if (!token) {
+						layer.msg('请先登录', {
+							time: 2000,
+							icon: 5
+						}, function() {
+							window.location.href = '../../login/login.html';
+						});
+						return;
+					}
+				}
+			})
+
+			layui.use(['layer', 'element', 'carousel', 'http', 'jquery'], function() {
+				var layer = layui.layer;
+				var element = layui.element;
+				var carousel = layui.carousel;
+				var http = layui.http;
+				var jquery = layui.jquery;
+
+				// 获取轮播图 数据
+				http.request('config/list', 'get', {
+					page: 1,
+					limit: 5
+				}, function(res) {
+					if (res.data.list.length > 0) {
+						var swiperItemHtml = '';
+						for (let item of res.data.list) {
+							if (item.name.indexOf('picture') >= 0 && item.value && item.value != "" && item.value != null) {
+								swiperItemHtml +=
+									'<div>' +
+									'<img class="swiper-item" style="width: 100%;height: 100%;object-fit:cover;" src="' + item.value + '">' +
+									'</div>';
+							}
+						}
+						jquery('#swiper-item').html(swiperItemHtml);
+						// 轮播图
+						vue.$nextTick(() => {
+							carousel.render({
+								elem: '#swiper',
+								width: '100%',
+								height: '520px',
+								arrow: 'hover',
+								anim: 'default',
+								autoplay: 'true',
+								interval: '3000',
+								indicator: 'inside'
+							});
+						})
+					}
+				});
+			})
+		</script>
+	</body>
+</html> 
