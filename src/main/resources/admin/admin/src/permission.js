@@ -4,8 +4,8 @@ import { hasPermission } from '@/utils/permission'
 
 // 路由守卫
 router.beforeEach((to, from, next) => {
-  // 登录页面不需要验证
-  if (to.path === '/login' || to.path === '/register') {
+  // 登录页面和入口页面不需要验证
+  if (to.path === '/login' || to.path === '/register' || to.path === '/entry') {
     next()
     return
   }

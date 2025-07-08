@@ -9,6 +9,7 @@ Vue.use(VueRouter);
 import Index from '@/views/index'
 import Home from '@/views/home'
 import Login from '@/views/login'
+import Entry from '@/views/entry'
 import NotFound from '@/views/404'
 import UpdatePassword from '@/views/update-password'
 import pay from '@/views/pay'
@@ -195,8 +196,14 @@ const routes = [{
     meta: {icon:'', title:'register'}
   },
   {
+    path: '/entry',
+    name: 'entry',
+    component: Entry,
+    meta: {icon:'', title:'entry'}
+  },
+  {
     path: '/',
-    redirect: '/index'
+    redirect: '/entry'
   }, /*默认跳转路由*/
   {
     path: '*',
@@ -209,36 +216,36 @@ const router = new VueRouter({
     routes
 })
 
-// 全局前置守卫
-router.beforeEach((to, from, next) => {
-    let token = storage.get("Token");
-    let role = storage.get("role") || storage.get("userTable");
+// 全局前置守卫 - 注释掉，因为permission.js中已经有路由守卫了
+// router.beforeEach((to, from, next) => {
+//     let token = storage.get("Token");
+//     let role = storage.get("role") || storage.get("userTable");
     
-    // 不需要权限的路由
-    const publicPages = ['/login', '/register'];
-    const authRequired = !publicPages.includes(to.path);
+//     // 不需要权限的路由
+//     const publicPages = ['/login', '/register', '/entry'];
+//     const authRequired = !publicPages.includes(to.path);
     
-    if (authRequired) {
-        if (!token) {
-            // 未登录，跳转到登录页
-            next('/login');
-            return;
-        }
+//     if (authRequired) {
+//         if (!token) {
+//             // 未登录，跳转到登录页
+//             next('/login');
+//             return;
+//         }
         
-        if (to.meta.requiresAuth) {
-            // 检查是否有访问该菜单的权限
-            if (hasPermission(role, to.meta.menu)) {
-                next();
-            } else {
-                // 无权限访问，跳转到首页
-                next('/index');
-            }
-        } else {
-            next();
-        }
-    } else {
-        next();
-    }
-});
+//         if (to.meta.requiresAuth) {
+//             // 检查是否有访问该菜单的权限
+//             if (hasPermission(role, to.meta.menu)) {
+//                 next();
+//             } else {
+//                 // 无权限访问，跳转到首页
+//                 next('/index');
+//             }
+//         } else {
+//             next();
+//         }
+//     } else {
+//         next();
+//     }
+// });
 
 export default router;
