@@ -35,6 +35,9 @@
           header-align="center"
           align="center"
           label="创建时间">
+          <template slot-scope="scope">
+            {{ formatTime(scope.row.createTime) }}
+          </template>
         </el-table-column>
         <el-table-column
           fixed="right"
@@ -122,6 +125,24 @@ export default {
     this.getDataList()
   },
   methods: {
+    // 格式化时间
+    formatTime(time) {
+      if (!time) return ''
+      // 如果是时间戳，转换为日期
+      if (typeof time === 'number') {
+        const date = new Date(time)
+        return date.toLocaleString('zh-CN', {
+          year: 'numeric',
+          month: '2-digit',
+          day: '2-digit',
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit'
+        })
+      }
+      // 如果是字符串，直接返回
+      return time
+    },
     // 获取数据列表
     getDataList() {
       this.dataListLoading = true
@@ -203,9 +224,9 @@ export default {
         type: 'warning'
       }).then(() => {
         this.$http({
-          url: this.$http.adornUrl('/role/delete/' + id),
+          url: this.$http.adornUrl('/role/delete'),
           method: 'post',
-          data: this.$http.adornData()
+          data: this.$http.adornData([id])
         }).then(({data}) => {
           if (data && data.code === 0) {
             this.$message({
@@ -230,15 +251,15 @@ export default {
 .main-content {
   padding: 20px;
 }
-
 .title {
   margin-bottom: 20px;
 }
-
+.add-btn {
+  margin-bottom: 20px;
+}
 .table-content {
   background: #fff;
   padding: 20px;
   border-radius: 4px;
-  box-shadow: 0 2px 12px 0 rgba(0,0,0,.1);
 }
 </style> 
