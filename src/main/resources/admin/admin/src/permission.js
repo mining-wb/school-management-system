@@ -21,6 +21,12 @@ router.beforeEach((to, from, next) => {
   const role = storage.get('role')
   const userInfo = storage.get('userInfo')
 
+  // 个人中心页面对所有登录用户开放
+  if (to.path === '/index/center' || to.name === 'center') {
+    next()
+    return
+  }
+
   // 如果路由需要权限验证
   if (to.meta.requiresAuth) {
     // 检查是否有权限访问该菜单

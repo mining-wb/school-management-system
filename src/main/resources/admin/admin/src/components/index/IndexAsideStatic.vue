@@ -23,7 +23,7 @@
         </el-menu-item>
 
         <!-- 个人中心 -->
-        <el-menu-item index="/center" @click="goto('/center')">
+        <el-menu-item index="/index/center" @click="goto('/index/center')">
           <i class="el-icon-user"></i>
           <span slot="title">个人中心</span>
         </el-menu-item>
