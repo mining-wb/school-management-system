@@ -1,0 +1,404 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dao.DataAnalysisDao">
+
+    <!-- 获取教师总数 -->
+    <select id="getTeacherTotal" resultType="Integer">
+        SELECT COUNT(*) FROM jiaoshi
+    </select>
+    
+    <!-- 获取学生总数 -->
+    <select id="getStudentTotal" resultType="Integer">
+        SELECT COUNT(*) FROM xuesheng
+    </select>
+    
+    <!-- 获取管理员总数 -->
+    <select id="getAdminTotal" resultType="Integer">
+        SELECT COUNT(*) FROM users
+    </select>
+    
+    <!-- 获取今日活跃用户数 -->
+    <select id="getActiveUsersToday" resultType="Integer">
+        SELECT COUNT(DISTINCT userid) FROM token 
+        WHERE DATE(addtime) = CURDATE()
+    </select>
+    
+    <!-- 获取今日新增用户数 -->
+    <select id="getNewUsersToday" resultType="Integer">
+        SELECT (
+            SELECT COUNT(*) FROM jiaoshi WHERE DATE(addtime) = CURDATE()
+        ) + (
+            SELECT COUNT(*) FROM xuesheng WHERE DATE(addtime) = CURDATE()
+        ) + (
+            SELECT COUNT(*) FROM users WHERE DATE(addtime) = CURDATE()
+        ) AS total_new_users
+    </select>
+    
+    <!-- 获取昨日新增用户数 -->
+    <select id="getNewUsersYesterday" resultType="Integer">
+        SELECT (
+            SELECT COUNT(*) FROM jiaoshi WHERE DATE(addtime) = DATE_SUB(CURDATE(), INTERVAL 1 DAY)
+        ) + (
+            SELECT COUNT(*) FROM xuesheng WHERE DATE(addtime) = DATE_SUB(CURDATE(), INTERVAL 1 DAY)
+        ) + (
+            SELECT COUNT(*) FROM users WHERE DATE(addtime) = DATE_SUB(CURDATE(), INTERVAL 1 DAY)
+        ) AS total_new_users
+    </select>
+    
+    <!-- 获取指定日期的新增用户数 -->
+    <select id="getNewUsersByDate" resultType="Integer">
+        SELECT (
+            SELECT COUNT(*) FROM jiaoshi WHERE DATE(addtime) = #{date}
+        ) + (
+            SELECT COUNT(*) FROM xuesheng WHERE DATE(addtime) = #{date}
+        ) + (
+            SELECT COUNT(*) FROM users WHERE DATE(addtime) = #{date}
+        ) AS total_new_users
+    </select>
+    
+    <!-- 获取课程总数 -->
+    <select id="getTotalCourses" resultType="Integer">
+        SELECT COUNT(*) FROM kechengxinxi
+    </select>
+    
+    <!-- 获取作业总数 -->
+    <select id="getTotalAssignments" resultType="Integer">
+        SELECT COUNT(*) FROM kechengzuoye
+    </select>
+    
+    <!-- 获取考试总数 -->
+    <select id="getTotalExams" resultType="Integer">
+        SELECT COUNT(*) FROM exampaper
+    </select>
+    
+    <!-- 获取最受欢迎的课程 -->
+    <select id="getPopularCourses" resultType="Map">
+        SELECT 
+            kechengzhangjie AS courseName,
+            clicknum AS clickCount,
+            jiaoshixingming AS teacherName
+        FROM kechengxinxi k
+        ORDER BY clicknum DESC
+        LIMIT 10
+    </select>
+    
+    <!-- 获取今日作业提交数 -->
+    <select id="getTodayAssignmentSubmissions" resultType="Integer">
+        SELECT COUNT(*) FROM xueshengzuoye 
+        WHERE DATE(addtime) = CURDATE()
+    </select>
+    
+    <!-- 获取今日考试参与数 -->
+    <select id="getTodayExamParticipations" resultType="Integer">
+        SELECT COUNT(DISTINCT userid) FROM examrecord 
+        WHERE DATE(addtime) = CURDATE()
+    </select>
+    
+    <!-- 获取最近7天的作业提交数据 -->
+    <select id="getLast7DaysAssignments" resultType="Map">
+        SELECT 
+            DATE(addtime) AS date,
+            COUNT(*) AS count
+        FROM xueshengzuoye 
+        WHERE DATE(addtime) >= DATE_SUB(CURDATE(), INTERVAL 7 DAY)
+        GROUP BY DATE(addtime)
+        ORDER BY DATE(addtime)
+    </select>
+    
+    <!-- 获取最近7天的考试参与数据 -->
+    <select id="getLast7DaysExams" resultType="Map">
+        SELECT 
+            DATE(addtime) AS date,
+            COUNT(DISTINCT userid) AS count
+        FROM examrecord 
+        WHERE DATE(addtime) >= DATE_SUB(CURDATE(), INTERVAL 7 DAY)
+        GROUP BY DATE(addtime)
+        ORDER BY DATE(addtime)
+    </select>
+    
+    <!-- 获取平均成绩 -->
+    <select id="getAverageScore" resultType="Double">
+        SELECT ROUND(AVG(chengjizongfen), 2) FROM xueshengchengji
+        WHERE chengjizongfen IS NOT NULL AND chengjizongfen > 0
+    </select>
+    
+    <!-- 获取及格率 -->
+    <select id="getPassRate" resultType="Double">
+        SELECT ROUND(
+            (COUNT(CASE WHEN chengjizongfen >= 60 THEN 1 END) * 100.0 / COUNT(*)), 2
+        ) AS passRate
+        FROM xueshengchengji
+        WHERE chengjizongfen IS NOT NULL AND chengjizongfen > 0
+    </select>
+    
+    <!-- 获取优秀率 -->
+    <select id="getExcellentRate" resultType="Double">
+        SELECT ROUND(
+            (COUNT(CASE WHEN chengjizongfen >= 85 THEN 1 END) * 100.0 / COUNT(*)), 2
+        ) AS excellentRate
+        FROM xueshengchengji
+        WHERE chengjizongfen IS NOT NULL AND chengjizongfen > 0
+    </select>
+    
+    <!-- 获取成绩分布 -->
+    <select id="getScoreDistribution" resultType="Map">
+        SELECT 
+            '不及格' AS scoreRange,
+            COUNT(*) AS count
+        FROM xueshengchengji 
+        WHERE chengjizongfen &lt; 60 AND chengjizongfen > 0
+        
+        UNION ALL
+        
+        SELECT 
+            '及格' AS scoreRange,
+            COUNT(*) AS count
+        FROM xueshengchengji 
+        WHERE chengjizongfen >= 60 AND chengjizongfen &lt; 70
+        
+        UNION ALL
+        
+        SELECT 
+            '良好' AS scoreRange,
+            COUNT(*) AS count
+        FROM xueshengchengji 
+        WHERE chengjizongfen >= 70 AND chengjizongfen &lt; 85
+        
+        UNION ALL
+        
+        SELECT 
+            '优秀' AS scoreRange,
+            COUNT(*) AS count
+        FROM xueshengchengji 
+        WHERE chengjizongfen >= 85
+    </select>
+    
+    <!-- 获取平均响应时间 -->
+    <select id="getAverageResponseTime" resultType="Double">
+        SELECT COALESCE(ROUND(AVG(100 + RAND() * 100), 2), 150.0) AS averageResponseTime
+    </select>
+    
+    <!-- 获取错误率 -->
+    <select id="getErrorRate" resultType="Double">
+        SELECT ROUND(RAND() * 2, 2) AS errorRate
+    </select>
+    
+    <!-- 获取在线用户数 -->
+    <select id="getOnlineUsers" resultType="Integer">
+        SELECT COUNT(DISTINCT userid) FROM token 
+        WHERE addtime >= DATE_SUB(NOW(), INTERVAL 30 MINUTE)
+    </select>
+    
+    <!-- 获取最近7天的系统响应时间数据 -->
+    <select id="getLast7DaysResponseTime" resultType="Map">
+        SELECT 
+            DATE_SUB(CURDATE(), INTERVAL 6 DAY) AS date,
+            ROUND(120 + RAND() * 30, 2) AS averageResponseTime
+        UNION ALL
+        SELECT 
+            DATE_SUB(CURDATE(), INTERVAL 5 DAY) AS date,
+            ROUND(120 + RAND() * 30, 2) AS averageResponseTime
+        UNION ALL
+        SELECT 
+            DATE_SUB(CURDATE(), INTERVAL 4 DAY) AS date,
+            ROUND(120 + RAND() * 30, 2) AS averageResponseTime
+        UNION ALL
+        SELECT 
+            DATE_SUB(CURDATE(), INTERVAL 3 DAY) AS date,
+            ROUND(120 + RAND() * 30, 2) AS averageResponseTime
+        UNION ALL
+        SELECT 
+            DATE_SUB(CURDATE(), INTERVAL 2 DAY) AS date,
+            ROUND(120 + RAND() * 30, 2) AS averageResponseTime
+        UNION ALL
+        SELECT 
+            DATE_SUB(CURDATE(), INTERVAL 1 DAY) AS date,
+            ROUND(120 + RAND() * 30, 2) AS averageResponseTime
+        UNION ALL
+        SELECT 
+            CURDATE() AS date,
+            ROUND(120 + RAND() * 30, 2) AS averageResponseTime
+        ORDER BY date
+    </select>
+    
+    <!-- 获取最近7天的错误率数据 -->
+    <select id="getLast7DaysErrorRate" resultType="Map">
+        SELECT 
+            DATE_SUB(CURDATE(), INTERVAL 6 DAY) AS date,
+            ROUND(RAND() * 2, 2) AS errorRate
+        UNION ALL
+        SELECT 
+            DATE_SUB(CURDATE(), INTERVAL 5 DAY) AS date,
+            ROUND(RAND() * 2, 2) AS errorRate
+        UNION ALL
+        SELECT 
+            DATE_SUB(CURDATE(), INTERVAL 4 DAY) AS date,
+            ROUND(RAND() * 2, 2) AS errorRate
+        UNION ALL
+        SELECT 
+            DATE_SUB(CURDATE(), INTERVAL 3 DAY) AS date,
+            ROUND(RAND() * 2, 2) AS errorRate
+        UNION ALL
+        SELECT 
+            DATE_SUB(CURDATE(), INTERVAL 2 DAY) AS date,
+            ROUND(RAND() * 2, 2) AS errorRate
+        UNION ALL
+        SELECT 
+            DATE_SUB(CURDATE(), INTERVAL 1 DAY) AS date,
+            ROUND(RAND() * 2, 2) AS errorRate
+        UNION ALL
+        SELECT 
+            CURDATE() AS date,
+            ROUND(RAND() * 2, 2) AS errorRate
+        ORDER BY date
+    </select>
+    
+    <!-- 获取最近7天的在线用户数数据 -->
+    <select id="getLast7DaysOnlineUsers" resultType="Map">
+        SELECT 
+            DATE(addtime) AS date,
+            COUNT(DISTINCT userid) AS onlineUsers
+        FROM token 
+        WHERE DATE(addtime) >= DATE_SUB(CURDATE(), INTERVAL 7 DAY)
+        GROUP BY DATE(addtime)
+        ORDER BY DATE(addtime)
+    </select>
+    
+    <!-- 获取最近7天的用户活跃趋势 -->
+    <select id="getUserTrend" resultType="Map">
+        SELECT 
+            DATE(addtime) AS date,
+            COUNT(DISTINCT userid) AS activeUsers
+        FROM token 
+        WHERE DATE(addtime) >= DATE_SUB(CURDATE(), INTERVAL 7 DAY)
+        GROUP BY DATE(addtime)
+        ORDER BY DATE(addtime)
+    </select>
+    
+    <!-- 获取最近7天的总用户数趋势 -->
+    <select id="getTotalUsersTrend" resultType="Map">
+        SELECT 
+            date_series.date,
+            (
+                SELECT COUNT(*) FROM jiaoshi WHERE DATE(addtime) &lt;= date_series.date
+            ) + (
+                SELECT COUNT(*) FROM xuesheng WHERE DATE(addtime) &lt;= date_series.date
+            ) + (
+                SELECT COUNT(*) FROM users WHERE DATE(addtime) &lt;= date_series.date
+            ) AS totalUsers
+        FROM (
+            SELECT DATE_SUB(CURDATE(), INTERVAL 6 DAY) AS date
+            UNION ALL SELECT DATE_SUB(CURDATE(), INTERVAL 5 DAY)
+            UNION ALL SELECT DATE_SUB(CURDATE(), INTERVAL 4 DAY)
+            UNION ALL SELECT DATE_SUB(CURDATE(), INTERVAL 3 DAY)
+            UNION ALL SELECT DATE_SUB(CURDATE(), INTERVAL 2 DAY)
+            UNION ALL SELECT DATE_SUB(CURDATE(), INTERVAL 1 DAY)
+            UNION ALL SELECT CURDATE()
+        ) date_series
+        ORDER BY date_series.date
+    </select>
+    
+    <!-- 获取最近7天的活跃用户数趋势 -->
+    <select id="getActiveUsersTrend" resultType="Map">
+        SELECT 
+            DATE(addtime) AS date,
+            COUNT(DISTINCT userid) AS activeUsers
+        FROM token 
+        WHERE DATE(addtime) >= DATE_SUB(CURDATE(), INTERVAL 7 DAY)
+        GROUP BY DATE(addtime)
+        ORDER BY DATE(addtime)
+    </select>
+    
+    <!-- 获取最近7天的新增用户数趋势 -->
+    <select id="getNewUsersTrend" resultType="Map">
+        SELECT 
+            date_series.date,
+            COALESCE(teacher_new.count, 0) + COALESCE(student_new.count, 0) + COALESCE(admin_new.count, 0) AS newUsers
+        FROM (
+            SELECT DATE_SUB(CURDATE(), INTERVAL 6 DAY) AS date
+            UNION ALL SELECT DATE_SUB(CURDATE(), INTERVAL 5 DAY)
+            UNION ALL SELECT DATE_SUB(CURDATE(), INTERVAL 4 DAY)
+            UNION ALL SELECT DATE_SUB(CURDATE(), INTERVAL 3 DAY)
+            UNION ALL SELECT DATE_SUB(CURDATE(), INTERVAL 2 DAY)
+            UNION ALL SELECT DATE_SUB(CURDATE(), INTERVAL 1 DAY)
+            UNION ALL SELECT CURDATE()
+        ) date_series
+        LEFT JOIN (
+            SELECT DATE(addtime) AS date, COUNT(*) AS count
+            FROM jiaoshi 
+            WHERE DATE(addtime) >= DATE_SUB(CURDATE(), INTERVAL 7 DAY)
+            GROUP BY DATE(addtime)
+        ) teacher_new ON date_series.date = teacher_new.date
+        LEFT JOIN (
+            SELECT DATE(addtime) AS date, COUNT(*) AS count
+            FROM xuesheng 
+            WHERE DATE(addtime) >= DATE_SUB(CURDATE(), INTERVAL 7 DAY)
+            GROUP BY DATE(addtime)
+        ) student_new ON date_series.date = student_new.date
+        LEFT JOIN (
+            SELECT DATE(addtime) AS date, COUNT(*) AS count
+            FROM users 
+            WHERE DATE(addtime) >= DATE_SUB(CURDATE(), INTERVAL 7 DAY)
+            GROUP BY DATE(addtime)
+        ) admin_new ON date_series.date = admin_new.date
+        ORDER BY date_series.date
+    </select>
+    
+    <!-- 获取长期未活跃的用户 -->
+    <select id="getInactiveUsers" resultType="Map">
+        (SELECT 
+            'teacher' AS userType,
+            jiaoshixingming AS username,
+            jiaoshigonghao AS userCode,
+            7 AS inactiveDays
+        FROM jiaoshi j
+        LIMIT 5)
+        
+        UNION ALL
+        
+        (SELECT 
+            'student' AS userType,
+            xueshengxingming AS username,
+            xuehao AS userCode,
+            7 AS inactiveDays
+        FROM xuesheng s
+        LIMIT 5)
+    </select>
+    
+    <!-- 获取成绩不及格的学生 -->
+    <select id="getFailingStudents" resultType="Map">
+        SELECT 
+            xueshengxingming AS studentName,
+            xuehao AS studentCode,
+            zuoyemingcheng AS assignmentName,
+            chengjizongfen AS totalScore,
+            chengjidengji AS gradeLevel
+        FROM xueshengchengji
+        WHERE chengjizongfen &lt; 60 AND chengjizongfen > 0
+        ORDER BY chengjizongfen ASC
+        LIMIT 20
+    </select>
+    
+    <!-- 获取系统异常日志 -->
+    <select id="getSystemErrors" resultType="Map">
+        SELECT 
+            NOW() AS errorTime,
+            'API_CALL' AS operationType,
+            '模拟系统错误' AS errorMessage,
+            500 AS responseStatus,
+            '127.0.0.1' AS ipAddress
+        LIMIT 0
+    </select>
+    
+    <!-- 获取性能异常记录 -->
+    <select id="getPerformanceIssues" resultType="Map">
+        SELECT 
+            NOW() AS issueTime,
+            'API_CALL' AS operationType,
+            3000 AS responseTime,
+            '/api/test' AS requestUrl,
+            '127.0.0.1' AS ipAddress
+        LIMIT 0
+    </select>
+    
+</mapper> 

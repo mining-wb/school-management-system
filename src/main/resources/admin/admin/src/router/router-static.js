@@ -36,6 +36,8 @@ import permissionTest from '@/views/permission-test'
 import role from '@/views/modules/role/list'
 import permission from '@/views/modules/permission/list'
 import users from '@/views/modules/users/list'
+import fenxi from '@/views/modules/fenxi/fenxi.vue'
+
 
 //2.配置路由   注意：名字
 const routes = [{
@@ -56,7 +58,14 @@ const routes = [{
       name: 'pay',
       component: pay,
       meta: {icon:'', title:'pay'}
-    }, {
+    }
+    ,{
+        path: 'fenxi',
+        name: 'fenxi',
+        component: fenxi,
+        meta: { requiresAuth: true, menu: 'fenxi' }
+      }
+    , {
       path: 'center',
       name: 'center',
       component: center,
