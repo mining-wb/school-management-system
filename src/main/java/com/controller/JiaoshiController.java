@@ -9,6 +9,8 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Date;
 import java.util.List;
+import java.util.stream.Collectors;
+
 import javax.servlet.http.HttpServletRequest;
 
 import com.utils.ValidatorUtils;
@@ -26,9 +28,15 @@ import com.annotation.IgnoreAuth;
 
 import com.entity.JiaoshiEntity;
 import com.entity.view.JiaoshiView;
+import com.entity.UserRoleEntity;
+import com.entity.RolePermissionEntity;
+import com.entity.PermissionEntity;
 
 import com.service.JiaoshiService;
 import com.service.TokenService;
+import com.service.UserRoleService;
+import com.service.RolePermissionService;
+import com.service.PermissionService;
 import com.utils.PageUtils;
 import com.utils.R;
 import com.utils.MD5Util;
@@ -52,6 +60,15 @@ public class JiaoshiController {
 	@Autowired
 	private TokenService tokenService;
 	
+	@Autowired
+	private UserRoleService userRoleService;
+	
+	@Autowired
+	private RolePermissionService rolePermissionService;
+	
+	@Autowired
+	private PermissionService permissionService;
+	
 	/**
 	 * 登录
 	 */
@@ -64,7 +81,61 @@ public class JiaoshiController {
 		}
 		
 		String token = tokenService.generateToken(user.getId(), username,"jiaoshi",  "管理员" );
-		return R.ok().put("token", token);
+		
+		// 获取用户权限列表
+		List<String> permissions = getUserPermissions(user.getId(), "jiaoshi");
+		
+		return R.ok()
+			.put("token", token)
+			.put("permissions", permissions);
+	}
+	
+	/**
+	 * 获取用户权限列表
+	 */
+	private List<String> getUserPermissions(Long userId, String userType) {
+		// 获取用户角色
+		List<UserRoleEntity> userRoles = userRoleService.selectList(
+			new EntityWrapper<UserRoleEntity>()
+				.eq("user_id", userId)
+				.eq("user_type", userType)
+		);
+		
+		if (userRoles.isEmpty()) {
+			return Arrays.asList();
+		}
+		
+		// 获取角色ID列表
+		List<Long> roleIds = userRoles.stream()
+			.map(UserRoleEntity::getRoleId)
+			.collect(Collectors.toList());
+		
+		// 获取角色权限
+		List<RolePermissionEntity> rolePermissions = rolePermissionService.selectList(
+			new EntityWrapper<RolePermissionEntity>()
+				.in("role_id", roleIds)
+		);
+		
+		if (rolePermissions.isEmpty()) {
+			return Arrays.asList();
+		}
+		
+		// 获取权限ID列表
+		List<Long> permissionIds = rolePermissions.stream()
+			.map(RolePermissionEntity::getPermissionId)
+			.distinct()
+			.collect(Collectors.toList());
+		
+		// 获取权限编码
+		List<PermissionEntity> permissions = permissionService.selectList(
+			new EntityWrapper<PermissionEntity>()
+				.in("id", permissionIds)
+				.eq("status", 1) // 只获取启用的权限
+		);
+		
+		return permissions.stream()
+			.map(PermissionEntity::getPermissionCode)
+			.collect(Collectors.toList());
 	}
 	
 	/**
@@ -101,6 +172,22 @@ public class JiaoshiController {
     	Long id = (Long)request.getSession().getAttribute("userId");
         JiaoshiEntity user = jiaoshiService.selectById(id);
         return R.ok().put("data", user);
+    }
+    
+    /**
+     * 获取当前用户权限列表
+     */
+    @RequestMapping("/permissions")
+    public R getCurrentUserPermissions(HttpServletRequest request){
+    	Long id = (Long)request.getSession().getAttribute("userId");
+    	String userType = (String)request.getSession().getAttribute("tableName");
+    	
+    	if (id == null || userType == null) {
+    		return R.error("用户未登录");
+    	}
+    	
+    	List<String> permissions = getUserPermissions(id, userType);
+    	return R.ok().put("permissions", permissions);
     }
     
     /**

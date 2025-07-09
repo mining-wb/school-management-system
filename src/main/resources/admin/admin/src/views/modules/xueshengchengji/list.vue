@@ -49,19 +49,19 @@
               type="danger"
               icon="el-icon-delete"
               @click="deleteHandler()"
-            >{{ contents.btnAdAllFont == 1?'删除':'' }}</el-button>
+            >{{ contents.btnAdAllFont == 1?'批量删除':'' }}</el-button>
             <el-button
               v-if="isAuth('xueshengchengji','删除') && contents.btnAdAllIcon == 1 && contents.btnAdAllIconPosition == 2 && contents.tableSelection"
               :disabled="dataListSelections.length <= 0"
               type="danger"
               @click="deleteHandler()"
-            >{{ contents.btnAdAllFont == 1?'删除':'' }}<i class="el-icon-delete el-icon--right" /></el-button>
+            >{{ contents.btnAdAllFont == 1?'批量删除':'' }}<i class="el-icon-delete el-icon--right" /></el-button>
             <el-button
               v-if="isAuth('xueshengchengji','删除') && contents.btnAdAllIcon == 0 && contents.tableSelection"
               :disabled="dataListSelections.length <= 0"
               type="danger"
               @click="deleteHandler()"
-            >{{ contents.btnAdAllFont == 1?'删除':'' }}</el-button>
+            >{{ contents.btnAdAllFont == 1?'批量删除':'' }}</el-button>
 
 
             <el-button

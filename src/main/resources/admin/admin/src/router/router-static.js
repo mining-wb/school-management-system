@@ -16,6 +16,7 @@ import pay from '@/views/pay'
 import register from '@/views/register'
 import center from '@/views/center'
 import adminexam from '@/views/modules/exampaperlist/exam'
+import permissionTest from '@/views/permission-test'
     import news from '@/views/modules/news/list'
     import examfailrecord from '@/views/modules/examfailrecord/list'
     import kechengzuoye from '@/views/modules/kechengzuoye/list'
@@ -60,6 +61,11 @@ const routes = [{
       name: 'center',
       component: center,
       meta: {icon:'', title:'center'}
+    }, {
+      path: 'permission-test',
+      name: 'permission-test',
+      component: permissionTest,
+      meta: {icon:'', title:'权限测试'}
     }
       ,{
 	path: 'news',

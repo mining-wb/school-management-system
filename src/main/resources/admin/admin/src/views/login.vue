@@ -176,6 +176,15 @@ export default {
           this.$storage.set("sessionTable", this.tableName);
           this.$storage.set("adminName", this.rulesForm.username);
           this.$storage.set("userInfo", data.data);
+          
+          // 存储后端返回的权限列表
+          if (data.permissions && Array.isArray(data.permissions)) {
+            this.$storage.set("permissions", data.permissions);
+          } else {
+            // 如果没有权限数据，设置默认权限
+            this.$storage.set("permissions", []);
+          }
+          
           this.$router.replace({ path: "/index/" });
         } else {
           this.$message.error(data.msg);

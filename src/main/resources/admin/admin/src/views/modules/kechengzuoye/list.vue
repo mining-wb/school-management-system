@@ -49,19 +49,19 @@
               type="danger"
               icon="el-icon-delete"
               @click="deleteHandler()"
-            >{{ contents.btnAdAllFont == 1?'删除':'' }}</el-button>
+            >{{ contents.btnAdAllFont == 1?'批量删除':'' }}</el-button>
             <el-button
               v-if="isAuth('kechengzuoye','删除') && contents.btnAdAllIcon == 1 && contents.btnAdAllIconPosition == 2 && contents.tableSelection"
               :disabled="dataListSelections.length <= 0"
               type="danger"
               @click="deleteHandler()"
-            >{{ contents.btnAdAllFont == 1?'删除':'' }}<i class="el-icon-delete el-icon--right" /></el-button>
+            >{{ contents.btnAdAllFont == 1?'批量删除':'' }}<i class="el-icon-delete el-icon--right" /></el-button>
             <el-button
               v-if="isAuth('kechengzuoye','删除') && contents.btnAdAllIcon == 0 && contents.tableSelection"
               :disabled="dataListSelections.length <= 0"
               type="danger"
               @click="deleteHandler()"
-            >{{ contents.btnAdAllFont == 1?'删除':'' }}</el-button>
+            >{{ contents.btnAdAllFont == 1?'批量删除':'' }}</el-button>
 
 
           </el-form-item>
@@ -465,9 +465,15 @@ export default {
         limit: this.pageSize,
         sort: 'id',
       }
+      
+      // 调试信息
+      console.log('当前用户角色:', this.$storage.get('role'));
+      console.log('当前用户名:', this.$storage.get('username'));
+      
       // 添加教师工号筛选
-      if(this.$storage.get('role') === 'jiaoshi') {
+      if(this.$storage.get('role') === 'jiaoshi' || this.$storage.get('tableName') === 'jiaoshi') {
         params['jiaoshigonghao'] = this.$storage.get('username');
+        console.log('添加教师工号筛选:', params['jiaoshigonghao']);
       }
       if(this.searchForm.zuoyemingcheng!='' && this.searchForm.zuoyemingcheng!=undefined){
         params['zuoyemingcheng'] = '%' + this.searchForm.zuoyemingcheng + '%'

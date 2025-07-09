@@ -5,7 +5,10 @@ package com.controller;
 import java.util.Arrays;
 import java.util.Calendar;
 import java.util.Date;
+import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 import javax.servlet.http.HttpServletRequest;
 
@@ -24,8 +27,14 @@ import com.annotation.IgnoreAuth;
 import com.baomidou.mybatisplus.mapper.EntityWrapper;
 import com.entity.TokenEntity;
 import com.entity.UserEntity;
+import com.entity.UserRoleEntity;
+import com.entity.RolePermissionEntity;
+import com.entity.PermissionEntity;
 import com.service.TokenService;
 import com.service.UserService;
+import com.service.UserRoleService;
+import com.service.RolePermissionService;
+import com.service.PermissionService;
 import com.utils.CommonUtil;
 import com.utils.MPUtil;
 import com.utils.PageUtils;
@@ -44,6 +53,15 @@ public class UserController{
 	
 	@Autowired
 	private TokenService tokenService;
+	
+	@Autowired
+	private UserRoleService userRoleService;
+	
+	@Autowired
+	private RolePermissionService rolePermissionService;
+	
+	@Autowired
+	private PermissionService permissionService;
 
 	/**
 	 * 登录
@@ -56,7 +74,61 @@ public class UserController{
 			return R.error("账号或密码不正确");
 		}
 		String token = tokenService.generateToken(user.getId(),username, "users", user.getRole());
-		return R.ok().put("token", token);
+		
+		// 获取用户权限列表
+		List<String> permissions = getUserPermissions(user.getId(), "users");
+		
+		return R.ok()
+			.put("token", token)
+			.put("permissions", permissions);
+	}
+	
+	/**
+	 * 获取用户权限列表
+	 */
+	private List<String> getUserPermissions(Long userId, String userType) {
+		// 获取用户角色
+		List<UserRoleEntity> userRoles = userRoleService.selectList(
+			new EntityWrapper<UserRoleEntity>()
+				.eq("user_id", userId)
+				.eq("user_type", userType)
+		);
+		
+		if (userRoles.isEmpty()) {
+			return Arrays.asList();
+		}
+		
+		// 获取角色ID列表
+		List<Long> roleIds = userRoles.stream()
+			.map(UserRoleEntity::getRoleId)
+			.collect(Collectors.toList());
+		
+		// 获取角色权限
+		List<RolePermissionEntity> rolePermissions = rolePermissionService.selectList(
+			new EntityWrapper<RolePermissionEntity>()
+				.in("role_id", roleIds)
+		);
+		
+		if (rolePermissions.isEmpty()) {
+			return Arrays.asList();
+		}
+		
+		// 获取权限ID列表
+		List<Long> permissionIds = rolePermissions.stream()
+			.map(RolePermissionEntity::getPermissionId)
+			.distinct()
+			.collect(Collectors.toList());
+		
+		// 获取权限编码
+		List<PermissionEntity> permissions = permissionService.selectList(
+			new EntityWrapper<PermissionEntity>()
+				.in("id", permissionIds)
+				.eq("status", 1) // 只获取启用的权限
+		);
+		
+		return permissions.stream()
+			.map(PermissionEntity::getPermissionCode)
+			.collect(Collectors.toList());
 	}
 	
 	/**
@@ -134,6 +206,22 @@ public class UserController{
     	Long id = (Long)request.getSession().getAttribute("userId");
         UserEntity user = userService.selectById(id);
         return R.ok().put("data", user);
+    }
+    
+    /**
+     * 获取当前用户权限列表
+     */
+    @RequestMapping("/permissions")
+    public R getCurrentUserPermissions(HttpServletRequest request){
+    	Long id = (Long)request.getSession().getAttribute("userId");
+    	String userType = (String)request.getSession().getAttribute("tableName");
+    	
+    	if (id == null || userType == null) {
+    		return R.error("用户未登录");
+    	}
+    	
+    	List<String> permissions = getUserPermissions(id, userType);
+    	return R.ok().put("permissions", permissions);
     }
 
     /**
