@@ -15,6 +15,7 @@
     "element-ui": "^2.13.0",
     "js-cookie": "^3.0.5",
     "js-md5": "^0.7.3",
+    "lines-and-columns": "^1.2.4",
     "print-js": "^1.5.0",
     "vue": "^2.6.10",
     "vue-json-excel": "^0.3.0",
