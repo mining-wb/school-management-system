@@ -104,9 +104,14 @@
                     <i class="el-icon-time"></i>
                     {{ todo.deadline }}
                   </span>
-                  <el-tag :type="getStatusType(todo.status)" size="mini">
-                    {{ todo.status }}
-                  </el-tag>
+                  <div class="todo-tags">
+                    <el-tag :type="getStatusType(todo.status)" size="mini">
+                      {{ todo.status }}
+                    </el-tag>
+                    <el-tag :type="getPriorityType(todo.priority)" size="mini" style="margin-left: 8px;">
+                      {{ getPriorityLabel(todo.priority) }}
+                    </el-tag>
+                  </div>
                 </div>
               </div>
             </div>
@@ -135,6 +140,13 @@
             <el-option label="未开始" value="未开始"></el-option>
             <el-option label="进行中" value="进行中"></el-option>
             <el-option label="已完成" value="已完成"></el-option>
+          </el-select>
+        </el-form-item>
+        <el-form-item label="优先级" prop="priority">
+          <el-select v-model="todoForm.priority" placeholder="请选择优先级" style="width: 100%">
+            <el-option label="低" :value="1"></el-option>
+            <el-option label="中" :value="2"></el-option>
+            <el-option label="高" :value="3"></el-option>
           </el-select>
         </el-form-item>
       </el-form>
@@ -197,6 +209,9 @@ export default {
         ],
         status: [
           { required: true, message: '请选择状态', trigger: 'change' }
+        ],
+        priority: [
+          { required: true, message: '请选择优先级', trigger: 'change' }
         ]
       },
       currentTodoIndex: -1
@@ -335,7 +350,9 @@ export default {
 
     // 加载最近课程数据
     loadRecentCourses() {
-      const userid = this.$storage.get('userid');
+      const username = this.$storage.get('adminName');
+      console.log('当前用户名:', username);
+      console.log('当前用户角色:', this.$storage.get('role'));
       
       // 根据当前用户查询课程，如果是管理员自然没有结果
       this.$http.get('/kechengxinxi/list', {
@@ -344,14 +361,18 @@ export default {
           limit: 5,
           sort: 'addtime',
           order: 'desc',
-          jiaoshigonghao: userid // 根据用户ID过滤
+          jiaoshigonghao: username // 根据用户名过滤
         }
       })
       .then(res => {
+        console.log('课程API返回数据:', res.data);
         if (res.data.code === 0) {
+          console.log('课程列表:', res.data.data.list);
           this.recentCourses = res.data.data.list.map(course => ({
-            title: course.kechengmingcheng,
-            description: course.kechengjianjie || '暂无课程简介',
+            title: course.kechengzhangjie,
+            description: course.kechengxiangqing 
+              ? this.extractTextFromHtml(course.kechengxiangqing) 
+              : (course.banjimingcheng || '暂无课程简介'),
             time: this.formatTime(course.addtime),
             type: 'primary'
           }));
@@ -368,8 +389,68 @@ export default {
       return date.toLocaleDateString('zh-CN') + ' ' + date.toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' });
     },
 
+    // 提取HTML内容的纯文本并截取适当长度
+    extractTextFromHtml(html, maxLength = 100) {
+      if (!html) return '暂无课程简介';
+      
+      // 创建一个临时的div元素来解析HTML
+      const tempDiv = document.createElement('div');
+      tempDiv.innerHTML = html;
+      
+      // 检查是否包含媒体元素
+      const hasImages = tempDiv.querySelectorAll('img').length > 0;
+      const hasVideos = tempDiv.querySelectorAll('video').length > 0;
+      const hasAudio = tempDiv.querySelectorAll('audio').length > 0;
+      const hasLinks = tempDiv.querySelectorAll('a').length > 0;
+      
+      // 获取纯文本内容
+      let textContent = tempDiv.textContent || tempDiv.innerText || '';
+      
+      // 清理多余的空白字符
+      textContent = textContent.replace(/\s+/g, ' ').trim();
+      
+      // 添加媒体元素提示
+      const mediaHints = [];
+      if (hasImages) mediaHints.push('图片');
+      if (hasVideos) mediaHints.push('视频');
+      if (hasAudio) mediaHints.push('音频');
+      if (hasLinks) mediaHints.push('链接');
+      
+      if (mediaHints.length > 0) {
+        textContent = textContent + ' [包含' + mediaHints.join('、') + ']';
+      }
+      
+      // 截取适当长度
+      if (textContent.length > maxLength) {
+        return textContent.substring(0, maxLength) + '...';
+      }
+      
+      return textContent;
+    },
+
     // 加载待办事项
     loadTodoList() {
+      this.$http.get('/todo-item/list')
+        .then(res => {
+          if (res.data.code === 0) {
+            this.todoList = res.data.data.map(item => ({
+              id: item.id,
+              title: item.title,
+              deadline: item.deadline,
+              status: item.status,
+              priority: item.priority
+            }));
+          }
+        })
+        .catch(err => {
+          console.error('获取待办事项失败:', err);
+          // 如果API调用失败，尝试从localStorage加载
+          this.loadTodoListFromStorage();
+        });
+    },
+
+    // 从localStorage加载待办事项（备用方案）
+    loadTodoListFromStorage() {
       const savedTodos = localStorage.getItem('home_todo_list');
       if (savedTodos) {
         this.todoList = JSON.parse(savedTodos);
@@ -380,11 +461,10 @@ export default {
           { title: '系统数据备份', deadline: '2025-03-23', status: '未开始' },
           { title: '更新系统公告', deadline: '2025-03-21', status: '已完成' }
         ];
-        this.saveTodoListToStorage();
       }
     },
 
-    // 保存待办事项到本地存储
+    // 保存待办事项到本地存储（备用方案）
     saveTodoListToStorage() {
       localStorage.setItem('home_todo_list', JSON.stringify(this.todoList));
     },
@@ -395,7 +475,8 @@ export default {
       this.todoForm = {
         title: '',
         deadline: '',
-        status: '未开始'
+        status: '未开始',
+        priority: 1
       };
       this.currentTodoIndex = -1;
       this.todoDialogVisible = true;
@@ -405,9 +486,11 @@ export default {
     editTodo(index, todo) {
       this.todoDialogTitle = '编辑待办事项';
       this.todoForm = {
+        id: todo.id,
         title: todo.title,
         deadline: todo.deadline,
-        status: todo.status
+        status: todo.status,
+        priority: todo.priority || 1
       };
       this.currentTodoIndex = index;
       this.todoDialogVisible = true;
@@ -415,14 +498,34 @@ export default {
 
     // 删除待办事项
     deleteTodo(index) {
+      const todo = this.todoList[index];
+      
       this.$confirm('确定要删除这个待办事项吗？', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
         type: 'warning'
       }).then(() => {
-        this.todoList.splice(index, 1);
-        this.saveTodoListToStorage();
-        this.$message.success('删除成功');
+        if (todo.id) {
+          // 调用API删除
+          this.$http.post('/todo-item/delete', [todo.id])
+            .then(res => {
+              if (res.data.code === 0) {
+                this.todoList.splice(index, 1);
+                this.$message.success('删除成功');
+              } else {
+                this.$message.error(res.data.msg || '删除失败');
+              }
+            })
+            .catch(err => {
+              console.error('删除待办事项失败:', err);
+              this.$message.error('删除失败');
+            });
+        } else {
+          // 本地删除
+          this.todoList.splice(index, 1);
+          this.saveTodoListToStorage();
+          this.$message.success('删除成功');
+        }
       }).catch(() => {
         this.$message.info('已取消删除');
       });
@@ -432,24 +535,61 @@ export default {
     saveTodo() {
       this.$refs.todoForm.validate((valid) => {
         if (valid) {
+          const todoData = {
+            title: this.todoForm.title,
+            deadline: this.todoForm.deadline,
+            status: this.todoForm.status,
+            priority: this.todoForm.priority || 1
+          };
+
           if (this.currentTodoIndex === -1) {
             // 添加新待办事项
-            this.todoList.push({
-              title: this.todoForm.title,
-              deadline: this.todoForm.deadline,
-              status: this.todoForm.status
-            });
+            this.$http.post('/todo-item/save', todoData)
+              .then(res => {
+                if (res.data.code === 0) {
+                  this.loadTodoList(); // 重新加载列表
+                  this.todoDialogVisible = false;
+                  this.$message.success('添加成功');
+                } else {
+                  this.$message.error(res.data.msg || '添加失败');
+                }
+              })
+              .catch(err => {
+                console.error('添加待办事项失败:', err);
+                // 备用方案：本地存储
+                this.todoList.push(todoData);
+                this.saveTodoListToStorage();
+                this.todoDialogVisible = false;
+                this.$message.success('添加成功');
+              });
           } else {
             // 编辑现有待办事项
-            this.todoList[this.currentTodoIndex] = {
-              title: this.todoForm.title,
-              deadline: this.todoForm.deadline,
-              status: this.todoForm.status
-            };
+            const todo = this.todoList[this.currentTodoIndex];
+            if (todo.id) {
+              // 调用API更新
+              todoData.id = todo.id;
+              this.$http.post('/todo-item/update', todoData)
+                .then(res => {
+                  if (res.data.code === 0) {
+                    this.loadTodoList(); // 重新加载列表
+                    this.todoDialogVisible = false;
+                    this.$message.success('编辑成功');
+                  } else {
+                    this.$message.error(res.data.msg || '编辑失败');
+                  }
+                })
+                .catch(err => {
+                  console.error('编辑待办事项失败:', err);
+                  this.$message.error('编辑失败');
+                });
+            } else {
+              // 本地更新
+              this.todoList[this.currentTodoIndex] = todoData;
+              this.saveTodoListToStorage();
+              this.todoDialogVisible = false;
+              this.$message.success('编辑成功');
+            }
           }
-          this.saveTodoListToStorage();
-          this.todoDialogVisible = false;
-          this.$message.success(this.currentTodoIndex === -1 ? '添加成功' : '编辑成功');
         }
       });
     },
@@ -465,6 +605,32 @@ export default {
           return 'info';
         default:
           return 'info';
+      }
+    },
+    // 获取优先级对应的标签类型
+    getPriorityType(priority) {
+      switch (priority) {
+        case 1:
+          return 'info'; // 低
+        case 2:
+          return 'warning'; // 中
+        case 3:
+          return 'danger'; // 高
+        default:
+          return 'info';
+      }
+    },
+    // 获取优先级标签文本
+    getPriorityLabel(priority) {
+      switch (priority) {
+        case 1:
+          return '低';
+        case 2:
+          return '中';
+        case 3:
+          return '高';
+        default:
+          return '未知';
       }
     }
   },
@@ -666,6 +832,12 @@ export default {
               i {
                 color: #909399;
               }
+            }
+            
+            .todo-tags {
+              display: flex;
+              align-items: center;
+              gap: 4px;
             }
           }
         }

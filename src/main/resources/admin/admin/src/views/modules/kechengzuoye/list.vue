@@ -468,11 +468,11 @@ export default {
       
       // 调试信息
       console.log('当前用户角色:', this.$storage.get('role'));
-      console.log('当前用户名:', this.$storage.get('username'));
+      console.log('当前用户名:', this.$storage.get('adminName'));
       
       // 添加教师工号筛选
       if(this.$storage.get('role') === 'jiaoshi' || this.$storage.get('tableName') === 'jiaoshi') {
-        params['jiaoshigonghao'] = this.$storage.get('username');
+        params['jiaoshigonghao'] = this.$storage.get('adminName');
         console.log('添加教师工号筛选:', params['jiaoshigonghao']);
       }
       if(this.searchForm.zuoyemingcheng!='' && this.searchForm.zuoyemingcheng!=undefined){

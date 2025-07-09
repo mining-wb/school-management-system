@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.dao.TodoItemDao">
+
+    <!-- 基础结果映射 -->
+    <resultMap id="BaseResultMap" type="com.entity.TodoItemEntity">
+        <id column="id" property="id" />
+        <result column="title" property="title" />
+        <result column="description" property="description" />
+        <result column="deadline" property="deadline" />
+        <result column="status" property="status" />
+        <result column="priority" property="priority" />
+        <result column="user_id" property="userId" />
+        <result column="user_table" property="userTable" />
+        <result column="addtime" property="addtime" />
+        <result column="updatetime" property="updatetime" />
+    </resultMap>
+
+    <!-- 基础列 -->
+    <sql id="Base_Column_List">
+        id, title, description, deadline, status, priority, user_id, user_table, addtime, updatetime
+    </sql>
+
+    <!-- 根据用户ID和用户表查询待办事项 -->
+    <select id="selectByUser" resultMap="BaseResultMap">
+        SELECT 
+            <include refid="Base_Column_List" />
+        FROM todo_item 
+        WHERE user_id = #{userId} 
+          AND user_table = #{userTable}
+        ORDER BY addtime DESC
+    </select>
+
+    <!-- 根据状态查询待办事项 -->
+    <select id="selectByStatus" resultMap="BaseResultMap">
+        SELECT 
+            <include refid="Base_Column_List" />
+        FROM todo_item 
+        WHERE user_id = #{userId} 
+          AND user_table = #{userTable}
+          AND status = #{status}
+        ORDER BY addtime DESC
+    </select>
+
+    <!-- 统计用户待办事项数量 -->
+    <select id="countByStatus" resultType="java.util.Map">
+        SELECT 
+            COUNT(*) as total,
+            SUM(CASE WHEN status = '未开始' THEN 1 ELSE 0 END) as pending,
+            SUM(CASE WHEN status = '进行中' THEN 1 ELSE 0 END) as inProgress,
+            SUM(CASE WHEN status = '已完成' THEN 1 ELSE 0 END) as completed
+        FROM todo_item 
+        WHERE user_id = #{userId} 
+          AND user_table = #{userTable}
+    </select>
+
+</mapper> 

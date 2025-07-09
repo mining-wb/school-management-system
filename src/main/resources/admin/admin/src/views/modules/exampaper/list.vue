@@ -390,7 +390,7 @@ export default {
       }
       // 添加教师工号筛选
       if(this.$storage.get('role') === 'jiaoshi') {
-        params['jiaoshigonghao'] = this.$storage.get('username');
+        params['jiaoshigonghao'] = this.$storage.get('adminName');
       }
       if(this.searchForm.name!='' && this.searchForm.name!=undefined){
         params['name'] = '%' + this.searchForm.name + '%'

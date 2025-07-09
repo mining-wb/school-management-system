@@ -924,4 +924,30 @@ CREATE TABLE `xueshengzuoye`  (
 -- ----------------------------
 INSERT INTO `xueshengzuoye` VALUES (1618458133568, '2025-01-15 11:42:12', '作业名称1', '课程章节1', 'http://localhost:8080/management-system/upload/kechengzuoye_zuoyetupian1.jpg', '作业要求1', 'http://localhost:8080/management-system/upload/1618458130620.docx', '2025-01-15', '教师1', '<p>这里进行答题</p>\n<p>可以插图</p>\n<p><img src=\"../../../upload/1618458102468.jpg\" width=\"150\" height=\"150\" /></p>\n<p>学生作业那里可以上传自己答好题的word文档之类文件</p>', '001', '小吴', '一班', '是', '收到作业');
 
+-- ----------------------------
+-- Table structure for todo_item
+-- ----------------------------
+DROP TABLE IF EXISTS `todo_item`;
+CREATE TABLE `todo_item`  (
+  `id` bigint NOT NULL AUTO_INCREMENT COMMENT '主键',
+  `addtime` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `updatetime` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `title` varchar(200) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NOT NULL COMMENT '待办事项标题',
+  `description` longtext CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL COMMENT '描述',
+  `deadline` date NULL DEFAULT NULL COMMENT '截止日期',
+  `status` varchar(20) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NOT NULL DEFAULT '未开始' COMMENT '状态：未开始、进行中、已完成',
+  `priority` int NULL DEFAULT 1 COMMENT '优先级：1低、2中、3高',
+  `user_id` varchar(200) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NOT NULL COMMENT '用户ID',
+  `user_table` varchar(50) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NOT NULL COMMENT '用户表名',
+  PRIMARY KEY (`id`) USING BTREE,
+  INDEX `idx_user_id`(`user_id` ASC) USING BTREE,
+  INDEX `idx_user_table`(`user_table` ASC) USING BTREE,
+  INDEX `idx_status`(`status` ASC) USING BTREE,
+  INDEX `idx_deadline`(`deadline` ASC) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8mb3 COLLATE = utf8mb3_general_ci COMMENT = '待办事项表' ROW_FORMAT = DYNAMIC;
+
+-- ----------------------------
+-- Records of todo_item
+-- ----------------------------
+
 SET FOREIGN_KEY_CHECKS = 1;
