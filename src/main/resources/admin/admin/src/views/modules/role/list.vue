@@ -57,7 +57,7 @@
           </el-form-item>
         </el-row>
       </el-form>
-      <div class="table-content">
+    <div class="table-content">
         <el-table class="tables" :size="contents.tableSize" :show-header="contents.tableShowHeader"
             :header-row-style="headerRowStyle" :header-cell-style="headerCellStyle"
             :border="contents.tableBorder"
@@ -67,8 +67,8 @@
             :cell-style="cellStyle"
             :style="{width: '100%',fontSize:contents.tableContentFontSize,color:contents.tableContentFontColor}"
             v-if="isAuth('role','查看')"
-            :data="dataList"
-            v-loading="dataListLoading"
+        :data="dataList"
+        v-loading="dataListLoading"
             @selection-change="selectionChangeHandler">
             <el-table-column  v-if="contents.tableSelection"
                 type="selection"
@@ -78,33 +78,33 @@
             </el-table-column>
             <el-table-column label="索引" v-if="contents.tableIndex" type="index" width="50" />
                 <el-table-column  :sortable="contents.tableSortable" :align="contents.tableAlign"
-                    prop="roleName"
-                    header-align="center"
-		    label="角色名称">
+          prop="roleName"
+          header-align="center"
+          label="角色名称">
 		     <template slot-scope="scope">
                        {{scope.row.roleName}}
                      </template>
-                </el-table-column>
+        </el-table-column>
                   <el-table-column :sortable="contents.tableSortable" :align="contents.tableAlign" prop="roleDescription"
-                    header-align="center"
+          header-align="center"
                     width="200"
-                    label="角色描述">
+          label="角色描述">
                     <template slot-scope="scope">
                       {{scope.row.roleDescription}}
                     </template>
-                  </el-table-column>
+        </el-table-column>
                   <el-table-column :sortable="contents.tableSortable" :align="contents.tableAlign" prop="createTime"
-                    header-align="center"
+          header-align="center"
                     width="200"
-                    label="创建时间">
+          label="创建时间">
                     <template slot-scope="scope">
                       {{formatTime(scope.row.createTime)}}
                     </template>
-                  </el-table-column>
+        </el-table-column>
             <el-table-column width="300" :align="contents.tableAlign"
-                header-align="center"
-                label="操作">
-                <template slot-scope="scope">
+          header-align="center"
+          label="操作">
+          <template slot-scope="scope">
                 <el-button v-if="isAuth('role','查看') && contents.tableBtnIcon == 1 && contents.tableBtnIconPosition == 1" type="success" icon="el-icon-tickets" size="mini" @click="addOrUpdateHandler(scope.row.id,'info')">{{ contents.tableBtnFont == 1?'详情':'' }}</el-button>
                 <el-button v-if="isAuth('role','查看') && contents.tableBtnIcon == 1 && contents.tableBtnIconPosition == 2" type="success" size="mini" @click="addOrUpdateHandler(scope.row.id,'info')">{{ contents.tableBtnFont == 1?'详情':'' }}<i class="el-icon-tickets el-icon--right" /></el-button>
                 <el-button v-if="isAuth('role','查看') && contents.tableBtnIcon == 0" type="success" size="mini" @click="addOrUpdateHandler(scope.row.id,'info')">{{ contents.tableBtnFont == 1?'详情':'' }}</el-button>
@@ -118,18 +118,18 @@
                 <el-button v-if="isAuth('role','删除') && contents.tableBtnIcon == 1 && contents.tableBtnIconPosition == 1" type="danger" icon="el-icon-delete" size="mini" @click="deleteHandler(scope.row.id)">{{ contents.tableBtnFont == 1?'删除':'' }}</el-button>
                 <el-button v-if="isAuth('role','删除') && contents.tableBtnIcon == 1 && contents.tableBtnIconPosition == 2" type="danger" size="mini" @click="deleteHandler(scope.row.id)">{{ contents.tableBtnFont == 1?'删除':'' }}<i class="el-icon-delete el-icon--right" /></el-button>
                 <el-button v-if="isAuth('role','删除') && contents.tableBtnIcon == 0" type="danger" size="mini" @click="deleteHandler(scope.row.id)">{{ contents.tableBtnFont == 1?'删除':'' }}</el-button>
-                </template>
-            </el-table-column>
-        </el-table>
-        <el-pagination
+          </template>
+        </el-table-column>
+      </el-table>
+      <el-pagination
           clsss="pages"
           :layout="layouts"
-          @size-change="sizeChangeHandle"
-          @current-change="currentChangeHandle"
-          :current-page="pageIndex"
-          :page-sizes="[10, 20, 50, 100]"
+        @size-change="sizeChangeHandle"
+        @current-change="currentChangeHandle"
+        :current-page="pageIndex"
+        :page-sizes="[10, 20, 50, 100]"
           :page-size="Number(contents.pageEachNum)"
-          :total="totalPage"
+        :total="totalPage"
           :small="contents.pageStyle"
           class="pagination-content"
           :background="contents.pageBtnBG"
@@ -474,7 +474,7 @@ export default {
       ::v-deep el-input__inner {
         height: 22px;
         line-height: 22px;
-      }
+}
     }
   }
   
@@ -515,7 +515,7 @@ export default {
 		border-color: #DCDFE6;
 		border-radius: 8px;
 		background-color: rgba(235, 70, 232, 0.6);
-	}
+}
 
     ::v-deep .el-button {
       margin: 4px;
