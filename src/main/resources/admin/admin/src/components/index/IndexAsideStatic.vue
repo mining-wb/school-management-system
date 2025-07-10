@@ -92,7 +92,12 @@ export default {
   },
   created() {
     this.initUserInfo()
-    this.getMenuList()
+    // 延迟获取菜单，确保用户信息已经设置
+    this.$nextTick(() => {
+      setTimeout(() => {
+        this.getMenuList()
+      }, 100)
+    })
   },
   mounted() {
     // 设置初始激活状态
@@ -170,15 +175,31 @@ export default {
       return false
     },
     
-    async getMenuList() {
+    async getMenuList(retryCount = 0) {
       try {
         // 获取菜单列表的逻辑
         let response = await this.$http.get('menu/list')
         console.log('菜单数据:', response.data)
         this.menus = response.data.data || []
+        
+        // 如果菜单为空且重试次数少于3次，则重试
+        if (this.menus.length === 0 && retryCount < 3) {
+          console.log('菜单为空，正在重试...', retryCount + 1)
+          setTimeout(() => {
+            this.getMenuList(retryCount + 1)
+          }, 500)
+        }
       } catch (error) {
         console.error('获取菜单失败:', error)
         this.menus = []
+        
+        // 如果获取失败且重试次数少于3次，则重试
+        if (retryCount < 3) {
+          console.log('获取菜单失败，正在重试...', retryCount + 1)
+          setTimeout(() => {
+            this.getMenuList(retryCount + 1)
+          }, 1000)
+        }
       }
     },
     

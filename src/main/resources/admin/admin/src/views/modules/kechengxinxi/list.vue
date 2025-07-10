@@ -119,7 +119,7 @@
                     header-align="center"
                     label="课程课件">
                     <template slot-scope="scope">
-                      <span v-if="scope.row.kechengkejian">有课件</span>
+                      <el-button v-if="scope.row.kechengkejian" type="text" size="small" @click="download(scope.row.kechengkejian)">下载</el-button>
                       <span v-else>无课件</span>
                     </template>
                   </el-table-column>
@@ -422,6 +422,11 @@ export default {
       this.$nextTick(() => {
         this.$refs.addOrUpdate.init(id,type);
       });
+    },
+    
+    // 下载
+    download(file){
+      window.open(`${file}`)
     },
     
     // 删除
