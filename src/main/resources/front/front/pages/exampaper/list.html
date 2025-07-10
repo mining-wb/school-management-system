@@ -65,8 +65,23 @@
 		  padding-left: 10px;
 		}
 .paper-container thead tr {
-			background-color: rgba(117, 138, 153, 1);
-			color: #000;
+			background-color: #4A90E2;
+			color: #FFFFFF;
+		}
+		
+		.paper-container tbody tr:hover {
+			background-color: #4A90E2;
+			color: #FFFFFF;
+		}
+		
+		.btn-theme {
+			background-color: #4A90E2 !important;
+			border-color: #4A90E2 !important;
+		}
+		
+		.btn-theme:hover {
+			background-color: #357ABD !important;
+			border-color: #357ABD !important;
 		}
 
 	</style>
@@ -95,7 +110,7 @@
 			<div class="line-container">
 				<p class="line"> 论坛中心 </p>
 			</div> -->
-			<div class="index-title" :style='{"padding":"10px","boxShadow":"0 0 6px","margin":"10px auto","borderColor":"rgba(0,0,0,.3)","backgroundColor":"rgba(117, 138, 153, 1)","color":"rgba(226, 156, 69, 1)","borderRadius":"4px","borderWidth":"0","fontSize":"28px","borderStyle":"solid","height":"100px"}'>
+			<div class="index-title" :style='{"padding":"10px","boxShadow":"0 0 6px","margin":"10px auto","borderColor":"rgba(0,0,0,.3)","backgroundColor":"#4A90E2","color":"#FFFFFF","borderRadius":"4px","borderWidth":"0","fontSize":"28px","borderStyle":"solid","height":"100px"}'>
 			  <span>EXAM / PAPER</span><span>试卷列表</span>
 			</div>
 			<!-- 标题 -->
@@ -166,7 +181,7 @@
 					},
 					// 进入考试
 					exam(id) {
-						let userid = localStorage.getItem("userid");
+						let userid = sessionStorage.getItem("userid");
 						layui.http.request(`examrecord/deleteRecords?userid=${userid}&paperid=${id}`, 'post', {}, function(res) {
 							window.parent.location.href = `./exam.html?id=${id}`;
 						});
@@ -231,13 +246,14 @@
 						limit: limit,
 						groups: 3,
 						layout: ["prev","page","next"],
-						theme: '#E97913',
+						theme: '#4A90E2',
 						jump: function(obj, first) {
 							//首次不执行
 							if (!first) {
-								http.request('news/list', 'get', {
+								http.request('exampaper/list', 'get', {
 									page: obj.curr,
-									limit: obj.limit
+									limit: obj.limit,
+									status: 1
 								}, function(res) {
 									vue.dataList = res.data.list
 								})

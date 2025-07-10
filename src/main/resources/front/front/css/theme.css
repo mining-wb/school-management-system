@@ -66,7 +66,7 @@
 }
 
 .news-home-container .layui-colla-title:hover {
-	background: #ce0b07;
+	background: #4A90E2;
 	color: #FFFFFF;
 }
 
@@ -79,12 +79,12 @@
 /* 图文列表 */
 
 .data-container .data-list .data-item:hover {
-	border: 1px solid #ce0b07;
+	border: 1px solid #4A90E2;
 }
 
 
 .data-container .data-list .data-item .title:hover {
-	background: #ce0b07;
+	background: #4A90E2;
 }
 
 
@@ -94,7 +94,7 @@
 }
 
 .data-container .data-list .data-item .price {
-	color: #ce0b07;
+	color: #4A90E2;
 }
 
 /* 详情页 */
@@ -125,18 +125,18 @@
 }
 
 .data-detail .price{
-	color: #ce0b07;
+	color: #4A90E2;
 }
 
 
 .layui-tab-card>.layui-tab-title .layui-this {
-    background-color: #ce0b07;
+    background-color: #4A90E2;
 	color: #FFFFFF;
 }
 
 /* 底部导航栏 */
 .nav-bottom {
-	background: #ce0b07;
+	background: #4A90E2;
 }
 
 .nav-bottom .layui-nav-item a {
@@ -145,7 +145,7 @@
 
 /* banner */
 .banner {
-	background: #ce0b07;
+	background: #4A90E2;
 }
 
 /* 新闻资讯 */
@@ -162,41 +162,41 @@
 }
 
 .news-container .title {
-	color: #ce0b07;
+	color: #4A90E2;
 }
 
 
 .news-container .bottom-container .btn {
-	background: #ce0b07;
+	background: #4A90E2;
 	color: #FFFFFF;
 }
 
 /* 论坛 */
 
 .forum-container .bottom-container .btn {
-	background: #ce0b07;
+	background: #4A90E2;
 	color: #FFFFFF;
 }
 
 .forum-container .forum-list .forum-item:hover {
-	background: #ce0b07;
+	background: #4A90E2;
 	color: #FFFFFF;
 }
 
 .forum-container .forum-list .forum-item.line:hover {
-	background: #ce0b07;
+	background: #4A90E2;
 	color: #FFFFFF;
 }
 
 /* 考试 */
 .paper-container thead tr{
-	background: #ce0b07 ;
+	background: #4A90E2 ;
 	color: #FFFFFF;
 }
 
 .paper-container tbody tr:hover{
 	color: #FFFFFF;
-	background-color: #ce0b07;
+	background-color: #4A90E2;
 }
 
 /* 个人中心 */
@@ -225,41 +225,41 @@
 .center-container .layui-nav-tree .layui-nav-bar {
     width: 5px;
     height: 0;
-    background-color: #ce0b07;
+    background-color: #4A90E2;
 }
 
 /* 分页插件 */
 .layui-laypage .layui-laypage-curr .layui-laypage-em {
-	background-color: #ce0b07;
+	background-color: #4A90E2;
 }
 
 .layui-laypage a:hover {
-	color: #ce0b07;
+	color: #4A90E2;
 }
 
 .btn-submit {
-	background: #ce0b07;
+	background: #4A90E2;
 }
 
 .btn-theme{
-	background: #ce0b07;
+	background: #4A90E2;
 }
 
 
 /* checkbox */
 .layui-form-radio>i:hover, .layui-form-radioed>i {
-    color: #ce0b07;
+    color: #4A90E2;
 }
 
 .layui-form-select dl dd.layui-this {
-    background-color: #ce0b07;
+    background-color: #4A90E2;
     color: #fff;
 }
 
 .layui-tab-brief>.layui-tab-title .layui-this {
-    color: #ce0b07;
+    color: #4A90E2;
 }
 
 .layui-tab-brief>.layui-tab-more li.layui-this:after, .layui-tab-brief>.layui-tab-title .layui-this:after {
-    border-bottom: 2px solid #ce0b07;
+    border-bottom: 2px solid #4A90E2;
 }
