@@ -311,7 +311,7 @@
 					url: http.baseurl + 'file/upload',
 					// 请求头
 					headers: {
-						Token: localStorage.getItem('Token')
+						Token: sessionStorage.getItem('Token')
 					},
 					// 允许上传时校验的文件类型
 					accept: 'images',
@@ -351,8 +351,12 @@
 					}
 				});
 				
-                // session独取
-				let table = localStorage.getItem("userTable");
+                				// session独取
+				let table = sessionStorage.getItem("userTable");
+				if (!table) {
+					// 注册页面可能不需要登录，直接跳过session获取
+					console.log('新用户注册，无需获取session');
+				} else {
 				http.request(`${table}/session`, 'get', {}, function(data) {
 					// 表单赋值
 					//form.val("myForm", data.data);
@@ -360,10 +364,11 @@
 					for (var key in data){
                                         }
 				});
+				}
 
                 // 跨表
                 if(http.getParam('corss')){
-					var obj = JSON.parse(localStorage.getItem('crossObj'));
+					var obj = JSON.parse(sessionStorage.getItem('crossObj'));
 					for (var o in obj){
 					if(o=='xuehao'){
           	                                vue.detail[o] = obj[o];

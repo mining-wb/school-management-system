@@ -158,7 +158,7 @@
 								<input type="hidden" :value="detail.kechengshipin" id="kechengshipin" name="kechengshipin" />
 							</div>
 							<button :style='{"padding":"0 10px","boxShadow":"0 0 6px rgba(255,0,0,.5)","margin":"0 10px 0 0","borderColor":"#ccc","backgroundColor":"rgba(219, 90, 107, 1)","color":"#fff","borderRadius":"8px","borderWidth":"0","width":"auto","fontSize":"14px","borderStyle":"solid","height":"44px"}' type="button" class="layui-btn btn-theme" id="kechengshipinUpload">
-								<i v-if="true"  :style='{"color":"#fff","show":true,"fontSize":"14px"}' class="layui-icon">&#xe67c;</i>上传课程视频
+								<i v-if="true"  :style='{"color":"#fff","show":true,"fontSize":"14px"}' class="layui-icon">&#xe67c;</i>上传学习视频
 							</button>
 						</div>
 					</div>
@@ -167,7 +167,7 @@
 						<div class="layui-input-inline">
 							<input type="hidden" :value="detail.kechengkejian" id="kechengkejian" name="kechengkejian" />
                             <button :style='{"padding":"0 10px","boxShadow":"0 0 6px rgba(255,0,0,.5)","margin":"0 10px 0 0","borderColor":"#ccc","backgroundColor":"rgba(219, 90, 107, 1)","color":"#fff","borderRadius":"8px","borderWidth":"0","width":"auto","fontSize":"14px","borderStyle":"solid","height":"44px"}' type="button" class="layui-btn btn-theme" id="kechengkejianUpload">
-								<i v-if="true"  :style='{"color":"#fff","show":true,"fontSize":"14px"}' class="layui-icon">&#xe67c;</i>上传课程课件
+								<i v-if="true"  :style='{"color":"#fff","show":true,"fontSize":"14px"}' class="layui-icon">&#xe67c;</i>上学习资料
 							</button>
 							<a :style='{"padding":"0 10px","boxShadow":"0 0 6px ","margin":"0 10px 0 0","borderColor":"#ccc","backgroundColor":"rgba(0, 224, 158, 1)","color":"rgba(224, 240, 233, 1)","borderRadius":"8px","borderWidth":"1px","width":"auto","fontSize":"14px","borderStyle":"solid","height":"44px"}' style="display:block;text-decoration: none;line-height: 44px;" download="课程课件" :href="detail.kechengkejian"><i v-if="true" :style='{"color":"#333","show":true,"fontSize":"14px"}' class="layui-icon layui-icon-download-circle"></i> 点击下载课程课件</a>
 						</div>
@@ -354,7 +354,7 @@
 					url: http.baseurl + 'file/upload',
 					// 请求头
 					headers: {
-						Token: localStorage.getItem('Token')
+						Token: sessionStorage.getItem('Token')
 					},
 					// 允许上传时校验的文件类型
 					accept: 'images',
@@ -400,7 +400,7 @@
 					url: http.baseurl + 'file/upload',
 					// 请求头
 					headers: {
-						Token: localStorage.getItem('Token')
+						Token: sessionStorage.getItem('Token')
 					},
 					// 允许上传时校验的文件类型
 					accept: 'video',
@@ -445,7 +445,7 @@
 					url: http.baseurl + 'file/upload',
 					// 请求头
 					headers: {
-						Token: localStorage.getItem('Token')
+						Token: sessionStorage.getItem('Token')
 					},
 					// 允许上传时校验的文件类型
 					accept: 'file',
@@ -489,8 +489,17 @@
 					type: 'datetime'
 				});
 				
-                // session独取
-				let table = localStorage.getItem("userTable");
+                				// session独取
+				let table = sessionStorage.getItem("userTable");
+				if (!table) {
+					layer.msg('用户未登录，请先登录', {
+						time: 2000,
+						icon: 5
+					}, function() {
+						window.location.href = '../login/login.html';
+					});
+					return;
+				}
 				http.request(`${table}/session`, 'get', {}, function(data) {
 					// 表单赋值
 					//form.val("myForm", data.data);
@@ -517,7 +526,7 @@
 
                 // 跨表
                 if(http.getParam('corss')){
-					var obj = JSON.parse(localStorage.getItem('crossObj'));
+					var obj = JSON.parse(sessionStorage.getItem('crossObj'));
 					for (var o in obj){
 					if(o=='kechengzhangjie'){
           	                                vue.detail[o] = obj[o];

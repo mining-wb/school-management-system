@@ -55,7 +55,9 @@ window.isFrontAuth = function (tableName,key) {
 				}
 			}
 		}
+
 	}
+
 	return false;
 }
 

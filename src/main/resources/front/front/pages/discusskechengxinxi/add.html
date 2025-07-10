@@ -248,7 +248,7 @@
 
                 // 跨表
                 if(http.getParam('corss')){
-					var obj = JSON.parse(localStorage.getItem('crossObj'));
+					var obj = JSON.parse(sessionStorage.getItem('crossObj'));
 					for (var o in obj){
 					if(o=='refid'){
           	                                vue.detail[o] = obj[o];

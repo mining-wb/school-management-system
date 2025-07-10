@@ -342,7 +342,7 @@
 					url: http.baseurl + 'file/upload',
 					// 请求头
 					headers: {
-						Token: localStorage.getItem('Token')
+						Token: sessionStorage.getItem('Token')
 					},
 					// 允许上传时校验的文件类型
 					accept: 'images',
@@ -388,7 +388,7 @@
 					url: http.baseurl + 'file/upload',
 					// 请求头
 					headers: {
-						Token: localStorage.getItem('Token')
+						Token: sessionStorage.getItem('Token')
 					},
 					// 允许上传时校验的文件类型
 					accept: 'video',
@@ -435,7 +435,7 @@
                         xhr = new XMLHttpRequest();
                         xhr.withCredentials = false;
                         xhr.open('POST', http.baseurl + 'file/upload');
-                        xhr.setRequestHeader("Token", localStorage.getItem('Token')); //设置请求头
+                        xhr.setRequestHeader("Token", sessionStorage.getItem('Token')); //设置请求头
                         xhr.onload = function() {
                             var json;
                             if (xhr.status != 200) {
@@ -463,7 +463,7 @@
 					url: http.baseurl + 'file/upload',
 					// 请求头
 					headers: {
-						Token: localStorage.getItem('Token')
+						Token: sessionStorage.getItem('Token')
 					},
 					// 允许上传时校验的文件类型
 					accept: 'file',
@@ -506,8 +506,17 @@
 					type: 'datetime'
 				});
 				
-                // session独取
-				let table = localStorage.getItem("userTable");
+                				// session独取
+				let table = sessionStorage.getItem("userTable");
+				if (!table) {
+					layer.msg('用户未登录，请先登录', {
+						time: 2000,
+						icon: 5
+					}, function() {
+						window.location.href = '../login/login.html';
+					});
+					return;
+				}
 				http.request(`${table}/session`, 'get', {}, function(data) {
 					// 表单赋值
 					//form.val("myForm", data.data);
@@ -530,7 +539,7 @@
 
                 // 跨表
                 if(http.getParam('corss')){
-					var obj = JSON.parse(localStorage.getItem('crossObj'));
+					var obj = JSON.parse(sessionStorage.getItem('crossObj'));
 					for (var o in obj){
 					if(o=='kechengzhangjie'){
           	                                vue.detail[o] = obj[o];
