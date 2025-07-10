@@ -243,15 +243,15 @@ export default {
     this.fetchTeacherTotal()
     this.fetchxueshengTotal()
     this.fetchusersTotal()
-    // 模拟实时数据更新
-    this.dataUpdateInterval = setInterval(() => {
-      this.updateRandomData()
-    }, 30000)
+    // 注释掉模拟实时数据更新，改为使用真实数据
+    // this.dataUpdateInterval = setInterval(() => {
+    //   this.updateRandomData()
+    // }, 30000)
     // 窗口大小变化时重新调整图表大小
     window.addEventListener('resize', this.handleResize)
   },
   beforeDestroy() {
-    clearInterval(this.dataUpdateInterval)
+    // clearInterval(this.dataUpdateInterval)
     window.removeEventListener('resize', this.handleResize)
     if (this.userTrendChart) {
       this.userTrendChart.dispose()
@@ -307,6 +307,9 @@ export default {
             const data = res.data.data;
             
             // 用户数据
+            this.teacherTotal = data.userStats.teacherTotal;
+            this.studentTotal = data.userStats.studentTotal;
+            this.adminTotal = data.userStats.adminTotal;
             this.userData = {
               totalUsers: data.userStats.teacherTotal + data.userStats.studentTotal + data.userStats.adminTotal,
               activeUsers: data.userStats.activeUsers,
@@ -346,12 +349,15 @@ export default {
           })
           .catch(err => {
             console.error('获取仪表板数据失败:', err)
-            // 使用模拟数据作为fallback
+            // 使用默认数据作为fallback
+            this.teacherTotal = 11;
+            this.studentTotal = 13;
+            this.adminTotal = 8;
             this.userData = {
-              totalUsers: 2458,
-              activeUsers: 3,
-              newUsers: 2,
-              userChange: 2.5
+              totalUsers: 32,
+              activeUsers: 4,
+              newUsers: 1,
+              userChange: 0.0
             }
             this.contentData = {
               totalCourses: 156,
@@ -368,15 +374,15 @@ export default {
               excellentRate: 23.7
             }
             this.systemData = {
-              responseTime: 142,
-              errorRate: 0.3,
-              onlineUsers: 287
+              responseTime: 0.0,
+              errorRate: 0.0,
+              onlineUsers: 0
             }
             this.alerts = [
               {
-                title: '系统响应时间异常',
-                description: '系统平均响应时间超过200ms，请检查服务器负载',
-                type: 'warning'
+                title: '系统初始化',
+                description: '系统刚启动，正在收集数据，请稍后刷新查看实时统计',
+                type: 'info'
               }
             ]
           })
@@ -778,52 +784,10 @@ export default {
       }
     },
 
-    // 模拟实时数据更新
-    updateRandomData() {
-      // 随机更新一些数据
-      this.userData.activeUsers += Math.floor(Math.random() * 10) - 5
-      this.userData.newUsers += Math.floor(Math.random() * 3)
-
-      this.activityData.submittedAssignments += Math.floor(Math.random() * 10) - 2
-      this.activityData.examParticipants += Math.floor(Math.random() * 5)
-
-      this.systemData.onlineUsers += Math.floor(Math.random() * 10) - 5
-      this.systemData.responseTime += Math.floor(Math.random() * 10) - 5
-
-      // 确保数据不会低于0
-      this.userData.activeUsers = Math.max(0, this.userData.activeUsers)
-      this.userData.newUsers = Math.max(0, this.userData.newUsers)
-      this.activityData.submittedAssignments = Math.max(0, this.activityData.submittedAssignments)
-      this.activityData.examParticipants = Math.max(0, this.activityData.examParticipants)
-      this.systemData.onlineUsers = Math.max(0, this.systemData.onlineUsers)
-      this.systemData.responseTime = Math.max(50, this.systemData.responseTime)
-
-      // 10%的概率添加新的异常提醒
-      if (Math.random() < 0.1) {
-        const alertTypes = ['warning', 'error']
-        const alertTitles = [
-          '数据库连接池紧张',
-          '服务器CPU使用率高',
-          '内存使用率超过阈值',
-          '网络延迟增加',
-          '磁盘I/O异常'
-        ]
-        const alertDescriptions = [
-          '数据库连接池使用率达到85%，建议检查',
-          '服务器CPU使用率超过80%，请检查负载',
-          '内存使用率超过75%，可能需要优化',
-          '网络延迟增加，平均响应时间上升',
-          '磁盘I/O操作频繁，可能导致性能下降'
-        ]
-
-        const randomIndex = Math.floor(Math.random() * alertTitles.length)
-        this.alerts.push({
-          title: alertTitles[randomIndex],
-          description: alertDescriptions[randomIndex],
-          type: alertTypes[Math.floor(Math.random() * alertTypes.length)]
-        })
-      }
-    }
+    // 移除模拟实时数据更新函数，改为使用真实数据
+    // updateRandomData() {
+    //   // 该函数已被移除，因为现在使用真实数据而非模拟数据
+    // }
   }
 }
 </script>

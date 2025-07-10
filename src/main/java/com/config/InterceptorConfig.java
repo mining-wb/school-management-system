@@ -7,6 +7,7 @@ import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurationSupport;
 
 import com.interceptor.AuthorizationInterceptor;
+import com.interceptor.AuditLogInterceptor;
 
 @Configuration
 public class InterceptorConfig extends WebMvcConfigurationSupport{
@@ -15,10 +16,24 @@ public class InterceptorConfig extends WebMvcConfigurationSupport{
     public AuthorizationInterceptor getAuthorizationInterceptor() {
         return new AuthorizationInterceptor();
     }
+    
+    @Bean
+    public AuditLogInterceptor getAuditLogInterceptor() {
+        return new AuditLogInterceptor();
+    }
 	
 	@Override
     public void addInterceptors(InterceptorRegistry registry) {
-        registry.addInterceptor(getAuthorizationInterceptor()).addPathPatterns("/**").excludePathPatterns("/static/**");
+        // 添加审计日志拦截器，记录所有请求
+        registry.addInterceptor(getAuditLogInterceptor())
+                .addPathPatterns("/**")
+                .excludePathPatterns("/static/**", "/css/**", "/js/**", "/images/**", "/favicon.ico");
+        
+        // 添加权限拦截器
+        registry.addInterceptor(getAuthorizationInterceptor())
+                .addPathPatterns("/**")
+                .excludePathPatterns("/static/**");
+        
         super.addInterceptors(registry);
 	}
 	

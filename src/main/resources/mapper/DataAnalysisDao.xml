@@ -20,7 +20,7 @@
     <!-- 获取今日活跃用户数 -->
     <select id="getActiveUsersToday" resultType="Integer">
         SELECT COUNT(DISTINCT userid) FROM token 
-        WHERE DATE(addtime) = CURDATE()
+        WHERE expiratedtime >= DATE_SUB(NOW(), INTERVAL 7 DAY)
     </select>
     
     <!-- 获取今日新增用户数 -->
@@ -175,93 +175,123 @@
     
     <!-- 获取平均响应时间 -->
     <select id="getAverageResponseTime" resultType="Double">
-        SELECT COALESCE(ROUND(AVG(100 + RAND() * 100), 2), 150.0) AS averageResponseTime
+        SELECT 
+            CASE 
+                WHEN COUNT(*) = 0 THEN 150.0
+                ELSE COALESCE(ROUND(AVG(response_time), 2), 150.0)
+            END AS averageResponseTime
+        FROM audit_log 
+        WHERE DATE(operation_time) = CURDATE() 
+        AND response_time IS NOT NULL
+        AND response_time > 0
     </select>
     
     <!-- 获取错误率 -->
     <select id="getErrorRate" resultType="Double">
-        SELECT ROUND(RAND() * 2, 2) AS errorRate
+        SELECT 
+            CASE 
+                WHEN total_requests = 0 THEN 0.0
+                ELSE ROUND((error_requests * 100.0 / total_requests), 2)
+            END AS errorRate
+        FROM (
+            SELECT 
+                COUNT(*) as total_requests,
+                SUM(CASE WHEN response_status >= 400 THEN 1 ELSE 0 END) as error_requests
+            FROM audit_log 
+            WHERE DATE(operation_time) = CURDATE()
+            AND response_status IS NOT NULL
+        ) t
     </select>
     
     <!-- 获取在线用户数 -->
     <select id="getOnlineUsers" resultType="Integer">
         SELECT COUNT(DISTINCT userid) FROM token 
-        WHERE addtime >= DATE_SUB(NOW(), INTERVAL 30 MINUTE)
+        WHERE expiratedtime >= DATE_SUB(NOW(), INTERVAL 60 MINUTE)
     </select>
     
     <!-- 获取最近7天的系统响应时间数据 -->
     <select id="getLast7DaysResponseTime" resultType="Map">
         SELECT 
-            DATE_SUB(CURDATE(), INTERVAL 6 DAY) AS date,
-            ROUND(120 + RAND() * 30, 2) AS averageResponseTime
-        UNION ALL
+            date_series.date,
+            CASE 
+                WHEN avg_response_time IS NULL THEN 150.0
+                ELSE avg_response_time
+            END AS responseTime
+        FROM (
+            SELECT DATE_SUB(CURDATE(), INTERVAL 6 DAY) AS date
+            UNION ALL SELECT DATE_SUB(CURDATE(), INTERVAL 5 DAY)
+            UNION ALL SELECT DATE_SUB(CURDATE(), INTERVAL 4 DAY)
+            UNION ALL SELECT DATE_SUB(CURDATE(), INTERVAL 3 DAY)
+            UNION ALL SELECT DATE_SUB(CURDATE(), INTERVAL 2 DAY)
+            UNION ALL SELECT DATE_SUB(CURDATE(), INTERVAL 1 DAY)
+            UNION ALL SELECT CURDATE()
+        ) date_series
+        LEFT JOIN (
         SELECT 
-            DATE_SUB(CURDATE(), INTERVAL 5 DAY) AS date,
-            ROUND(120 + RAND() * 30, 2) AS averageResponseTime
-        UNION ALL
-        SELECT 
-            DATE_SUB(CURDATE(), INTERVAL 4 DAY) AS date,
-            ROUND(120 + RAND() * 30, 2) AS averageResponseTime
-        UNION ALL
-        SELECT 
-            DATE_SUB(CURDATE(), INTERVAL 3 DAY) AS date,
-            ROUND(120 + RAND() * 30, 2) AS averageResponseTime
-        UNION ALL
-        SELECT 
-            DATE_SUB(CURDATE(), INTERVAL 2 DAY) AS date,
-            ROUND(120 + RAND() * 30, 2) AS averageResponseTime
-        UNION ALL
-        SELECT 
-            DATE_SUB(CURDATE(), INTERVAL 1 DAY) AS date,
-            ROUND(120 + RAND() * 30, 2) AS averageResponseTime
-        UNION ALL
-        SELECT 
-            CURDATE() AS date,
-            ROUND(120 + RAND() * 30, 2) AS averageResponseTime
-        ORDER BY date
+                DATE(operation_time) AS date,
+                ROUND(AVG(response_time), 2) AS avg_response_time
+            FROM audit_log 
+            WHERE DATE(operation_time) >= DATE_SUB(CURDATE(), INTERVAL 7 DAY)
+            AND response_time IS NOT NULL
+            AND response_time > 0
+            GROUP BY DATE(operation_time)
+        ) audit_data ON date_series.date = audit_data.date
+        ORDER BY date_series.date
     </select>
     
     <!-- 获取最近7天的错误率数据 -->
     <select id="getLast7DaysErrorRate" resultType="Map">
         SELECT 
-            DATE_SUB(CURDATE(), INTERVAL 6 DAY) AS date,
-            ROUND(RAND() * 2, 2) AS errorRate
-        UNION ALL
+            date_series.date,
+            CASE 
+                WHEN total_requests = 0 THEN 0.0
+                ELSE ROUND((error_requests * 100.0 / total_requests), 2)
+            END AS errorRate
+        FROM (
+            SELECT DATE_SUB(CURDATE(), INTERVAL 6 DAY) AS date
+            UNION ALL SELECT DATE_SUB(CURDATE(), INTERVAL 5 DAY)
+            UNION ALL SELECT DATE_SUB(CURDATE(), INTERVAL 4 DAY)
+            UNION ALL SELECT DATE_SUB(CURDATE(), INTERVAL 3 DAY)
+            UNION ALL SELECT DATE_SUB(CURDATE(), INTERVAL 2 DAY)
+            UNION ALL SELECT DATE_SUB(CURDATE(), INTERVAL 1 DAY)
+            UNION ALL SELECT CURDATE()
+        ) date_series
+        LEFT JOIN (
         SELECT 
-            DATE_SUB(CURDATE(), INTERVAL 5 DAY) AS date,
-            ROUND(RAND() * 2, 2) AS errorRate
-        UNION ALL
-        SELECT 
-            DATE_SUB(CURDATE(), INTERVAL 4 DAY) AS date,
-            ROUND(RAND() * 2, 2) AS errorRate
-        UNION ALL
-        SELECT 
-            DATE_SUB(CURDATE(), INTERVAL 3 DAY) AS date,
-            ROUND(RAND() * 2, 2) AS errorRate
-        UNION ALL
-        SELECT 
-            DATE_SUB(CURDATE(), INTERVAL 2 DAY) AS date,
-            ROUND(RAND() * 2, 2) AS errorRate
-        UNION ALL
-        SELECT 
-            DATE_SUB(CURDATE(), INTERVAL 1 DAY) AS date,
-            ROUND(RAND() * 2, 2) AS errorRate
-        UNION ALL
-        SELECT 
-            CURDATE() AS date,
-            ROUND(RAND() * 2, 2) AS errorRate
-        ORDER BY date
+                DATE(operation_time) AS date,
+                COUNT(*) as total_requests,
+                SUM(CASE WHEN response_status >= 400 THEN 1 ELSE 0 END) as error_requests
+            FROM audit_log 
+            WHERE DATE(operation_time) >= DATE_SUB(CURDATE(), INTERVAL 7 DAY)
+            AND response_status IS NOT NULL
+            GROUP BY DATE(operation_time)
+        ) audit_data ON date_series.date = audit_data.date
+        ORDER BY date_series.date
     </select>
     
-    <!-- 获取最近7天的在线用户数数据 -->
+    <!-- 获取最近7天的在线用户数数据 - 改为当日最大在线用户数 -->
     <select id="getLast7DaysOnlineUsers" resultType="Map">
         SELECT 
-            DATE(addtime) AS date,
+            date_series.date,
+            COALESCE(online_data.onlineUsers, 0) AS onlineUsers
+        FROM (
+            SELECT DATE_SUB(CURDATE(), INTERVAL 6 DAY) AS date
+            UNION ALL SELECT DATE_SUB(CURDATE(), INTERVAL 5 DAY)
+            UNION ALL SELECT DATE_SUB(CURDATE(), INTERVAL 4 DAY)
+            UNION ALL SELECT DATE_SUB(CURDATE(), INTERVAL 3 DAY)
+            UNION ALL SELECT DATE_SUB(CURDATE(), INTERVAL 2 DAY)
+            UNION ALL SELECT DATE_SUB(CURDATE(), INTERVAL 1 DAY)
+            UNION ALL SELECT CURDATE()
+        ) date_series
+        LEFT JOIN (
+            SELECT 
+                DATE(expiratedtime) AS date,
             COUNT(DISTINCT userid) AS onlineUsers
         FROM token 
-        WHERE DATE(addtime) >= DATE_SUB(CURDATE(), INTERVAL 7 DAY)
-        GROUP BY DATE(addtime)
-        ORDER BY DATE(addtime)
+            WHERE DATE(expiratedtime) >= DATE_SUB(CURDATE(), INTERVAL 7 DAY)
+            GROUP BY DATE(expiratedtime)
+        ) online_data ON date_series.date = online_data.date
+        ORDER BY date_series.date
     </select>
     
     <!-- 获取最近7天的用户活跃趋势 -->
@@ -382,23 +412,35 @@
     <!-- 获取系统异常日志 -->
     <select id="getSystemErrors" resultType="Map">
         SELECT 
-            NOW() AS errorTime,
-            'API_CALL' AS operationType,
-            '模拟系统错误' AS errorMessage,
-            500 AS responseStatus,
-            '127.0.0.1' AS ipAddress
-        LIMIT 0
+            operation_time AS errorTime,
+            operation_type AS operationType,
+            error_message AS errorMessage,
+            response_status AS responseStatus,
+            ip_address AS ipAddress,
+            request_url AS requestUrl,
+            module_name AS moduleName
+        FROM audit_log 
+        WHERE DATE(operation_time) >= DATE_SUB(CURDATE(), INTERVAL 7 DAY)
+        AND response_status >= 400
+        AND error_message IS NOT NULL
+        ORDER BY operation_time DESC
+        LIMIT 20
     </select>
     
     <!-- 获取性能异常记录 -->
     <select id="getPerformanceIssues" resultType="Map">
         SELECT 
-            NOW() AS issueTime,
-            'API_CALL' AS operationType,
-            3000 AS responseTime,
-            '/api/test' AS requestUrl,
-            '127.0.0.1' AS ipAddress
-        LIMIT 0
+            operation_time AS issueTime,
+            operation_type AS operationType,
+            response_time AS responseTime,
+            request_url AS requestUrl,
+            ip_address AS ipAddress,
+            module_name AS moduleName
+        FROM audit_log 
+        WHERE DATE(operation_time) >= DATE_SUB(CURDATE(), INTERVAL 7 DAY)
+        AND response_time > 1000
+        ORDER BY response_time DESC
+        LIMIT 20
     </select>
     
 </mapper> 

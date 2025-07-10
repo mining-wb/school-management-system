@@ -274,13 +274,28 @@ width: 100%;
 			  <i v-if="true" class="layui-icon">&#xe654;</i>添加
 			</button>
 		</form>
-	    <!-- 样式一 -->
+	    <!-- 讨论列表 -->
 	    <div class="list" style="position: relative;">
-	      <div @click="jump('../discusskechengxinxi/detail.html?id='+item.id)" v-for="(item,index) in dataList" :key="index" class="list-item" :class="4=='3'?'list-item3':4=='5'?'list-item5':''">
-	        <div class="list-item-body animation-box" :style='{"padding":"13px 0px 10px 0px","boxShadow":"1px 0 3px","margin":"0 0 10px 0","borderColor":"rgba(255, 255, 255, 0.3)","backgroundColor":"#fff","borderRadius":"4px","borderWidth":"0","borderStyle":"solid"}'>
-																																																<div class="info">
-					<div v-if="item.price" :style='{"padding":"0","margin":"10px 0 0 0","backgroundColor":"rgba(0,0,0,0)","color":"rgba(201, 55, 86, 1)","borderRadius":"0","textAlign":"right","width":"100%","fontSize":"14px"}' class="price">{{item.price}} RMB</div>
-																																																											</div>
+	      <div @click="jump('../discusskechengxinxi/detail.html?id='+item.id)" v-for="(item,index) in dataList" :key="index" class="list-item" style="width: 100%; padding: 0 5px; margin-bottom: 15px; display: block;">
+	        <div class="list-item-body animation-box" :style='{"padding":"20px","boxShadow":"1px 0 3px","margin":"0","borderColor":"rgba(255, 255, 255, 0.3)","backgroundColor":"#fff","borderRadius":"4px","borderWidth":"0","borderStyle":"solid"}'>
+	          <div class="discussion-item" style="display: flex; flex-direction: column; gap: 10px;">
+	            <!-- 用户信息 -->
+	            <div class="user-info" style="display: flex; align-items: center; gap: 10px;">
+	              <img src="../../img/avator.png" alt="头像" style="width: 40px; height: 40px; border-radius: 50%;">
+	              <div>
+	                <div class="username" style="font-size: 16px; font-weight: bold; color: #333;">{{item.nickname}}</div>
+	                <div class="time" style="font-size: 12px; color: #999;">{{new Date(item.addtime).toLocaleString()}}</div>
+	              </div>
+	            </div>
+	            <!-- 评论内容 -->
+	            <div class="content" style="font-size: 14px; color: #666; line-height: 1.6; padding: 10px 0;">
+	              {{item.content}}
+	            </div>
+	            <!-- 回复内容 -->
+	            <div v-if="item.reply" class="reply" style="background: #f5f5f5; padding: 10px; border-radius: 4px; font-size: 14px; color: #666;">
+	              <span style="color: #409EFF; font-weight: bold;">回复：</span>{{item.reply}}
+	            </div>
+	          </div>
 	        </div>
 	      </div>
 	    </div>

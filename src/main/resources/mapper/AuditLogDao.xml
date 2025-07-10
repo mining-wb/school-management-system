@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dao.AuditLogDao">
+
+    <!-- 插入审计日志 -->
+    <insert id="insert" parameterType="com.entity.AuditLogEntity">
+        INSERT INTO audit_log (
+            user_id, username, operation_type, operation_desc, resource_type, resource_id, 
+            resource_name, before_data, after_data, ip_address, user_agent, request_url, 
+            request_method, request_params, response_status, response_time, operation_result, 
+            error_message, session_id, module_name, permission_code, role_id, role_name, 
+            operation_time, create_time
+        ) VALUES (
+            #{userId}, #{username}, #{operationType}, #{operationDesc}, #{resourceType}, #{resourceId}, 
+            #{resourceName}, #{beforeData}, #{afterData}, #{ipAddress}, #{userAgent}, #{requestUrl}, 
+            #{requestMethod}, #{requestParams}, #{responseStatus}, #{responseTime}, #{operationResult}, 
+            #{errorMessage}, #{sessionId}, #{moduleName}, #{permissionCode}, #{roleId}, #{roleName}, 
+            #{operationTime}, #{createTime}
+        )
+    </insert>
+
+</mapper> 
