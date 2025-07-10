@@ -434,7 +434,7 @@
 					url: http.baseurl + 'file/upload',
 					// 请求头
 					headers: {
-						Token: localStorage.getItem('Token')
+						Token: sessionStorage.getItem('Token')
 					},
 					// 允许上传时校验的文件类型
 					accept: 'images',
@@ -474,7 +474,7 @@
 				});
 
 				// 查询用户信息
-				let table = localStorage.getItem("userTable");
+				let table = sessionStorage.getItem("userTable");
 
 				if(!table){
 					layer.msg('请先登录', {

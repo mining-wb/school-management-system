@@ -140,7 +140,7 @@
 		/* 最近活动 */
 		.recent-activities {
 			display: grid;
-			grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+			grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
 			gap: 20px;
 		}
 
@@ -155,6 +155,8 @@
 			list-style: none;
 			padding: 0;
 			margin: 0;
+			max-height: 300px;
+			overflow-y: auto;
 		}
 
 		.activity-item {
@@ -177,6 +179,207 @@
 			color: #333;
 		}
 
+		/* 待办事项样式 */
+		.todo-item {
+			padding: 15px;
+			border: 1px solid #e4e7ed;
+			border-radius: 6px;
+			margin-bottom: 10px;
+			background: #fff;
+			transition: all 0.3s ease;
+			position: relative;
+		}
+
+		.todo-item:hover {
+			border-color: #409eff;
+			box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+		}
+
+		.todo-item.已完成 {
+			background: #f0f9ff;
+			border-color: #67c23a;
+		}
+
+		.todo-item.进行中 {
+			background: #fff7e6;
+			border-color: #e6a23c;
+		}
+
+		.todo-item.未开始 {
+			background: #f5f7fa;
+			border-color: #909399;
+		}
+
+		.todo-header {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			margin-bottom: 8px;
+		}
+
+		.todo-title {
+			font-size: 14px;
+			font-weight: bold;
+			color: #333;
+			margin: 0;
+		}
+
+		.todo-actions {
+			display: flex;
+			gap: 5px;
+		}
+
+		.todo-meta {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			font-size: 12px;
+		}
+
+		.todo-deadline {
+			color: #666;
+		}
+
+		.todo-tags {
+			display: flex;
+			gap: 5px;
+		}
+
+		.todo-tag {
+			padding: 2px 6px;
+			border-radius: 3px;
+			font-size: 10px;
+			color: #fff;
+		}
+
+		.todo-tag.未开始 { background-color: #909399; }
+		.todo-tag.进行中 { background-color: #e6a23c; }
+		.todo-tag.已完成 { background-color: #67c23a; }
+		.todo-tag.低 { background-color: #909399; }
+		.todo-tag.中 { background-color: #e6a23c; }
+		.todo-tag.高 { background-color: #f56c6c; }
+
+		.btn-group {
+			display: flex;
+			gap: 10px;
+			margin-bottom: 15px;
+		}
+
+		.btn {
+			padding: 8px 16px;
+			border: none;
+			border-radius: 4px;
+			cursor: pointer;
+			font-size: 14px;
+			transition: all 0.3s;
+		}
+
+		.btn-primary {
+			background-color: #409eff;
+			color: white;
+		}
+
+		.btn-primary:hover {
+			background-color: #66b1ff;
+		}
+
+		.btn-small {
+			padding: 4px 8px;
+			font-size: 12px;
+		}
+
+		.btn-edit {
+			background-color: #e6a23c;
+			color: white;
+		}
+
+		.btn-delete {
+			background-color: #f56c6c;
+			color: white;
+		}
+
+		/* 模态框样式 */
+		.modal {
+			display: none;
+			position: fixed;
+			z-index: 1000;
+			left: 0;
+			top: 0;
+			width: 100%;
+			height: 100%;
+			background-color: rgba(0,0,0,0.4);
+		}
+
+		.modal-content {
+			background-color: #fefefe;
+			margin: 5% auto;
+			padding: 20px;
+			border-radius: 8px;
+			width: 500px;
+			max-width: 90%;
+		}
+
+		.modal-header {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			margin-bottom: 20px;
+			padding-bottom: 10px;
+			border-bottom: 1px solid #eee;
+		}
+
+		.modal-title {
+			font-size: 18px;
+			font-weight: bold;
+			margin: 0;
+		}
+
+		.close {
+			font-size: 28px;
+			font-weight: bold;
+			cursor: pointer;
+			color: #aaa;
+		}
+
+		.close:hover {
+			color: #000;
+		}
+
+		.form-group {
+			margin-bottom: 15px;
+		}
+
+		.form-label {
+			display: block;
+			margin-bottom: 5px;
+			font-weight: bold;
+			color: #333;
+		}
+
+		.form-control {
+			width: 100%;
+			padding: 8px 12px;
+			border: 1px solid #ddd;
+			border-radius: 4px;
+			font-size: 14px;
+		}
+
+		.form-control:focus {
+			border-color: #409eff;
+			outline: none;
+		}
+
+		.modal-footer {
+			margin-top: 20px;
+			text-align: right;
+		}
+
+		.no-data {
+			text-align: center;
+			color: #999;
+			padding: 30px;
+		}
+
 		/* 响应式布局 */
 		@media screen and (max-width: 768px) {
 			.home-container {
@@ -192,6 +395,10 @@
 			}
 
 			.action-grid {
+				grid-template-columns: 1fr;
+			}
+
+			.recent-activities {
 				grid-template-columns: 1fr;
 			}
 	}
@@ -232,24 +439,105 @@
 
 			<!-- 最近活动 -->
 			<div class="recent-activities">
+				<!-- 最近课程 -->
 				<div class="activity-card">
 					<h2 class="section-title">最近课程</h2>
-					<ul class="activity-list">
-						<li class="activity-item" v-for="(activity, index) in recentCourses" :key="index">
-							<div class="activity-time">{{activity.time}}</div>
-							<div class="activity-content">{{activity.content}}</div>
+					<div v-if="recentCourses.length === 0" class="no-data">
+						<p>暂无课程数据</p>
+					</div>
+					<ul class="activity-list" v-else>
+						<li class="activity-item" v-for="(course, index) in recentCourses" :key="index">
+							<div class="activity-time">{{course.time}}</div>
+							<div class="activity-content">
+								<strong>{{course.title}}</strong>
+								<br>{{course.description}}
+							</div>
 						</li>
 					</ul>
 	    </div>
+
+				<!-- 待办事项 -->
 				<div class="activity-card">
-					<h2 class="section-title">待办事项</h2>
-					<ul class="activity-list">
-						<li class="activity-item" v-for="(todo, index) in todoList" :key="index">
-							<div class="activity-time">截止时间：{{todo.deadline}}</div>
-							<div class="activity-content">{{todo.title}}</div>
-						</li>
-					</ul>
+					<div class="section-title" style="display: flex; justify-content: space-between; align-items: center;">
+						<span>待办事项</span>
+						<button class="btn btn-primary btn-small" @click="showAddTodoModal">
+							+ 添加
+						</button>
+					</div>
+					
+					<div v-if="todoList.length === 0" class="no-data">
+						<p>暂无待办事项</p>
+					</div>
+					<div v-else>
+						<div v-for="(todo, index) in todoList.slice(0, 5)" :key="todo.id" class="todo-item" :class="todo.status">
+							<div class="todo-header">
+								<h4 class="todo-title">{{ todo.title }}</h4>
+								<div class="todo-actions">
+									<button class="btn btn-edit btn-small" @click="editTodo(todo)">编辑</button>
+									<button class="btn btn-delete btn-small" @click="deleteTodo(todo.id)">删除</button>
+								</div>
+							</div>
+							<div class="todo-meta">
+								<span class="todo-deadline">
+									截止时间：{{ todo.deadline }}
+								</span>
+								<div class="todo-tags">
+									<span class="todo-tag" :class="todo.status">{{ todo.status }}</span>
+									<span class="todo-tag" :class="getPriorityLabel(todo.priority)">{{ getPriorityLabel(todo.priority) }}</span>
+								</div>
+							</div>
+						</div>
+						<div v-if="todoList.length > 5" style="text-align: center; margin-top: 10px; color: #999; font-size: 12px;">
+							还有 {{ todoList.length - 5 }} 项待办事项...
+						</div>
+					</div>
+				</div>
+
+
+		</div>
+	</div>
+
+	<!-- 待办事项添加/编辑模态框 -->
+	<div id="todoModal" class="modal">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h3 class="modal-title">{{ todoModalTitle }}</h3>
+				<span class="close" @click="closeTodoModal">&times;</span>
+			</div>
+			<form @submit.prevent="saveTodo">
+				<div class="form-group">
+					<label class="form-label">标题 *</label>
+					<input type="text" v-model="todoForm.title" class="form-control" placeholder="请输入待办事项标题" required>
+				</div>
+				<div class="form-group">
+					<label class="form-label">描述</label>
+					<textarea v-model="todoForm.description" class="form-control" rows="3" placeholder="请输入描述（可选）"></textarea>
+				</div>
+				<div class="form-group">
+					<label class="form-label">截止时间 *</label>
+					<input type="date" v-model="todoForm.deadline" class="form-control" required>
+				</div>
+				<div class="form-group">
+					<label class="form-label">状态</label>
+					<select v-model="todoForm.status" class="form-control">
+						<option value="未开始">未开始</option>
+						<option value="进行中">进行中</option>
+						<option value="已完成">已完成</option>
+					</select>
+				</div>
+				<div class="form-group">
+					<label class="form-label">优先级</label>
+					<select v-model="todoForm.priority" class="form-control">
+						<option value="1">低</option>
+						<option value="2">中</option>
+						<option value="3">高</option>
+					</select>
+				</div>
+				<div class="modal-footer">
+					<button type="button" class="btn" @click="closeTodoModal">取消</button>
+					<button type="submit" class="btn btn-primary">保存</button>
 		    			</div>
+			</form>
 		</div>
 	  </div>
 	</div>
@@ -260,10 +548,10 @@
       data: {
 				currentDate: new Date().toLocaleDateString('zh-CN', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }),
 				statistics: [
-					{ label: '已选课程', value: '6', icon: 'layui-icon layui-icon-read' },
-					{ label: '待交作业', value: '3', icon: 'layui-icon layui-icon-form' },
-					{ label: '已交作业', value: '12', icon: 'layui-icon layui-icon-ok' },
-					{ label: '平均成绩', value: '89', icon: 'layui-icon layui-icon-chart' }
+					{ label: '已选课程', value: '加载中...', icon: 'layui-icon layui-icon-read' },
+					{ label: '待交作业', value: '加载中...', icon: 'layui-icon layui-icon-form' },
+					{ label: '已完成作业', value: '加载中...', icon: 'layui-icon layui-icon-ok' },
+					{ label: '平均成绩', value: '加载中...', icon: 'layui-icon layui-icon-chart' }
 				],
 				quickActions: [
 					{ label: '选择课程', icon: 'layui-icon layui-icon-add-1', route: '../kechengxinxi/list.html' },
@@ -271,16 +559,18 @@
 					{ label: '查看成绩', icon: 'layui-icon layui-icon-chart', route: '../xueshengchengji/list.html' },
 					{ label: '课程讨论', icon: 'layui-icon layui-icon-dialogue', route: '../discusskechengxinxi/list.html' }
 				],
-				recentCourses: [
-					{ content: '高等数学课程已更新', time: '2025-03-20 10:00' },
-{ content: '英语听力练习已发布', time: '2025-03-19 14:30' },
-{ content: '物理实验报告已提交', time: '2025-03-18 16:00' }
-				],
-				todoList: [
-					{ title: '提交高数作业', deadline: '2025-03-25' },
-{ title: '准备英语演讲', deadline: '2025-03-23' },
-{ title: '物理实验报告', deadline: '2025-03-21' }
-				]
+				recentCourses: [],
+				todoList: [],
+				// 待办事项模态框相关
+				todoModalTitle: '添加待办事项',
+				currentTodoId: null,
+				todoForm: {
+					title: '',
+					description: '',
+					deadline: '',
+					status: '未开始',
+					priority: 1
+				}
       },
       methods: {
         jump(url) {
@@ -288,7 +578,279 @@
         },
 				handleQuickAction(action) {
 					this.jump(action.route);
+				},
+				
+				// 获取数据统计
+				loadStatistics() {
+					// 获取已选课程数量
+					this.http('/xueshengxuanke/list', 'get', {}).then(res => {
+						if (res.data.code === 0) {
+							this.statistics[0].value = res.data.data.total || 0;
+						}
+					});
+
+					// 获取待交作业数量（这里可以根据实际业务逻辑调整）
+					this.http('/xueshengzuoye/list', 'get', { 
+						status: '未提交' 
+					}).then(res => {
+						if (res.data.code === 0) {
+							this.statistics[1].value = res.data.data.total || 0;
+						}
+					});
+
+					// 获取已完成作业数量
+					this.http('/xueshengzuoye/list', 'get', { 
+						status: '已提交' 
+					}).then(res => {
+						if (res.data.code === 0) {
+							this.statistics[2].value = res.data.data.total || 0;
+						}
+					});
+
+					// 获取平均成绩
+					this.http('/xueshengchengji/list', 'get', {}).then(res => {
+						if (res.data.code === 0 && res.data.data.list) {
+							const scores = res.data.data.list;
+							if (scores.length > 0) {
+								const avg = scores.reduce((sum, item) => sum + (item.chengjizongfen || 0), 0) / scores.length;
+								this.statistics[3].value = Math.round(avg);
+							} else {
+								this.statistics[3].value = 0;
+							}
+						}
+					});
+				},
+
+				// 加载最近课程 - 改为显示用户已选的课程
+				loadRecentCourses() {
+					this.http('/xueshengxuanke/list', 'get', {
+						page: 1,
+						limit: 5,
+						sort: 'addtime',
+						order: 'desc'
+					}).then(res => {
+						if (res.data.code === 0 && res.data.data.list) {
+							this.recentCourses = res.data.data.list.map(course => ({
+								title: course.kechengzhangjie,
+								description: course.kechengxiangqing ? this.extractTextFromHtml(course.kechengxiangqing) : '暂无课程描述',
+								time: this.formatTime(course.addtime)
+							}));
+						}
+					}).catch(err => {
+						console.error('获取最近课程失败:', err);
+						// 如果获取失败，显示空列表
+						this.recentCourses = [];
+					});
+				},
+
+
+
+				// 加载待办事项
+				loadTodoList() {
+					this.http('/todo-item/list', 'get', {}).then(res => {
+						if (res.data.code === 0) {
+							this.todoList = res.data.data || [];
+						}
+					}).catch(err => {
+						console.error('获取待办事项失败:', err);
+						// 如果API失败，显示空列表
+						this.todoList = [];
+					});
+				},
+
+				// 显示添加待办事项模态框
+				showAddTodoModal() {
+					this.todoModalTitle = '添加待办事项';
+					this.currentTodoId = null;
+					this.todoForm = {
+						title: '',
+						description: '',
+						deadline: '',
+						status: '未开始',
+						priority: 1
+					};
+					document.getElementById('todoModal').style.display = 'block';
+				},
+
+				// 编辑待办事项
+				editTodo(todo) {
+					this.todoModalTitle = '编辑待办事项';
+					this.currentTodoId = todo.id;
+					this.todoForm = {
+						title: todo.title,
+						description: todo.description || '',
+						deadline: todo.deadline,
+						status: todo.status,
+						priority: todo.priority
+					};
+					document.getElementById('todoModal').style.display = 'block';
+				},
+
+				// 保存待办事项
+				saveTodo() {
+					if (!this.todoForm.title.trim()) {
+						alert('请输入待办事项标题');
+						return;
+					}
+					
+					if (!this.todoForm.deadline) {
+						alert('请选择截止时间');
+						return;
+					}
+
+					const url = this.currentTodoId ? '/todo-item/update' : '/todo-item/save';
+					const data = { ...this.todoForm };
+					
+					if (this.currentTodoId) {
+						data.id = this.currentTodoId;
+					}
+
+					this.http(url, 'post', data).then(res => {
+						if (res.data.code === 0) {
+							this.closeTodoModal();
+							this.loadTodoList();
+							this.showMessage('保存成功');
+						} else {
+							alert(res.data.msg || '保存失败');
+						}
+					}).catch(err => {
+						console.error('保存待办事项失败:', err);
+						alert('保存失败，请稍后重试');
+					});
+				},
+
+				// 删除待办事项
+				deleteTodo(id) {
+					if (confirm('确定要删除这个待办事项吗？')) {
+						this.http('/todo-item/delete', 'post', [id]).then(res => {
+							if (res.data.code === 0) {
+								this.loadTodoList();
+								this.showMessage('删除成功');
+							} else {
+								alert(res.data.msg || '删除失败');
+							}
+						}).catch(err => {
+							console.error('删除待办事项失败:', err);
+							alert('删除失败，请稍后重试');
+						});
+					}
+				},
+
+				// 关闭模态框
+				closeTodoModal() {
+					document.getElementById('todoModal').style.display = 'none';
+				},
+
+				// 获取优先级标签
+				getPriorityLabel(priority) {
+					switch (priority) {
+						case 1: return '低';
+						case 2: return '中';
+						case 3: return '高';
+						default: return '未知';
+					}
+				},
+
+				// 格式化时间
+				formatTime(timestamp) {
+					if (!timestamp) return '';
+					const date = new Date(timestamp);
+					return date.toLocaleDateString('zh-CN') + ' ' + date.toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' });
+				},
+
+				// 提取HTML内容的纯文本
+				extractTextFromHtml(html, maxLength = 80) {
+					if (!html) return '';
+					
+					// 创建一个临时div来解析HTML
+					const tempDiv = document.createElement('div');
+					tempDiv.innerHTML = html;
+					
+					// 获取纯文本内容
+					let textContent = tempDiv.textContent || tempDiv.innerText || '';
+					
+					// 清理多余的空白字符
+					textContent = textContent.replace(/\s+/g, ' ').trim();
+					
+					// 截取适当长度
+					if (textContent.length > maxLength) {
+						return textContent.substring(0, maxLength) + '...';
+					}
+					
+					return textContent;
+				},
+
+				// HTTP请求封装 - 修复Token头设置
+				http(url, method = 'get', data = {}) {
+					return new Promise((resolve, reject) => {
+						if (typeof window.httpRequest === 'function') {
+							window.httpRequest(url, method, data, function(res) {
+								resolve(res);
+							});
+						} else {
+							// 使用fetch，正确设置Token头
+							const fullUrl = window.baseUrl + url;
+							const token = sessionStorage.getItem('Token') || ''; // 修复：使用正确的key
+							
+							if (method.toLowerCase() === 'get') {
+								const params = new URLSearchParams(data);
+								const requestUrl = params.toString() ? `${fullUrl}?${params.toString()}` : fullUrl;
+								
+								fetch(requestUrl, {
+									method: 'GET',
+									headers: {
+										'Content-Type': 'application/json',
+										'Token': token // 修复：使用正确的header名称
+									}
+								})
+								.then(response => response.json())
+								.then(data => resolve({ data: data }))
+								.catch(error => {
+									console.error('HTTP请求错误:', error);
+									reject(error);
+								});
+							} else {
+								fetch(fullUrl, {
+									method: 'POST',
+									headers: {
+										'Content-Type': 'application/json',
+										'Token': token // 修复：使用正确的header名称
+									},
+									body: JSON.stringify(data)
+								})
+								.then(response => response.json())
+								.then(data => resolve({ data: data }))
+								.catch(error => {
+									console.error('HTTP请求错误:', error);
+									reject(error);
+								});
+							}
+						}
+					});
+				},
+
+				// 显示消息
+				showMessage(message) {
+					layui.use('layer', function() {
+						var layer = layui.layer;
+						layer.msg(message);
+					});
 				}
+			},
+
+			mounted() {
+				// 页面加载时获取所有数据
+				this.loadStatistics();
+				this.loadRecentCourses();
+				this.loadTodoList();
+
+				// 点击模态框外部关闭
+				window.onclick = (event) => {
+					const modal = document.getElementById('todoModal');
+					if (event.target === modal) {
+						this.closeTodoModal();
+					}
+				};
 			}
 		})
 </script>

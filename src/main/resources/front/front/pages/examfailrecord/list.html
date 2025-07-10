@@ -210,7 +210,7 @@
 							var param = {
 								page: 1,
 								limit: limit,
-								userid: localStorage.getItem('userid')
+								userid: sessionStorage.getItem('userid')
 							};
 							if (jquery('#papername').val()) {
 								param['papername'] = '%' + jquery('#papername').val() + '%';

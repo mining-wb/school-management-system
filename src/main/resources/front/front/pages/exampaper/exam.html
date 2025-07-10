@@ -225,7 +225,7 @@
 					init() {
 						let _this = this;
 						let id = layui.http.getParam("id");
-						let table = localStorage.getItem("userTable");
+						let table = sessionStorage.getItem("userTable");
 						layui.http.request(`${table}/session`, 'get', {}, function(data) {
 							_this.user = data.data;
 						});

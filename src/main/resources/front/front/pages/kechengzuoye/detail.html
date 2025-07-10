@@ -402,14 +402,14 @@ color: rgba(233, 121, 19, 1) !important;
 
 
 
-	    // 收藏商品
+	    				// 收藏商品
 				storeUp() {
 					layui.http.request('storeup/list', 'get', {
 						page: 1,
 						limit: 1,
 						refid : this.detail.id,
 						tablename : this.detailTable,
-						userid: localStorage.getItem('userid'),
+						userid: sessionStorage.getItem('userid'),
 					}, (res) => {
 						vue.dataList = res.data.list
 						if(res.data.list.length==1) {
@@ -424,7 +424,7 @@ color: rgba(233, 121, 19, 1) !important;
 							return;
 						}
 						layui.http.requestJson('storeup/save', 'post', {
-							userid: localStorage.getItem('userid'),
+							userid: sessionStorage.getItem('userid'),
 							name: this.title,
 							picture: this.swiperList[0],
 							refid: this.detail.id,
@@ -500,13 +500,13 @@ color: rgba(233, 121, 19, 1) !important;
 
 
 			});
-			if(localStorage.getItem('userid')){
+			if(sessionStorage.getItem('userid')){
 				http.request(`storeup/list`, 'get', {
 					page: 1,
 					limit: 1,
 					refid : vue.detail.id,
 					tablename : vue.detailTable,
-					userid: localStorage.getItem('userid'),
+					userid: sessionStorage.getItem('userid'),
 				}, function(res) {
 					vue.storeupFlag = res.data.list.length;
 					console.log(vue.storeupFlag)
@@ -543,8 +543,8 @@ color: rgba(233, 121, 19, 1) !important;
 			// 提交评论
 			form.on('submit(*)', function(data) {
 				data = data.field;
-				data.userid = localStorage.getItem('userid')
-				data.nickname = localStorage.getItem('adminName')
+				data.userid = sessionStorage.getItem('userid')
+				data.nickname = sessionStorage.getItem('adminName')
 				data.refid = vue.detail.id
 				http.requestJson(`discuss${vue.detailTable}/save`, 'post', data, function(res) {
 					layer.msg('评论成功', {

@@ -82,6 +82,11 @@ public class XueshengController {
 		
 		String token = tokenService.generateToken(user.getId(), username,"xuesheng",  "学生" );
 		
+		// 设置session信息 - 这是关键修复
+		request.getSession().setAttribute("userId", user.getId());
+		request.getSession().setAttribute("username", username);
+		request.getSession().setAttribute("tableName", "xuesheng");
+		
 		// 获取用户权限列表
 		List<String> permissions = getUserPermissions(user.getId(), "xuesheng");
 		

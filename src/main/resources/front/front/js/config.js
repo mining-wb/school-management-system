@@ -1,6 +1,6 @@
 // 全局配置变量
 var projectName = '虚拟仿真实训教学管理平台';
-var baseUrl = 'http://192.168.240.40:8080/management-system';
+var baseUrl = '/management-system'; // 修改为相对路径
 var frontUrl = baseUrl + '/front';
 var uploadUrl = baseUrl + '/upload/';  // 文件上传访问路径
 
@@ -19,7 +19,7 @@ var indexNav = [
 	}
 ];
 
-var adminurl = "http://192.168.240.40:8080/management-system/admin/dist/index.html";
+var adminurl = "/management-system/admin/dist/index.html"; // 修改为相对路径
 var cartFlag = false;
 var chatFlag = false;
 var menu = [{"backMenu":[{"child":[{"buttons":["新增","查看","修改","删除"],"menu":"教师","menuJump":"列表","tableName":"jiaoshi"}],"menu":"教师管理"},{"child":[{"buttons":["新增","查看","修改","删除"],"menu":"学生","menuJump":"列表","tableName":"xuesheng"}],"menu":"学生管理"},{"child":[{"buttons":["查看","修改","删除"],"menu":"课程信息","menuJump":"列表","tableName":"kechengxinxi"}],"menu":"课程信息管理"},{"child":[{"buttons":["查看","修改","删除"],"menu":"课程作业","menuJump":"列表","tableName":"kechengzuoye"}],"menu":"课程作业管理"},{"child":[{"buttons":["查看","修改","删除"],"menu":"学生选课","menuJump":"列表","tableName":"xueshengxuanke"}],"menu":"学生选课管理"},{"child":[{"buttons":["查看","修改","删除"],"menu":"学生作业","menuJump":"列表","tableName":"xueshengzuoye"}],"menu":"学生作业管理"},{"child":[{"buttons":["查看","修改","删除","报表"],"menu":"学生成绩","menuJump":"列表","tableName":"xueshengchengji"}],"menu":"学生成绩管理"},{"child":[{"buttons":["查看","修改"],"menu":"轮播图管理","tableName":"config"},{"buttons":["新增","查看","修改","删除"],"menu":"公告信息","tableName":"news"}],"menu":"系统管理"}],"frontMenu":[{"child":[{"buttons":["查看","学生选课"],"menu":"课程信息列表","menuJump":"列表","tableName":"kechengxinxi"}],"menu":"课程信息模块"},{"child":[{"buttons":["查看","学生作业","提交作业"],"menu":"课程作业列表","menuJump":"列表","tableName":"kechengzuoye"}],"menu":"课程作业模块"}],"hasBackLogin":"是","hasBackRegister":"否","hasFrontLogin":"否","hasFrontRegister":"否","roleName":"管理员","tableName":"users"},{"backMenu":[{"child":[{"buttons":["新增","查看","修改","删除","查看评论","添加作业"],"menu":"课程信息","menuJump":"列表","tableName":"kechengxinxi"}],"menu":"课程信息管理"},{"child":[{"buttons":["查看","修改","删除","查看评论"],"menu":"课程作业","menuJump":"列表","tableName":"kechengzuoye"}],"menu":"课程作业管理"},{"child":[{"buttons":["查看","审核"],"menu":"学生选课","menuJump":"列表","tableName":"xueshengxuanke"}],"menu":"学生选课管理"},{"child":[{"buttons":["查看","审核","添加成绩"],"menu":"学生作业","menuJump":"列表","tableName":"xueshengzuoye"}],"menu":"学生作业管理"},{"child":[{"buttons":["查看","修改","删除"],"menu":"学生成绩","menuJump":"列表","tableName":"xueshengchengji"}],"menu":"学生成绩管理"},{"child":[{"buttons":["新增","查看","修改","删除"],"menu":"试卷管理","tableName":"exampaper"}],"menu":"试卷管理"},{"child":[{"buttons":["新增","查看","修改","删除"],"menu":"试题管理","tableName":"examquestion"}],"menu":"试题管理"},{"child":[{"buttons":["新增","查看","修改","删除"],"menu":"考试记录","tableName":"examrecord"},{"buttons":["新增","查看","修改","删除"],"menu":"错题本","tableName":"examfailrecord"}],"menu":"考试管理"}],"frontMenu":[{"child":[{"buttons":["查看","学生选课"],"menu":"课程信息列表","menuJump":"列表","tableName":"kechengxinxi"}],"menu":"课程信息模块"},{"child":[{"buttons":["查看","学生作业","提交作业"],"menu":"课程作业列表","menuJump":"列表","tableName":"kechengzuoye"}],"menu":"课程作业模块"}],"hasBackLogin":"是","hasBackRegister":"是","hasFrontLogin":"否","hasFrontRegister":"否","roleName":"教师","tableName":"jiaoshi"},{"backMenu":[{"child":[{"buttons":["查看","删除"],"menu":"学生选课","menuJump":"列表","tableName":"xueshengxuanke"}],"menu":"学生选课管理"},{"child":[{"buttons":["查看","删除","修改"],"menu":"学生作业","menuJump":"列表","tableName":"xueshengzuoye"}],"menu":"学生作业管理"},{"child":[{"buttons":["查看"],"menu":"学生成绩","menuJump":"列表","tableName":"xueshengchengji"}],"menu":"学生成绩管理"},{"child":[{"buttons":["查看","删除"],"menu":"我的收藏管理","tableName":"storeup"}],"menu":"我的收藏管理"}],"frontMenu":[{"child":[{"buttons":["查看","学生选课"],"menu":"课程信息列表","menuJump":"列表","tableName":"kechengxinxi"}],"menu":"课程信息模块"},{"child":[{"buttons":["查看","学生作业","提交作业"],"menu":"课程作业列表","menuJump":"列表","tableName":"kechengzuoye"}],"menu":"课程作业模块"}],"hasBackLogin":"否","hasBackRegister":"否","hasFrontLogin":"是","hasFrontRegister":"是","roleName":"学生","tableName":"xuesheng"}];
@@ -67,6 +67,9 @@ window.cartFlag = cartFlag;
 window.chatFlag = chatFlag;
 window.menu = menu;
 window.isAuth = isAuth;
+window.baseUrl = baseUrl;
+window.frontUrl = frontUrl;
+window.uploadUrl = uploadUrl;
 
 // 个人中心菜单配置
 var centerMenu = [{
@@ -129,3 +132,49 @@ function initLayui() {
 		}
 	});
 }
+
+// 封装HTTP请求方法
+window.httpRequest = function(url, method, data, callback) {
+	var fullUrl = baseUrl + url;
+	
+	if (method === 'get') {
+		// GET请求将参数拼接到URL上
+		if (data && Object.keys(data).length > 0) {
+			var params = Object.keys(data).map(key => key + '=' + encodeURIComponent(data[key])).join('&');
+			fullUrl += '?' + params;
+		}
+		
+		fetch(fullUrl, {
+			method: 'GET',
+			headers: {
+				'Content-Type': 'application/json',
+				'Token': sessionStorage.getItem('Token') || ''
+			}
+		})
+		.then(response => response.json())
+		.then(data => {
+			callback({ data: data });
+		})
+		.catch(error => {
+			console.error('HTTP请求错误:', error);
+			callback({ data: { code: -1, msg: '网络请求失败' } });
+		});
+	} else if (method === 'post') {
+		fetch(fullUrl, {
+			method: 'POST',
+			headers: {
+				'Content-Type': 'application/json',
+				'Token': sessionStorage.getItem('Token') || ''
+			},
+			body: JSON.stringify(data)
+		})
+		.then(response => response.json())
+		.then(data => {
+			callback({ data: data });
+		})
+		.catch(error => {
+			console.error('HTTP请求错误:', error);
+			callback({ data: { code: -1, msg: '网络请求失败' } });
+		});
+	}
+};

@@ -75,6 +75,14 @@ public class XueshengxuankeController {
      */
     @RequestMapping("/list")
     public R list(@RequestParam Map<String, Object> params,XueshengxuankeEntity xueshengxuanke, HttpServletRequest request){
+        // 添加用户过滤逻辑
+        String tableName = request.getSession().getAttribute("tableName").toString();
+        if(tableName.equals("jiaoshi")) {
+            xueshengxuanke.setJiaoshigonghao((String)request.getSession().getAttribute("username"));
+        }
+        if(tableName.equals("xuesheng")) {
+            xueshengxuanke.setXuehao((String)request.getSession().getAttribute("username"));
+        }
         EntityWrapper<XueshengxuankeEntity> ew = new EntityWrapper<XueshengxuankeEntity>();
 		PageUtils page = xueshengxuankeService.queryPage(params, MPUtil.sort(MPUtil.between(MPUtil.likeOrEq(ew, xueshengxuanke), params), params));
         return R.ok().put("data", page);

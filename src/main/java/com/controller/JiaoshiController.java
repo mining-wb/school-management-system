@@ -82,6 +82,11 @@ public class JiaoshiController {
 		
 		String token = tokenService.generateToken(user.getId(), username,"jiaoshi",  "管理员" );
 		
+		// 设置session信息 - 这是关键修复
+		request.getSession().setAttribute("userId", user.getId());
+		request.getSession().setAttribute("username", username);
+		request.getSession().setAttribute("tableName", "jiaoshi");
+		
 		// 获取用户权限列表
 		List<String> permissions = getUserPermissions(user.getId(), "jiaoshi");
 		

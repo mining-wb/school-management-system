@@ -26,9 +26,11 @@ import com.annotation.IgnoreAuth;
 
 import com.entity.KechengxinxiEntity;
 import com.entity.view.KechengxinxiView;
+import com.entity.XueshengxuankeEntity;
 
 import com.service.KechengxinxiService;
 import com.service.TokenService;
+import com.service.XueshengxuankeService;
 import com.utils.PageUtils;
 import com.utils.R;
 import com.utils.MD5Util;
@@ -48,6 +50,9 @@ import com.utils.CommonUtil;
 public class KechengxinxiController {
     @Autowired
     private KechengxinxiService kechengxinxiService;
+    
+    @Autowired
+    private XueshengxuankeService xueshengxuankeService;
     
 
 
@@ -81,10 +86,34 @@ public class KechengxinxiController {
     /**
      * 前端列表
      */
-	@IgnoreAuth
     @RequestMapping("/list")
     public R list(@RequestParam Map<String, Object> params,KechengxinxiEntity kechengxinxi, HttpServletRequest request){
         EntityWrapper<KechengxinxiEntity> ew = new EntityWrapper<KechengxinxiEntity>();
+        
+        String tableName = (String)request.getSession().getAttribute("tableName");
+        String username = (String)request.getSession().getAttribute("username");
+        
+        // 如果是学生用户，排除已选课程
+        if("xuesheng".equals(tableName) && username != null) {
+            // 获取学生已选的课程章节列表
+            EntityWrapper<XueshengxuankeEntity> xuankeWrapper = new EntityWrapper<XueshengxuankeEntity>();
+            xuankeWrapper.eq("xuehao", username);
+            List<XueshengxuankeEntity> xuankeList = xueshengxuankeService.selectList(xuankeWrapper);
+            
+            if(!xuankeList.isEmpty()) {
+                List<String> selectedCourseChapters = new ArrayList<>();
+                for(XueshengxuankeEntity xuanke : xuankeList) {
+                    if(xuanke.getKechengzhangjie() != null) {
+                        selectedCourseChapters.add(xuanke.getKechengzhangjie());
+                    }
+                }
+                // 排除已选课程
+                if(!selectedCourseChapters.isEmpty()) {
+                    ew.notIn("kechengzhangjie", selectedCourseChapters);
+                }
+            }
+        }
+        
 		PageUtils page = kechengxinxiService.queryPage(params, MPUtil.sort(MPUtil.between(MPUtil.likeOrEq(ew, kechengxinxi), params), params));
         return R.ok().put("data", page);
     }

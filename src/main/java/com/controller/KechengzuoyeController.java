@@ -26,9 +26,11 @@ import com.annotation.IgnoreAuth;
 
 import com.entity.KechengzuoyeEntity;
 import com.entity.view.KechengzuoyeView;
+import com.entity.XueshengxuankeEntity;
 
 import com.service.KechengzuoyeService;
 import com.service.TokenService;
+import com.service.XueshengxuankeService;
 import com.utils.PageUtils;
 import com.utils.R;
 import com.utils.MD5Util;
@@ -49,6 +51,8 @@ public class KechengzuoyeController {
     @Autowired
     private KechengzuoyeService kechengzuoyeService;
     
+    @Autowired
+    private XueshengxuankeService xueshengxuankeService;
 
 
     /**
@@ -70,10 +74,40 @@ public class KechengzuoyeController {
     /**
      * 前端列表
      */
-	@IgnoreAuth
     @RequestMapping("/list")
     public R list(@RequestParam Map<String, Object> params,KechengzuoyeEntity kechengzuoye, HttpServletRequest request){
         EntityWrapper<KechengzuoyeEntity> ew = new EntityWrapper<KechengzuoyeEntity>();
+        
+        String tableName = (String)request.getSession().getAttribute("tableName");
+        String username = (String)request.getSession().getAttribute("username");
+        
+        // 如果是学生用户，只显示已选课程的作业
+        if("xuesheng".equals(tableName) && username != null) {
+            // 获取学生已选的课程章节列表
+            EntityWrapper<XueshengxuankeEntity> xuankeWrapper = new EntityWrapper<XueshengxuankeEntity>();
+            xuankeWrapper.eq("xuehao", username);
+            List<XueshengxuankeEntity> xuankeList = xueshengxuankeService.selectList(xuankeWrapper);
+            
+            if(!xuankeList.isEmpty()) {
+                List<String> selectedCourseChapters = new ArrayList<>();
+                for(XueshengxuankeEntity xuanke : xuankeList) {
+                    if(xuanke.getKechengzhangjie() != null) {
+                        selectedCourseChapters.add(xuanke.getKechengzhangjie());
+                    }
+                }
+                // 只显示已选课程的作业
+                if(!selectedCourseChapters.isEmpty()) {
+                    ew.in("kechengzhangjie", selectedCourseChapters);
+                } else {
+                    // 如果没有选课，返回空结果
+                    ew.eq("id", -1);
+                }
+            } else {
+                // 如果没有选课，返回空结果
+                ew.eq("id", -1);
+            }
+        }
+        
 		PageUtils page = kechengzuoyeService.queryPage(params, MPUtil.sort(MPUtil.between(MPUtil.likeOrEq(ew, kechengzuoye), params), params));
         return R.ok().put("data", page);
     }
