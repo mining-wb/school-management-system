@@ -128,19 +128,19 @@
 						window.location.href = `./detail.html?paperid=${item.paperid}&userid=${item.userid}`;
 					}
 				},
-				mounted: function() {
-					// 检查登录状态
-					let token = localStorage.getItem('Token');
-					if (!token) {
-						layer.msg('请先登录', {
-							time: 2000,
-							icon: 5
-						}, function() {
-							window.location.href = '../login/login.html';
-						});
-						return;
-					}
+							mounted: function() {
+				// 检查登录状态
+				let token = sessionStorage.getItem('Token');
+				if (!token) {
+					layer.msg('请先登录', {
+						time: 2000,
+						icon: 5
+					}, function() {
+						window.location.href = '../login/login.html';
+					});
+					return;
 				}
+			}
 			})
 
 			layui.use(['layer', 'element', 'carousel', 'laypage', 'http', 'jquery'], function() {
@@ -151,17 +151,17 @@
 				var http = layui.http;
 				var jquery = layui.jquery;
 
-				var limit = 10;
-				var userid = localStorage.getItem('userid');
-				if (!userid) {
-					layer.msg('请先登录', {
-						time: 2000,
-						icon: 5
-					}, function() {
-						window.location.href = '../login/login.html';
-					});
-					return;
-				}
+							var limit = 10;
+			var userid = localStorage.getItem('userid');
+			if (!userid) {
+				layer.msg('请先登录', {
+					time: 2000,
+					icon: 5
+				}, function() {
+					window.location.href = '../login/login.html';
+				});
+				return;
+			}
 
 				// 获取轮播图 数据
 				http.request('config/list', 'get', {

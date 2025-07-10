@@ -271,16 +271,16 @@
                         icon: 6
                     });
                     // 登录凭证
-                    localStorage.setItem('Token', res.token);
-                    localStorage.setItem('role', jquery('#role:checked').attr('title'));
+                    sessionStorage.setItem('Token', res.token);
+                    sessionStorage.setItem('role', jquery('#role:checked').attr('title'));
                     // 当前登录用户角色
-                    localStorage.setItem('userTable', data.role);
-                    localStorage.setItem('sessionTable', data.role);
+                    sessionStorage.setItem('userTable', data.role);
+                    sessionStorage.setItem('sessionTable', data.role);
                     // 用户名称
-                    localStorage.setItem('adminName', data.username);
+                    sessionStorage.setItem('adminName', data.username);
                     http.request(data.role + '/session', 'get', {}, function(res) {
                         // 用户id
-                        localStorage.setItem('userid', res.data.id);
+                        sessionStorage.setItem('userid', res.data.id);
                         // 路径访问设置
                         window.location.href = '../../index.html';
                     })

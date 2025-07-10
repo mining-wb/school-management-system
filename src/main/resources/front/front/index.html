@@ -341,12 +341,12 @@
 							this.$forceUpdate();
 						},
 						centerPage() {
-							let token = localStorage.getItem('Token');
+							let token = sessionStorage.getItem('Token');
 							if (!token) {
 								window.location.href = './pages/login/login.html';
 								return;
 							}
-							let centerUrl = './pages/' + localStorage.getItem('userTable') + '/center.html';
+							let centerUrl = './pages/' + sessionStorage.getItem('userTable') + '/center.html';
 							document.getElementById('iframe').src = centerUrl;
 							this.currentPage = 'center';
 						},

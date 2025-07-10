@@ -351,17 +351,17 @@
 						
 						that.layuiForm = form;
 						
-						// 获取个人信息
-						let table = localStorage.getItem("userTable");
-						if(!table) {
-							window.location.href = '../login/login.html';
-							return;
-						}
-						let id = localStorage.getItem("userid");
-						if(!id) {
-							window.location.href = '../login/login.html';
-							return;
-						}
+					// 获取个人信息
+					let table = localStorage.getItem("userTable");
+					if(!table) {
+						window.location.href = '../login/login.html';
+						return;
+					}
+					let id = localStorage.getItem("userid");
+					if(!id) {
+						window.location.href = '../login/login.html';
+						return;
+					}
 						http.request(`${table}/info/${id}`, 'get', {}, function(res) {
 							if(res.code == 0) {
 								that.touxiang = res.data.touxiang;

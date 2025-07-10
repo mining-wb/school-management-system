@@ -61,6 +61,8 @@ function getCurDate() {
 	return year + "-" + month + "-" + day;
 }
 
+
+
 // 将配置暴露到全局
 window.jump = jump;
 window.getCurDate = getCurDate;

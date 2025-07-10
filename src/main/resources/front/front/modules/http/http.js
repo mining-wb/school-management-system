@@ -2,9 +2,9 @@ layui.define(['jquery', 'layer'], function(exports) { //提示：模块也可以
 	"use strict";
 	var jquery = layui.jquery,
 		layer = layui.layer,
-		        baseurl = "http://localhost:8080/management-system/";
+		        baseurl = "http://192.168.240.40:8080/management-system/";
         	var http = {
-		        domain : "http://localhost:8080/management-system/",
+		        domain : "http://192.168.240.40:8080/management-system/",
         		baseurl: baseurl,
 		/**
 		 * 获取传递参数值(修改支持中文)
@@ -26,7 +26,20 @@ layui.define(['jquery', 'layer'], function(exports) { //提示：模块也可以
 			jquery.ajax({
 				url: url,
 				beforeSend: function(request) {
-					request.setRequestHeader("Token", localStorage.getItem("Token"));
+					// 获取Token，支持iframe环境
+					var token = sessionStorage.getItem("Token");
+					if (!token && window.parent && window.parent !== window) {
+						try {
+							token = window.parent.sessionStorage.getItem("Token");
+							if (token) {
+								// 同步Token到当前窗口
+								sessionStorage.setItem("Token", token);
+							}
+						} catch (e) {
+							console.log('无法访问父窗口的Token');
+						}
+					}
+					request.setRequestHeader("Token", token);
 				},
 				contentType: 'application/x-www-form-urlencoded',
 				data: data,
@@ -73,7 +86,20 @@ layui.define(['jquery', 'layer'], function(exports) { //提示：模块也可以
 			jquery.ajax({
 				url: url,
 				beforeSend: function(request) {
-					request.setRequestHeader("Token", localStorage.getItem("Token"));
+					// 获取Token，支持iframe环境
+					var token = sessionStorage.getItem("Token");
+					if (!token && window.parent && window.parent !== window) {
+						try {
+							token = window.parent.sessionStorage.getItem("Token");
+							if (token) {
+								// 同步Token到当前窗口
+								sessionStorage.setItem("Token", token);
+							}
+						} catch (e) {
+							console.log('无法访问父窗口的Token');
+						}
+					}
+					request.setRequestHeader("Token", token);
 				},
 				contentType: 'application/json',
 				data: params,
@@ -111,13 +137,27 @@ layui.define(['jquery', 'layer'], function(exports) { //提示：模块也可以
 			var formData = new FormData();
 			formData.append('file', file);
 			formData.append('fileName', fileName);
+			// 获取Token，支持iframe环境
+			var token = sessionStorage.getItem("Token");
+			if (!token && window.parent && window.parent !== window) {
+				try {
+					token = window.parent.sessionStorage.getItem("Token");
+					if (token) {
+						// 同步Token到当前窗口
+						sessionStorage.setItem("Token", token);
+					}
+				} catch (e) {
+					console.log('无法访问父窗口的Token');
+				}
+			}
+			
 			jquery.ajax({
 				url: url,
 				/*接口域名地址*/
 				type: 'post',
 				data: formData,
 				headers: {
-					"Token": localStorage.getItem("Token")
+					"Token": token
 				}, //添加请求头部
 				contentType: false,
 				processData: false,

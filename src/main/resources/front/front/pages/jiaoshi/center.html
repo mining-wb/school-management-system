@@ -321,13 +321,13 @@
 						jump(url)
 					},
 					logout(){
-						localStorage.removeItem('Token');
-						localStorage.removeItem('role');
-						localStorage.removeItem('sessionTable');
-						localStorage.removeItem('adminName');
-						localStorage.removeItem('userid');
-						localStorage.removeItem('userTable');
-						localStorage.removeItem('iframeUrl');
+						sessionStorage.removeItem('Token');
+						sessionStorage.removeItem('role');
+						sessionStorage.removeItem('sessionTable');
+						sessionStorage.removeItem('adminName');
+						sessionStorage.removeItem('userid');
+						sessionStorage.removeItem('userTable');
+						sessionStorage.removeItem('iframeUrl');
 						window.parent.location.href = '../login/login.html';
 					}
 				}
