@@ -1,417 +1,553 @@
 <template>
   <div class="main-content">
-    <!-- 面包屑导航 -->
-    <div class="breadcrumb-container">
-      <el-breadcrumb separator="/">
-        <el-breadcrumb-item :to="{ path: '/index' }">首页</el-breadcrumb-item>
-        <el-breadcrumb-item>学生管理</el-breadcrumb-item>
-      </el-breadcrumb>
-    </div>
-
-    <!-- 搜索栏 -->
-    <div class="search-box">
-      <el-form :inline="true" :model="searchForm" class="search-form">
-        <el-form-item label="学号">
-          <el-input v-model="searchForm.xuehao" placeholder="请输入学号" clearable></el-input>
+    <!-- 列表页 -->
+    <div v-if="showFlag">
+      <el-form :inline="true" :model="searchForm" class="form-content">
+        <el-row :gutter="20" class="slt" :style="{justifyContent:contents.searchBoxPosition=='1'?'flex-start':contents.searchBoxPosition=='2'?'center':'flex-end'}">
+          <el-form-item :label="contents.inputTitle == 1 ? '学号' : ''">
+            <el-input v-if="contents.inputIcon == 1 && contents.inputIconPosition == 1" prefix-icon="el-icon-search" v-model="searchForm.xuehao" placeholder="学号" clearable></el-input>
+            <el-input v-if="contents.inputIcon == 1 && contents.inputIconPosition == 2" suffix-icon="el-icon-search" v-model="searchForm.xuehao" placeholder="学号" clearable></el-input>
+            <el-input v-if="contents.inputIcon == 0" v-model="searchForm.xuehao" placeholder="学号" clearable></el-input>
                 </el-form-item>
-        <el-form-item label="姓名">
-          <el-input v-model="searchForm.name" placeholder="请输入姓名" clearable></el-input>
-                </el-form-item>
-        <el-form-item label="班级">
-          <el-select v-model="searchForm.banji" placeholder="请选择班级" clearable>
-            <el-option label="计算机1班" value="计算机1班"></el-option>
-            <el-option label="计算机2班" value="计算机2班"></el-option>
-            <el-option label="数学1班" value="数学1班"></el-option>
-            <el-option label="数学2班" value="数学2班"></el-option>
-          </el-select>
+          <el-form-item :label="contents.inputTitle == 1 ? '学生姓名' : ''">
+            <el-input v-if="contents.inputIcon == 1 && contents.inputIconPosition == 1" prefix-icon="el-icon-search" v-model="searchForm.xueshengxingming" placeholder="学生姓名" clearable></el-input>
+            <el-input v-if="contents.inputIcon == 1 && contents.inputIconPosition == 2" suffix-icon="el-icon-search" v-model="searchForm.xueshengxingming" placeholder="学生姓名" clearable></el-input>
+            <el-input v-if="contents.inputIcon == 0" v-model="searchForm.xueshengxingming" placeholder="学生姓名" clearable></el-input>
                 </el-form-item>
           <el-form-item>
-          <el-button type="primary" icon="el-icon-search" @click="handleSearch">搜索</el-button>
-          <el-button icon="el-icon-refresh" @click="resetSearch">重置</el-button>
+            <el-button v-if="contents.searchBtnIcon == 1 && contents.searchBtnIconPosition == 1" icon="el-icon-search" type="success" @click="search()">{{ contents.searchBtnFont == 1?'查询':'' }}</el-button>
+            <el-button v-if="contents.searchBtnIcon == 1 && contents.searchBtnIconPosition == 2" type="success" @click="search()">{{ contents.searchBtnFont == 1?'查询':'' }}<i class="el-icon-search el-icon--right"/></el-button>
+            <el-button v-if="contents.searchBtnIcon == 0" type="success" @click="search()">{{ contents.searchBtnFont == 1?'查询':'' }}</el-button>
           </el-form-item>
+        </el-row>
+        <el-row class="ad" :style="{justifyContent:contents.btnAdAllBoxPosition=='1'?'flex-start':contents.btnAdAllBoxPosition=='2'?'center':'flex-end'}">
+          <el-form-item>
+            <el-button
+              v-if="isAuth('xuesheng','新增') && contents.btnAdAllIcon == 1 && contents.btnAdAllIconPosition == 1"
+              type="success"
+              icon="el-icon-plus"
+              @click="addOrUpdateHandler()"
+            >{{ contents.btnAdAllFont == 1?'新增':'' }}</el-button>
+            <el-button
+              v-if="isAuth('xuesheng','新增') && contents.btnAdAllIcon == 1 && contents.btnAdAllIconPosition == 2"
+              type="success"
+              @click="addOrUpdateHandler()"
+            >{{ contents.btnAdAllFont == 1?'新增':'' }}<i class="el-icon-plus el-icon--right" /></el-button>
+            <el-button
+              v-if="isAuth('xuesheng','新增') && contents.btnAdAllIcon == 0"
+              type="success"
+              @click="addOrUpdateHandler()"
+            >{{ contents.btnAdAllFont == 1?'新增':'' }}</el-button>
+            <el-button
+              v-if="isAuth('xuesheng','删除') && contents.btnAdAllIcon == 1 && contents.btnAdAllIconPosition == 1 && contents.tableSelection"
+              :disabled="dataListSelections.length <= 0"
+              type="danger"
+              icon="el-icon-delete"
+              @click="deleteHandler()"
+            >{{ contents.btnAdAllFont == 1?'批量删除':'' }}</el-button>
+            <el-button
+              v-if="isAuth('xuesheng','删除') && contents.btnAdAllIcon == 1 && contents.btnAdAllIconPosition == 2 && contents.tableSelection"
+              :disabled="dataListSelections.length <= 0"
+              type="danger"
+              @click="deleteHandler()"
+            >{{ contents.btnAdAllFont == 1?'批量删除':'' }}<i class="el-icon-delete el-icon--right" /></el-button>
+            <el-button
+              v-if="isAuth('xuesheng','删除') && contents.btnAdAllIcon == 0 && contents.tableSelection"
+              :disabled="dataListSelections.length <= 0"
+              type="danger"
+              @click="deleteHandler()"
+            >{{ contents.btnAdAllFont == 1?'批量删除':'' }}</el-button>
+          </el-form-item>
+        </el-row>
       </el-form>
-    </div>
-
-    <!-- 操作按钮区 -->
-    <div class="action-bar">
-      <el-button type="primary" icon="el-icon-plus" @click="handleAdd">新增</el-button>
-      <el-button type="danger" icon="el-icon-delete" @click="handleBatchDelete" :disabled="!selectedIds.length">批量删除</el-button>
-      <el-button type="success" icon="el-icon-download" @click="handleExport">导出</el-button>
-                      </div>
-
-    <!-- 数据表格 -->
-    <el-card shadow="hover" class="table-card">
-      <el-table
-        :data="tableData"
-        border
-        stripe
-        style="width: 100%"
-        @selection-change="handleSelectionChange"
-        v-loading="loading">
-        <el-table-column type="selection" width="55"></el-table-column>
-        <el-table-column prop="xuehao" label="学号" width="120"></el-table-column>
-        <el-table-column prop="name" label="姓名" width="120"></el-table-column>
-        <el-table-column prop="banji" label="班级" width="120"></el-table-column>
-        <el-table-column prop="nianji" label="年级" width="100">
+      <div class="table-content">
+        <el-table class="tables" :size="contents.tableSize" :show-header="contents.tableShowHeader"
+            :header-row-style="headerRowStyle" :header-cell-style="headerCellStyle"
+            :border="contents.tableBorder"
+            :fit="contents.tableFit"
+            :stripe="contents.tableStripe"
+            :row-style="rowStyle"
+            :cell-style="cellStyle"
+            :style="{width: '100%',fontSize:contents.tableContentFontSize,color:contents.tableContentFontColor}"
+            v-if="isAuth('xuesheng','查看')"
+            :data="dataList"
+            v-loading="dataListLoading"
+            @selection-change="selectionChangeHandler">
+            <el-table-column  v-if="contents.tableSelection"
+                type="selection"
+                header-align="center"
+                align="center"
+                width="50">
+            </el-table-column>
+            <el-table-column label="索引" v-if="contents.tableIndex" type="index" width="50" />
+            <el-table-column  :sortable="contents.tableSortable" :align="contents.tableAlign"
+                prop="xuehao"
+                header-align="center"
+                label="学号">
+                <template slot-scope="scope">
+                  {{scope.row.xuehao}}
+                </template>
+            </el-table-column>
+            <el-table-column  :sortable="contents.tableSortable" :align="contents.tableAlign"
+                prop="xueshengxingming"
+                header-align="center"
+                label="学生姓名">
+                <template slot-scope="scope">
+                  {{scope.row.xueshengxingming}}
+                </template>
+            </el-table-column>
+            <el-table-column  :sortable="contents.tableSortable" :align="contents.tableAlign"
+                prop="xingbie"
+                header-align="center"
+                label="性别">
+                <template slot-scope="scope">
+                  {{scope.row.xingbie}}
+                </template>
+            </el-table-column>
+            <el-table-column  :sortable="contents.tableSortable" :align="contents.tableAlign"
+                prop="nianling"
+                header-align="center"
+                label="年龄">
+                <template slot-scope="scope">
+                  {{scope.row.nianling}}
+                </template>
+            </el-table-column>
+            <el-table-column  :sortable="contents.tableSortable" :align="contents.tableAlign"
+                prop="xueshengdianhua"
+                header-align="center"
+                label="学生电话">
+                <template slot-scope="scope">
+                  {{scope.row.xueshengdianhua}}
+                </template>
+            </el-table-column>
+            <el-table-column  :sortable="contents.tableSortable" :align="contents.tableAlign"
+                prop="xueshengxueyuan"
+                header-align="center"
+                label="学生学院">
+                <template slot-scope="scope">
+                  {{scope.row.xueshengxueyuan}}
+                </template>
+            </el-table-column>
+            <el-table-column  :sortable="contents.tableSortable" :align="contents.tableAlign"
+                prop="xueshengzhuanye"
+                header-align="center"
+                label="学生专业">
 		     <template slot-scope="scope">
-            <el-tag>{{ scope.row.nianji }}</el-tag>
+                  {{scope.row.xueshengzhuanye}}
                      </template>
                 </el-table-column>
-        <el-table-column prop="zhuanye" label="专业" width="150"></el-table-column>
-        <el-table-column prop="xueyuan" label="学院" width="150"></el-table-column>
-        <el-table-column prop="email" label="邮箱" width="180"></el-table-column>
-        <el-table-column prop="phone" label="联系电话" width="150"></el-table-column>
-        <el-table-column prop="status" label="状态" width="100">
+            <el-table-column  :sortable="contents.tableSortable" :align="contents.tableAlign"
+                prop="xueshengbanji"
+                header-align="center"
+                label="学生班级">
 		     <template slot-scope="scope">
-            <el-tag :type="scope.row.status === '在读' ? 'success' : 'danger'">
-              {{ scope.row.status }}
-            </el-tag>
+                  <el-tag>{{ scope.row.xueshengbanji }}</el-tag>
                      </template>
                 </el-table-column>
-        <el-table-column label="操作" fixed="right" width="180">
+            <el-table-column width="300" :align="contents.tableAlign"
+                header-align="center"
+                label="操作">
 		     <template slot-scope="scope">
-            <el-button type="text" icon="el-icon-edit" @click="handleEdit(scope.row)">编辑</el-button>
-            <el-button type="text" icon="el-icon-delete" class="delete-btn" @click="handleDelete(scope.row)">删除</el-button>
-            <el-button type="text" icon="el-icon-view" @click="handleView(scope.row)">查看</el-button>
+                <el-button v-if="isAuth('xuesheng','修改') && contents.tableBtnIcon == 1 && contents.tableBtnIconPosition == 1" type="primary" icon="el-icon-edit" size="mini" @click="addOrUpdateHandler(scope.row.id)">{{ contents.tableBtnFont == 1?'修改':'' }}</el-button>
+                <el-button v-if="isAuth('xuesheng','修改') && contents.tableBtnIcon == 1 && contents.tableBtnIconPosition == 2" type="primary" size="mini" @click="addOrUpdateHandler(scope.row.id)">{{ contents.tableBtnFont == 1?'修改':'' }}<i class="el-icon-edit el-icon--right" /></el-button>
+                <el-button v-if="isAuth('xuesheng','修改') && contents.tableBtnIcon == 0" type="primary" size="mini" @click="addOrUpdateHandler(scope.row.id)">{{ contents.tableBtnFont == 1?'修改':'' }}</el-button>
+                <el-button v-if="isAuth('xuesheng','删除') && contents.tableBtnIcon == 1 && contents.tableBtnIconPosition == 1" type="danger" icon="el-icon-delete" size="mini" @click="deleteHandler(scope.row.id)">{{ contents.tableBtnFont == 1?'删除':'' }}</el-button>
+                <el-button v-if="isAuth('xuesheng','删除') && contents.tableBtnIcon == 1 && contents.tableBtnIconPosition == 2" type="danger" size="mini" @click="deleteHandler(scope.row.id)">{{ contents.tableBtnFont == 1?'删除':'' }}<i class="el-icon-delete el-icon--right" /></el-button>
+                <el-button v-if="isAuth('xuesheng','删除') && contents.tableBtnIcon == 0" type="danger" size="mini" @click="deleteHandler(scope.row.id)">{{ contents.tableBtnFont == 1?'删除':'' }}</el-button>
                 </template>
             </el-table-column>
         </el-table>
-
-      <!-- 分页器 -->
-      <div class="pagination-container">
         <el-pagination
-          @size-change="handleSizeChange"
-          @current-change="handleCurrentChange"
-          :current-page="page"
+          clsss="pages"
+          :layout="layouts"
+          @size-change="sizeChangeHandle"
+          @current-change="currentChangeHandle"
+          :current-page="pageIndex"
           :page-sizes="[10, 20, 50, 100]"
-          :page-size="limit"
-          layout="total, sizes, prev, pager, next, jumper"
-          :total="total">
-        </el-pagination>
+          :page-size="Number(contents.pageEachNum)"
+          :total="totalPage"
+          :small="contents.pageStyle"
+          class="pagination-content"
+          :background="contents.pageBtnBG"
+          :style="{textAlign:contents.pagePosition==1?'left':contents.pagePosition==2?'center':'right'}"
+        ></el-pagination>
       </div>
-    </el-card>
-
-    <!-- 新增/编辑对话框 -->
-    <el-dialog :title="dialogTitle" :visible.sync="dialogVisible" width="600px">
-      <el-form :model="form" :rules="rules" ref="form" label-width="100px">
-        <el-form-item label="学号" prop="xuehao">
-          <el-input v-model="form.xuehao" placeholder="请输入学号"></el-input>
-        </el-form-item>
-        <el-form-item label="姓名" prop="name">
-          <el-input v-model="form.name" placeholder="请输入姓名"></el-input>
-        </el-form-item>
-        <el-form-item label="班级" prop="banji">
-          <el-select v-model="form.banji" placeholder="请选择班级">
-            <el-option label="计算机1班" value="计算机1班"></el-option>
-            <el-option label="计算机2班" value="计算机2班"></el-option>
-            <el-option label="数学1班" value="数学1班"></el-option>
-            <el-option label="数学2班" value="数学2班"></el-option>
-          </el-select>
-        </el-form-item>
-        <el-form-item label="年级" prop="nianji">
-          <el-select v-model="form.nianji" placeholder="请选择年级">
-            <el-option label="2021级" value="2021级"></el-option>
-            <el-option label="2022级" value="2022级"></el-option>
-            <el-option label="2023级" value="2023级"></el-option>
-            <el-option label="2025级" value="2025级"></el-option>
-          </el-select>
-        </el-form-item>
-        <el-form-item label="专业" prop="zhuanye">
-          <el-input v-model="form.zhuanye" placeholder="请输入专业"></el-input>
-        </el-form-item>
-        <el-form-item label="学院" prop="xueyuan">
-          <el-input v-model="form.xueyuan" placeholder="请输入学院"></el-input>
-        </el-form-item>
-        <el-form-item label="邮箱" prop="email">
-          <el-input v-model="form.email" placeholder="请输入邮箱"></el-input>
-        </el-form-item>
-        <el-form-item label="联系电话" prop="phone">
-          <el-input v-model="form.phone" placeholder="请输入联系电话"></el-input>
-        </el-form-item>
-        <el-form-item label="状态" prop="status">
-          <el-select v-model="form.status" placeholder="请选择状态">
-            <el-option label="在读" value="在读"></el-option>
-            <el-option label="休学" value="休学"></el-option>
-            <el-option label="退学" value="退学"></el-option>
-          </el-select>
-        </el-form-item>
-        <el-form-item label="备注" prop="remark">
-          <el-input type="textarea" v-model="form.remark" rows="4" placeholder="请输入备注"></el-input>
-        </el-form-item>
-      </el-form>
-      <div slot="footer" class="dialog-footer">
-        <el-button @click="dialogVisible = false">取 消</el-button>
-        <el-button type="primary" @click="handleSubmit">确 定</el-button>
     </div>
-    </el-dialog>
+    <!-- 添加/修改页面  将父组件的search方法传递给子组件-->
+    <add-or-update v-if="addOrUpdateFlag" :parent="this" ref="addOrUpdate"></add-or-update>
   </div>
 </template>
 
 <script>
+import AddOrUpdate from "./add-or-update";
+import { isAuth } from '@/utils/utils'
 export default {
   data() {
     return {
-      // 搜索表单
       searchForm: {
         xuehao: '',
-        name: '',
-        banji: ''
+        xueshengxingming: ''
       },
-      // 表格数据
-      tableData: [],
-      // 选中的行
-      selectedIds: [],
-      // 加载状态
-      loading: false,
-      // 分页参数
-      page: 1,
-      limit: 10,
-      total: 0,
-      // 对话框
-      dialogVisible: false,
-      dialogTitle: '',
-      // 表单数据
-      form: {
-        xuehao: '',
-        name: '',
-        banji: '',
-        nianji: '',
-        zhuanye: '',
-        xueyuan: '',
-        email: '',
-        phone: '',
-        status: '在读',
-        remark: ''
-      },
-      // 表单验证规则
-      rules: {
-        xuehao: [
-          { required: true, message: '请输入学号', trigger: 'blur' },
-          { min: 3, max: 20, message: '长度在 3 到 20 个字符', trigger: 'blur' }
-        ],
-        name: [
-          { required: true, message: '请输入姓名', trigger: 'blur' }
-        ],
-        banji: [
-          { required: true, message: '请选择班级', trigger: 'change' }
-        ],
-        nianji: [
-          { required: true, message: '请选择年级', trigger: 'change' }
-        ],
-        zhuanye: [
-          { required: true, message: '请输入专业', trigger: 'blur' }
-        ],
-        xueyuan: [
-          { required: true, message: '请输入学院', trigger: 'blur' }
-        ],
-        email: [
-          { required: true, message: '请输入邮箱', trigger: 'blur' },
-          { type: 'email', message: '请输入正确的邮箱地址', trigger: 'blur' }
-        ],
-        phone: [
-          { required: true, message: '请输入联系电话', trigger: 'blur' },
-          { pattern: /^1[3-9]\d{9}$/, message: '请输入正确的手机号码', trigger: 'blur' }
-        ],
-        status: [
-          { required: true, message: '请选择状态', trigger: 'change' }
-        ]
-      }
-    }
+      form:{},
+      dataList: [],
+      pageIndex: 1,
+      pageSize: 10,
+      totalPage: 0,
+      dataListLoading: false,
+      dataListSelections: [],
+      showFlag: true,
+      addOrUpdateFlag: false,
+      contents:{"searchBtnFontColor":"#333","pagePosition":"2","inputFontSize":"14px","inputBorderRadius":"4px","tableBtnDelFontColor":"#333","tableBtnIconPosition":"1","searchBtnHeight":"40px","inputIconColor":"#C0C4CC","searchBtnBorderRadius":"4px","tableStripe":true,"btnAdAllWarnFontColor":"#333","tableBtnDelBgColor":"rgba(235, 70, 232, 0.6)","searchBtnIcon":"1","tableSize":"medium","searchBtnBorderStyle":"solid","tableSelection":true,"searchBtnBorderWidth":"1px","tableContentFontSize":"14px","searchBtnBgColor":"rgba(51, 226, 232, 0.84)","inputTitleSize":"14px","btnAdAllBorderColor":"#DCDFE6","pageJumper":true,"btnAdAllIconPosition":"1","searchBoxPosition":"3","tableBtnDetailFontColor":"#333","tableBtnHeight":"40px","pagePager":true,"searchBtnBorderColor":"#DCDFE6","tableHeaderFontColor":"rgba(29, 45, 78, 1)","inputTitle":"1","tableBtnBorderRadius":"8px","btnAdAllFont":"1","btnAdAllDelFontColor":"#333","tableBtnIcon":"1","btnAdAllHeight":"40px","btnAdAllWarnBgColor":"rgba(232, 88, 177, 0.74)","btnAdAllBorderWidth":"1px","tableStripeFontColor":"#606266","tableBtnBorderStyle":"solid","inputHeight":"40px","btnAdAllBorderRadius":"4px","btnAdAllDelBgColor":"rgba(235, 58, 58, 0.78)","pagePrevNext":true,"btnAdAllAddBgColor":"rgba(62, 237, 225, 1)","searchBtnFont":"1","tableIndex":true,"btnAdAllIcon":"1","tableSortable":true,"pageSizes":true,"tableFit":true,"pageBtnBG":true,"searchBtnFontSize":"14px","tableBtnEditBgColor":"rgba(106, 204, 131, 0.74)","inputBorderWidth":"1px","inputFontPosition":"1","inputFontColor":"#333","pageEachNum":10,"tableHeaderBgColor":"rgba(73, 161, 234, 1)","inputTitleColor":"rgba(12, 121, 125, 0.92)","btnAdAllBoxPosition":"3","tableBtnDetailBgColor":"rgba(238, 217, 100, 0.82)","inputIcon":"0","searchBtnIconPosition":"1","btnAdAllFontSize":"14px","inputBorderStyle":"solid","inputBgColor":"rgba(220, 206, 206, 0.28)","pageStyle":false,"pageTotal":true,"btnAdAllAddFontColor":"rgba(38, 91, 227, 1)","tableBtnFont":"1","tableContentFontColor":"#606266","inputBorderColor":"#DCDFE6","tableShowHeader":true,"tableBtnFontSize":"14px","tableBtnBorderColor":"#DCDFE6","inputIconPosition":"1","tableBorder":true,"btnAdAllBorderStyle":"solid","tableBtnBorderWidth":"1px","tableStripeBgColor":"#F5F7FA","tableBtnEditFontColor":"#333","tableAlign":"center"},
+      layouts: ''
+    };
   },
   created() {
-    this.getList()
+    this.init();
+    this.getDataList();
+    this.contentStyleChange()
+  },
+  mounted() {
+
+  },
+  filters: {
+    htmlfilter: function (val) {
+      return val.replace(/<[^>]*>/g).replace(/undefined/g,'');
+    }
+  },
+  components: {
+    AddOrUpdate
   },
   methods: {
-    // 获取列表数据
-    async getList() {
-      this.loading = true
-      try {
-        const params = {
-          page: this.page,
-          limit: this.limit,
-          ...this.searchForm
+    isAuth,
+    contentStyleChange() {
+      this.contentSearchStyleChange()
+      this.contentBtnAdAllStyleChange()
+      this.contentSearchBtnStyleChange()
+      this.contentTableBtnStyleChange()
+      this.contentPageStyleChange()
+    },
+    contentSearchStyleChange() {
+      this.$nextTick(()=>{
+        document.querySelectorAll('.form-content .slt .el-input__inner').forEach(el=>{
+          let textAlign = 'left'
+          if(this.contents.inputFontPosition == 2) textAlign = 'center'
+          if(this.contents.inputFontPosition == 3) textAlign = 'right'
+          el.style.textAlign = textAlign
+          el.style.height = this.contents.inputHeight
+          el.style.lineHeight = this.contents.inputHeight
+          el.style.color = this.contents.inputFontColor
+          el.style.fontSize = this.contents.inputFontSize
+          el.style.borderWidth = this.contents.inputBorderWidth
+          el.style.borderStyle = this.contents.inputBorderStyle
+          el.style.borderColor = this.contents.inputBorderColor
+          el.style.borderRadius = this.contents.inputBorderRadius
+          el.style.backgroundColor = this.contents.inputBgColor
+        })
+        if(this.contents.inputTitle) {
+          document.querySelectorAll('.form-content .slt .el-form-item__label').forEach(el=>{
+            el.style.color = this.contents.inputTitleColor
+            el.style.fontSize = this.contents.inputTitleSize
+            el.style.lineHeight = this.contents.inputHeight
+          })
         }
-        const res = await this.$http.get('xuesheng/list', { params })
-        this.tableData = res.data.list
-        this.total = res.data.total
-      } catch (error) {
-        console.error('获取列表失败:', error)
-        this.$message.error('获取列表失败')
-      }
-      this.loading = false
+        setTimeout(()=>{
+          document.querySelectorAll('.form-content .slt .el-input__prefix').forEach(el=>{
+            el.style.color = this.contents.inputIconColor
+            el.style.lineHeight = this.contents.inputHeight
+          })
+          document.querySelectorAll('.form-content .slt .el-input__suffix').forEach(el=>{
+            el.style.color = this.contents.inputIconColor
+            el.style.lineHeight = this.contents.inputHeight
+          })
+          document.querySelectorAll('.form-content .slt .el-input__icon').forEach(el=>{
+            el.style.lineHeight = this.contents.inputHeight
+          })
+        },10)
+      })
     },
-    // 搜索
-    handleSearch() {
-      this.page = 1
-      this.getList()
-    },
-    // 重置搜索
-    resetSearch() {
-      this.searchForm = {
-        xuehao: '',
-        name: '',
-        banji: ''
-      }
-      this.handleSearch()
-    },
-    // 选择变化
-    handleSelectionChange(val) {
-      this.selectedIds = val.map(item => item.id)
-    },
-    // 新增
-    handleAdd() {
-      this.dialogTitle = '新增学生'
-      this.form = {
-        xuehao: '',
-        name: '',
-        banji: '',
-        nianji: '',
-        zhuanye: '',
-        xueyuan: '',
-        email: '',
-        phone: '',
-        status: '在读',
-        remark: ''
-      }
-      this.dialogVisible = true
-    },
-    // 编辑
-    handleEdit(row) {
-      this.dialogTitle = '编辑学生'
-      this.form = { ...row }
-      this.dialogVisible = true
-    },
-    // 删除
-    handleDelete(row) {
-      this.$confirm('确认删除该学生信息?', '提示', {
-        type: 'warning'
-      }).then(() => {
-        this.$http.delete(`xuesheng/delete/${row.id}`).then(() => {
-          this.$message.success('删除成功')
-          this.getList()
+    // 搜索按钮
+    contentSearchBtnStyleChange() {
+      this.$nextTick(()=>{
+        document.querySelectorAll('.form-content .slt .el-button--success').forEach(el=>{
+          el.style.height = this.contents.searchBtnHeight
+          el.style.color = this.contents.searchBtnFontColor
+          el.style.fontSize = this.contents.searchBtnFontSize
+          el.style.borderWidth = this.contents.searchBtnBorderWidth
+          el.style.borderStyle = this.contents.searchBtnBorderStyle
+          el.style.borderColor = this.contents.searchBtnBorderColor
+          el.style.borderRadius = this.contents.searchBtnBorderRadius
+          el.style.backgroundColor = this.contents.searchBtnBgColor
         })
       })
     },
-    // 批量删除
-    handleBatchDelete() {
-      if (!this.selectedIds.length) {
-        this.$message.warning('请选择要删除的记录')
-        return
-      }
-      this.$confirm(`确认删除选中的 ${this.selectedIds.length} 条记录?`, '提示', {
-        type: 'warning'
-      }).then(() => {
-        this.$http.post('xuesheng/delete', this.selectedIds).then(() => {
-          this.$message.success('批量删除成功')
-          this.getList()
+    // 新增、批量删除
+    contentBtnAdAllStyleChange() {
+      this.$nextTick(()=>{
+        document.querySelectorAll('.form-content .ad .el-button--success').forEach(el=>{
+          el.style.height = this.contents.btnAdAllHeight
+          el.style.color = this.contents.btnAdAllAddFontColor
+          el.style.fontSize = this.contents.btnAdAllFontSize
+          el.style.borderWidth = this.contents.btnAdAllBorderWidth
+          el.style.borderStyle = this.contents.btnAdAllBorderStyle
+          el.style.borderColor = this.contents.btnAdAllBorderColor
+          el.style.borderRadius = this.contents.btnAdAllBorderRadius
+          el.style.backgroundColor = this.contents.btnAdAllAddBgColor
+        })
+        document.querySelectorAll('.form-content .ad .el-button--danger').forEach(el=>{
+          el.style.height = this.contents.btnAdAllHeight
+          el.style.color = this.contents.btnAdAllDelFontColor
+          el.style.fontSize = this.contents.btnAdAllFontSize
+          el.style.borderWidth = this.contents.btnAdAllBorderWidth
+          el.style.borderStyle = this.contents.btnAdAllBorderStyle
+          el.style.borderColor = this.contents.btnAdAllBorderColor
+          el.style.borderRadius = this.contents.btnAdAllBorderRadius
+          el.style.backgroundColor = this.contents.btnAdAllDelBgColor
         })
       })
     },
-    // 查看详情
-    handleView(row) {
-      this.$router.push(`/xuesheng/detail/${row.id}`)
+    // 表格
+    rowStyle({ row, rowIndex}) {
+      if (rowIndex % 2 == 1) {
+        if(this.contents.tableStripe) {
+          return {color:this.contents.tableStripeFontColor}
+        }
+      } else {
+        return ''
+      }
     },
-    // 导出
-    handleExport() {
-      window.location.href = `${this.$http.baseURL}/xuesheng/export`
+    cellStyle({ row, rowIndex}){
+      if (rowIndex % 2 == 1) {
+        if(this.contents.tableStripe) {
+          return {backgroundColor:this.contents.tableStripeBgColor}
+        }
+      } else {
+        return ''
+      }
     },
-    // 提交表单
-    handleSubmit() {
-      this.$refs.form.validate(async valid => {
-        if (valid) {
-          try {
-            if (this.form.id) {
-              await this.$http.put('xuesheng/update', this.form)
+    headerRowStyle({ row, rowIndex}){
+      return {color: this.contents.tableHeaderFontColor}
+    },
+    headerCellStyle({ row, rowIndex}){
+      return {backgroundColor: this.contents.tableHeaderBgColor}
+    },
+    // 表格按钮
+    contentTableBtnStyleChange(){
+      // this.$nextTick(()=>{
+      //   setTimeout(()=>{
+      //     document.querySelectorAll('.table-content .tables .el-table__body .el-button--success').forEach(el=>{
+      //       el.style.height = this.contents.tableBtnHeight
+      //       el.style.color = this.contents.tableBtnDetailFontColor
+      //       el.style.fontSize = this.contents.tableBtnFontSize
+      //       el.style.borderWidth = this.contents.tableBtnBorderWidth
+      //       el.style.borderStyle = this.contents.tableBtnBorderStyle
+      //       el.style.borderColor = this.contents.tableBtnBorderColor
+      //       el.style.borderRadius = this.contents.tableBtnBorderRadius
+      //       el.style.backgroundColor = this.contents.tableBtnDetailBgColor
+      //     })
+      //     document.querySelectorAll('.table-content .tables .el-table__body .el-button--primary').forEach(el=>{
+      //       el.style.height = this.contents.tableBtnHeight
+      //       el.style.color = this.contents.tableBtnEditFontColor
+      //       el.style.fontSize = this.contents.tableBtnFontSize
+      //       el.style.borderWidth = this.contents.tableBtnBorderWidth
+      //       el.style.borderStyle = this.contents.tableBtnBorderStyle
+      //       el.style.borderColor = this.contents.tableBtnBorderColor
+      //       el.style.borderRadius = this.contents.tableBtnBorderRadius
+      //       el.style.backgroundColor = this.contents.tableBtnEditBgColor
+      //     })
+      //     document.querySelectorAll('.table-content .tables .el-table__body .el-button--danger').forEach(el=>{
+      //       el.style.height = this.contents.tableBtnHeight
+      //       el.style.color = this.contents.tableBtnDelFontColor
+      //       el.style.fontSize = this.contents.tableBtnFontSize
+      //       el.style.borderWidth = this.contents.tableBtnBorderWidth
+      //       el.style.borderStyle = this.contents.tableBtnBorderStyle
+      //       el.style.borderColor = this.contents.tableBtnBorderColor
+      //       el.style.borderRadius = this.contents.tableBtnBorderRadius
+      //       el.style.backgroundColor = this.contents.tableBtnDelBgColor
+      //     })
+
+      //   }, 50)
+      // })
+    },
+    // 分页
+    contentPageStyleChange(){
+      let arr = []
+      if(this.contents.pageTotal) arr.push('total')
+      if(this.contents.pageSizes) arr.push('sizes')
+      if(this.contents.pagePrevNext){
+        arr.push('prev')
+        if(this.contents.pagePager) arr.push('pager')
+        arr.push('next')
+      }
+      if(this.contents.pageJumper) arr.push('jumper')
+      this.layouts = arr.join()
+      this.contents.pageEachNum = 10
+    },
+    init () {
+    },
+    search() {
+      this.pageIndex = 1;
+      this.getDataList();
+    },
+    // 获取数据列表
+    getDataList() {
+      this.dataListLoading = true;
+      let params = {
+        page: this.pageIndex,
+        limit: this.pageSize,
+        sort: 'id',
+      }
+      if(this.searchForm.xuehao!='' && this.searchForm.xuehao!=undefined){
+        params['xuehao'] = '%' + this.searchForm.xuehao + '%'
+      }
+      if(this.searchForm.xueshengxingming!='' && this.searchForm.xueshengxingming!=undefined){
+        params['xueshengxingming'] = '%' + this.searchForm.xueshengxingming + '%'
+      }
+      this.$http({
+        url: "xuesheng/page",
+        method: "get",
+        params: params
+      }).then(({ data }) => {
+        if (data && data.code === 0) {
+          this.dataList = data.data.list;
+          this.totalPage = data.data.total;
             } else {
-              await this.$http.post('xuesheng/save', this.form)
-            }
-            this.$message.success('保存成功')
-            this.dialogVisible = false
-            this.getList()
-          } catch (error) {
-            console.error('保存失败:', error)
-            this.$message.error('保存失败')
-          }
+          this.dataList = [];
+          this.totalPage = 0;
+          this.$message.error(data.msg);
         }
-      })
+        this.dataListLoading = false;
+      }).catch(error => {
+        console.error('获取数据失败:', error);
+        this.dataList = [];
+        this.totalPage = 0;
+        this.dataListLoading = false;
+        this.$message.error('获取数据失败，请检查网络连接');
+      });
     },
-    // 分页大小变化
-    handleSizeChange(val) {
-      this.limit = val
-      this.getList()
+    // 每页数
+    sizeChangeHandle(val) {
+      this.pageSize = val;
+      this.pageIndex = 1;
+      this.getDataList();
     },
-    // 页码变化
-    handleCurrentChange(val) {
-      this.page = val
-      this.getList()
+    // 当前页
+    currentChangeHandle(val) {
+      this.pageIndex = val;
+      this.getDataList();
+    },
+    // 多选
+    selectionChangeHandler(val) {
+      this.dataListSelections = val;
+    },
+    // 添加/修改
+    addOrUpdateHandler(id,type) {
+      this.showFlag = false;
+      this.addOrUpdateFlag = true;
+      if(type!='info'){
+        type = 'else';
+      }
+      this.$nextTick(() => {
+        this.$refs.addOrUpdate.init(id,type);
+      });
+    },
+    
+    // 删除
+    deleteHandler(id) {
+      var ids = id
+        ? [Number(id)]
+        : this.dataListSelections.map(item => {
+            return Number(item.id);
+          });
+      this.$confirm(`确定进行[${id ? "删除" : "批量删除"}]操作?`, "提示", {
+        confirmButtonText: "确定",
+        cancelButtonText: "取消",
+        type: "warning"
+      }).then(() => {
+        this.$http({
+          url: "xuesheng/delete",
+          method: "post",
+          data: ids
+        }).then(({ data }) => {
+          if (data && data.code === 0) {
+            this.$message({
+              message: "操作成功",
+              type: "success",
+              duration: 1500,
+              onClose: () => {
+                this.search();
+              }
+            });
+          } else {
+            this.$message.error(data.msg);
+          }
+        });
+      });
     }
   }
 }
 </script>
 
 <style lang="scss" scoped>
-.main-content {
-  padding: 20px;
-  
-  .breadcrumb-container {
-    margin-bottom: 20px;
-  }
-  
-  .search-box {
-    background: #fff;
-    padding: 20px;
-    border-radius: 4px;
-    margin-bottom: 20px;
-    box-shadow: 0 2px 12px 0 rgba(0,0,0,0.1);
-    
-    .search-form {
+  .slt {
+    margin: 0 !important;
     display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
   }
 
-  .action-bar {
-    margin-bottom: 20px;
+  .ad {
+    margin: 0 !important;
     display: flex;
-    gap: 10px;
   }
-  
-  .table-card {
-    margin-bottom: 20px;
-    
-    .el-table {
-      margin-bottom: 20px;
-    }
-    
-    .delete-btn {
-      color: #F56C6C;
-    }
-  }
-  
-  .pagination-container {
-    display: flex;
-    justify-content: flex-end;
-    margin-top: 20px;
-  }
-}
 
-/* 响应式布局 */
-@media screen and (max-width: 768px) {
-  .main-content {
-    padding: 10px;
-    
-    .search-box {
-      padding: 15px;
-      
-      .el-form-item {
-        margin-bottom: 10px;
+  .pages {
+    ::v-deep el-pagination__sizes{
+      ::v-deep el-input__inner {
+        height: 22px;
+        line-height: 22px;
       }
     }
-    
-    .action-bar {
-      flex-wrap: wrap;
-    }
+  }
+  
+
+  .el-button+.el-button {
+    margin:0;
+  } 
+
+  .tables {
+	::v-deep .el-button--success {
+		height: 40px;
+		color: #333;
+		font-size: 14px;
+		border-width: 1px;
+		border-style: solid;
+		border-color: #DCDFE6;
+		border-radius: 8px;
+		background-color: rgba(238, 217, 100, 0.82);
+	}
+	
+	::v-deep .el-button--primary {
+		height: 40px;
+		color: #333;
+		font-size: 14px;
+		border-width: 1px;
+		border-style: solid;
+		border-color: #DCDFE6;
+		border-radius: 8px;
+		background-color: rgba(106, 204, 131, 0.74);
+	}
+	
+	::v-deep .el-button--danger {
+		height: 40px;
+		color: #333;
+		font-size: 14px;
+		border-width: 1px;
+		border-style: solid;
+		border-color: #DCDFE6;
+		border-radius: 8px;
+		background-color: rgba(235, 70, 232, 0.6);
+	}
+
+    ::v-deep .el-button {
+      margin: 4px;
   }
 }
 </style>

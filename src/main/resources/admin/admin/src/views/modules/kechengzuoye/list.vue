@@ -176,17 +176,13 @@
                 <el-button v-if="isAuth('kechengzuoye','查看') && contents.tableBtnIcon == 1 && contents.tableBtnIconPosition == 1" type="success" icon="el-icon-tickets" size="mini" @click="addOrUpdateHandler(scope.row.id,'info')">{{ contents.tableBtnFont == 1?'详情':'' }}</el-button>
                 <el-button v-if="isAuth('kechengzuoye','查看') && contents.tableBtnIcon == 1 && contents.tableBtnIconPosition == 2" type="success" size="mini" @click="addOrUpdateHandler(scope.row.id,'info')">{{ contents.tableBtnFont == 1?'详情':'' }}<i class="el-icon-tickets el-icon--right" /></el-button>
                 <el-button v-if="isAuth('kechengzuoye','查看') && contents.tableBtnIcon == 0" type="success" size="mini" @click="addOrUpdateHandler(scope.row.id,'info')">{{ contents.tableBtnFont == 1?'详情':'' }}</el-button>
-                <el-button v-if="isAuth('kechengzuoye','提交作业') && contents.tableBtnIcon == 1 && contents.tableBtnIconPosition == 1" type="success" icon="el-icon-tickets" size="mini" @click="xueshengzuoyeCrossAddOrUpdateHandler(scope.row,'cross')">{{ contents.tableBtnFont == 1?'提交作业':'' }}</el-button>
-                <el-button v-if="isAuth('kechengzuoye','提交作业') && contents.tableBtnIcon == 1 && contents.tableBtnIconPosition == 2" type="success" size="mini" @click="xueshengzuoyeCrossAddOrUpdateHandler(scope.row,'cross')">{{ contents.tableBtnFont == 1?'提交作业':'' }}<i class="el-icon-tickets el-icon--right" /></el-button>
-                <el-button v-if="isAuth('kechengzuoye','提交作业') && contents.tableBtnIcon == 0" type="success" size="mini" @click="xueshengzuoyeCrossAddOrUpdateHandler(scope.row,'cross')">{{ contents.tableBtnFont == 1?'提交作业':'' }}</el-button>
+
                 <el-button v-if="isAuth('kechengzuoye','修改') && contents.tableBtnIcon == 1 && contents.tableBtnIconPosition == 1" type="primary" icon="el-icon-edit" size="mini" @click="addOrUpdateHandler(scope.row.id)">{{ contents.tableBtnFont == 1?'修改':'' }}</el-button>
                 <el-button v-if="isAuth('kechengzuoye','修改') && contents.tableBtnIcon == 1 && contents.tableBtnIconPosition == 2" type="primary" size="mini" @click="addOrUpdateHandler(scope.row.id)">{{ contents.tableBtnFont == 1?'修改':'' }}<i class="el-icon-edit el-icon--right" /></el-button>
                 <el-button v-if="isAuth('kechengzuoye','修改') && contents.tableBtnIcon == 0" type="primary" size="mini" @click="addOrUpdateHandler(scope.row.id)">{{ contents.tableBtnFont == 1?'修改':'' }}</el-button>
 
 
-                <el-button v-if="isAuth('kechengzuoye','查看评论') && contents.tableBtnIcon == 1 && contents.tableBtnIconPosition == 1" type="primary" icon="el-icon-edit" size="mini" @click="disscussListHandler(scope.row.id)">{{ contents.tableBtnFont == 1?'查看评论':'' }}</el-button>
-                <el-button v-if="isAuth('kechengzuoye','查看评论') && contents.tableBtnIcon == 1 && contents.tableBtnIconPosition == 2" type="primary" size="mini" @click="disscussListHandler(scope.row.id)">{{ contents.tableBtnFont == 1?'查看评论':'' }}<i class="el-icon-edit el-icon--right" /></el-button>
-                <el-button v-if="isAuth('kechengzuoye','查看评论') && contents.tableBtnIcon == 0" type="primary" size="mini" @click="disscussListHandler(scope.row.id)">{{ contents.tableBtnFont == 1?'查看评论':'' }}</el-button>
+
 
 
                 <el-button v-if="isAuth('kechengzuoye','删除') && contents.tableBtnIcon == 1 && contents.tableBtnIconPosition == 1" type="danger" icon="el-icon-delete" size="mini" @click="deleteHandler(scope.row.id)">{{ contents.tableBtnFont == 1?'删除':'' }}</el-button>
@@ -214,14 +210,11 @@
     <!-- 添加/修改页面  将父组件的search方法传递给子组件-->
     <add-or-update v-if="addOrUpdateFlag" :parent="this" ref="addOrUpdate"></add-or-update>
 
-    <xueshengzuoye-cross-add-or-update v-if="xueshengzuoyeCrossAddOrUpdateFlag" :parent="this" ref="xueshengzuoyeCrossaddOrUpdate"></xueshengzuoye-cross-add-or-update>
-
 
   </div>
 </template>
 <script>
 import AddOrUpdate from "./add-or-update";
-import xueshengzuoyeCrossAddOrUpdate from "../xueshengzuoye/add-or-update";
 export default {
   data() {
     return {
@@ -240,7 +233,6 @@ export default {
       shForm: {},
       chartVisiable: false,
       addOrUpdateFlag:false,
-      xueshengzuoyeCrossAddOrUpdateFlag: false,
       contents:{"searchBtnFontColor":"#333","pagePosition":"2","inputFontSize":"14px","inputBorderRadius":"4px","tableBtnDelFontColor":"#333","tableBtnIconPosition":"1","searchBtnHeight":"40px","inputIconColor":"#C0C4CC","searchBtnBorderRadius":"4px","tableStripe":true,"btnAdAllWarnFontColor":"#333","tableBtnDelBgColor":"rgba(235, 70, 232, 0.6)","searchBtnIcon":"1","tableSize":"medium","searchBtnBorderStyle":"solid","tableSelection":true,"searchBtnBorderWidth":"1px","tableContentFontSize":"14px","searchBtnBgColor":"rgba(51, 226, 232, 0.84)","inputTitleSize":"14px","btnAdAllBorderColor":"#DCDFE6","pageJumper":true,"btnAdAllIconPosition":"1","searchBoxPosition":"3","tableBtnDetailFontColor":"#333","tableBtnHeight":"40px","pagePager":true,"searchBtnBorderColor":"#DCDFE6","tableHeaderFontColor":"rgba(29, 45, 78, 1)","inputTitle":"1","tableBtnBorderRadius":"8px","btnAdAllFont":"1","btnAdAllDelFontColor":"#333","tableBtnIcon":"1","btnAdAllHeight":"40px","btnAdAllWarnBgColor":"rgba(232, 88, 177, 0.74)","btnAdAllBorderWidth":"1px","tableStripeFontColor":"#606266","tableBtnBorderStyle":"solid","inputHeight":"40px","btnAdAllBorderRadius":"4px","btnAdAllDelBgColor":"rgba(235, 58, 58, 0.78)","pagePrevNext":true,"btnAdAllAddBgColor":"rgba(62, 237, 225, 1)","searchBtnFont":"1","tableIndex":true,"btnAdAllIcon":"1","tableSortable":true,"pageSizes":true,"tableFit":true,"pageBtnBG":true,"searchBtnFontSize":"14px","tableBtnEditBgColor":"rgba(106, 204, 131, 0.74)","inputBorderWidth":"1px","inputFontPosition":"1","inputFontColor":"#333","pageEachNum":10,"tableHeaderBgColor":"rgba(73, 161, 234, 1)","inputTitleColor":"rgba(12, 121, 125, 0.92)","btnAdAllBoxPosition":"3","tableBtnDetailBgColor":"rgba(238, 217, 100, 0.82)","inputIcon":"0","searchBtnIconPosition":"1","btnAdAllFontSize":"14px","inputBorderStyle":"solid","inputBgColor":"rgba(220, 206, 206, 0.28)","pageStyle":false,"pageTotal":true,"btnAdAllAddFontColor":"rgba(38, 91, 227, 1)","tableBtnFont":"1","tableContentFontColor":"#606266","inputBorderColor":"#DCDFE6","tableShowHeader":true,"tableBtnFontSize":"14px","tableBtnBorderColor":"#DCDFE6","inputIconPosition":"1","tableBorder":true,"btnAdAllBorderStyle":"solid","tableBtnBorderWidth":"1px","tableStripeBgColor":"#F5F7FA","tableBtnEditFontColor":"#333","tableAlign":"center"},
       layouts: '',
 
@@ -262,7 +254,6 @@ export default {
   },
   components: {
     AddOrUpdate,
-    xueshengzuoyeCrossAddOrUpdate,
   },
   methods: {
     contentStyleChange() {
@@ -441,16 +432,7 @@ export default {
       this.contents.pageEachNum = 10
     },
 
-    xueshengzuoyeCrossAddOrUpdateHandler(row,type){
-      this.showFlag = false;
-      this.addOrUpdateFlag = false;
-      this.xueshengzuoyeCrossAddOrUpdateFlag = true;
-      this.$storage.set('crossObj',row);
-      this.$storage.set('crossTable','kechengzuoye');
-      this.$nextTick(() => {
-      this.$refs.xueshengzuoyeCrossaddOrUpdate.init(row.id,type);
-      });
-    },
+
     init () {
     },
     search() {
@@ -533,10 +515,7 @@ export default {
         this.$refs.addOrUpdate.init(id,type);
       });
     },
-    // 查看评论
-    disscussListHandler(id,type) {
-	this.$router.push({path:'/discusskechengzuoye',query:{refid:id}});
-    },
+
     // 下载
     download(file){
       window.open(`${file}`)

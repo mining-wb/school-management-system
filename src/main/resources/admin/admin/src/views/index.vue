@@ -2,7 +2,9 @@
 	<el-container>
 		<index-header></index-header>
 		<el-container>
-			<index-aside></index-aside>
+			<el-aside width="auto">
+				<index-aside></index-aside>
+			</el-aside>
 			<index-main></index-main>
 		</el-container>
 	</el-container>
@@ -25,8 +27,19 @@
 	.el-container {
 		position: absolute;
 		width: 100%;
+		height: 100vh;
 		top: 0;
 		left: 0;
-		bottom: 0;
+		display: flex;
+		flex-direction: column;
+		overflow: hidden;
+	}
+	
+	// 水平布局容器
+	.el-container:last-child {
+		flex: 1;
+		display: flex;
+		flex-direction: row;
+		overflow: hidden;
 	}
 </style>

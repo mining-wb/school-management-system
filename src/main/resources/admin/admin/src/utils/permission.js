@@ -20,7 +20,9 @@ export const rolePermissions = {
       'exampaper',
       'users',
       'role',
-      'permission'
+      'permission',
+      'fenxi',
+      'news'
     ],
     operations: ['view', 'add', 'edit', 'delete']
   },
@@ -38,7 +40,9 @@ export const rolePermissions = {
       'kechengzuoye',
       'xueshengxuanke',
       'xueshengzuoye',
-      'xueshengchengji'
+      'xueshengchengji',
+      'config',
+      'news'
     ],
     operations: ['view', 'add', 'edit', 'delete']
   },
@@ -47,13 +51,17 @@ export const rolePermissions = {
     menus: [
       'kechengxinxi',
       'kechengzuoye',
+      'discusskechengxinxi',
+      'discusskechengzuoye',
       'xueshengxuanke',
       'xueshengzuoye',
       'xueshengchengji',
       'exampaper',
       'examquestion',
       'examrecord',
-      'examfailrecord'
+      'examfailrecord',
+      'jiaoshi',
+      'xuesheng'
     ],
     operations: ['view', 'add', 'edit', 'delete']
   },
@@ -61,13 +69,17 @@ export const rolePermissions = {
     menus: [
       'kechengxinxi',
       'kechengzuoye',
+      'discusskechengxinxi',
+      'discusskechengzuoye',
       'xueshengxuanke',
       'xueshengzuoye',
       'xueshengchengji',
       'exampaper',
       'examquestion',
       'examrecord',
-      'examfailrecord'
+      'examfailrecord',
+      'jiaoshi',
+      'xuesheng'
     ],
     operations: ['view', 'add', 'edit', 'delete']
   },
@@ -75,13 +87,17 @@ export const rolePermissions = {
     menus: [
       'kechengxinxi',
       'kechengzuoye',
+      'discusskechengxinxi',
+      'discusskechengzuoye',
       'xueshengxuanke',
       'xueshengzuoye',
       'xueshengchengji',
       'exampaper',
       'examquestion',
       'examrecord',
-      'examfailrecord'
+      'examfailrecord',
+      'jiaoshi',
+      'xuesheng'
     ],
     operations: ['view', 'add', 'edit', 'delete']
   },

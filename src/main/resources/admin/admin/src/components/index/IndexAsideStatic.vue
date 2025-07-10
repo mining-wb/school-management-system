@@ -1,5 +1,5 @@
 <template>
-  <div class="sidebar-container">
+  <div class="sidebar-container" :class="{'is-collapse': isCollapse}">
     <!-- Logo区域 -->
     <div class="logo-container">
       <img src="../../../../../front/front/img/logo.png" class="logo-img" alt="Logo">
@@ -17,23 +17,23 @@
         active-text-color="#409EFF">
         
         <!-- 首页 -->
-        <el-menu-item index="/index" @click="goto('/index')">
+        <el-menu-item index="/index" @click="gotoHome">
           <i class="el-icon-s-home"></i>
           <span slot="title">首页</span>
         </el-menu-item>
 
         <!-- 个人中心 -->
-        <el-menu-item index="/index/center" @click="goto('/index/center')">
+        <el-menu-item index="/index/center" @click="gotoCenter">
           <i class="el-icon-user"></i>
           <span slot="title">个人中心</span>
         </el-menu-item>
 
         <!-- 动态生成的菜单项 -->
-        <template v-for="(menu, index) in menus">
+        <template v-for="menu in filteredMenus">
           <!-- 带子菜单的导航项 -->
           <el-submenu v-if="menu.children && menu.children.length > 0" 
-                     :index="menu.menuId + ''" 
-                     :key="menu.menuId">
+                     :index="getMenuPath(menu.url)" 
+                     :key="'submenu-' + menu.menuId">
             <template slot="title">
               <i :class="menu.icon || 'el-icon-folder'"></i>
               <span>{{ menu.name }}</span>
@@ -41,7 +41,7 @@
             
             <el-menu-item v-for="child in menu.children"
                          :key="child.menuId"
-                         :index="child.menuId + ''"
+                         :index="getMenuPath(child.url)"
                          @click="goto(child.url)">
               <i :class="child.icon || 'el-icon-document'"></i>
               <span>{{ child.name }}</span>
@@ -50,8 +50,8 @@
 
           <!-- 无子菜单的导航项 -->
           <el-menu-item v-else
-                       :index="menu.menuId + ''"
-                       :key="menu.menuId"
+                       :index="getMenuPath(menu.url)"
+                       :key="'item-' + menu.menuId"
                        @click="goto(menu.url)">
             <i :class="menu.icon || 'el-icon-document'"></i>
             <span slot="title">{{ menu.name }}</span>
@@ -68,27 +68,156 @@
 </template>
 
 <script>
+import { hasPermission } from '@/utils/permission'
+
 export default {
   data() {
     return {
       activeIndex: '/index',
       isCollapse: false,
-      menus: []
+      menus: [],
+      userRole: '',
+      userTable: '',
+      permissions: []
+    }
+  },
+  computed: {
+    // 根据用户权限筛选菜单
+    filteredMenus() {
+      return this.menus.filter(menu => {
+        // 检查用户是否有权限访问这个菜单
+        return this.hasMenuPermission(menu)
+      })
     }
   },
   created() {
+    this.initUserInfo()
     this.getMenuList()
   },
+  mounted() {
+    // 设置初始激活状态
+    this.updateActiveIndex()
+  },
+  watch: {
+    // 监听路由变化
+    '$route'(to, from) {
+      this.updateActiveIndex()
+    }
+  },
   methods: {
+    // 初始化用户信息
+    initUserInfo() {
+      this.userRole = this.$storage.get('role') || ''
+      this.userTable = this.$storage.get('userTable') || this.$storage.get('sessionTable') || ''
+      this.permissions = this.$storage.get('permissions') || []
+      
+      console.log('用户角色:', this.userRole)
+      console.log('用户表:', this.userTable)
+      console.log('用户权限:', this.permissions)
+    },
+    
+    // 检查菜单权限
+    hasMenuPermission(menu) {
+      // 如果是超级管理员，显示所有菜单
+      if (this.userRole === 'SUPER_ADMIN' || this.userRole === 'users' || this.userRole === '管理员' || this.userTable === 'users') {
+        return true
+      }
+      
+      // 根据菜单的url判断权限
+      const menuUrl = menu.url
+      if (!menuUrl) return false
+      
+      // 使用权限检查函数
+      const hasAuth = hasPermission(this.userRole, menuUrl)
+      if (hasAuth) {
+        return true
+      }
+      
+      // 针对不同角色的特定菜单权限
+      if (this.userRole === 'TEACHER' || this.userRole === 'jiaoshi' || this.userRole === '教师' || this.userTable === 'jiaoshi') {
+        // 教师权限菜单
+        const teacherMenus = [
+          'kechengxinxi',      // 课程管理
+          'kechengzuoye',      // 作业管理
+          'discusskechengxinxi', // 课程评论
+          'discusskechengzuoye', // 作业评论
+          'xueshengxuanke',    // 学生选课
+          'xueshengzuoye',     // 学生作业
+          'xueshengchengji',   // 学生成绩
+          'exampaper',         // 试卷管理
+          'examquestion',      // 试题管理
+          'examrecord',        // 考试记录
+          'examfailrecord'     // 错题本
+        ]
+        return teacherMenus.includes(menuUrl)
+      }
+      
+      if (this.userRole === 'STUDENT' || this.userRole === 'xuesheng' || this.userRole === '学生' || this.userTable === 'xuesheng') {
+        // 学生权限菜单
+        const studentMenus = [
+          'kechengxinxi',      // 查看课程
+          'kechengzuoye',      // 查看作业
+          'xueshengxuanke',    // 学生选课
+          'xueshengzuoye',     // 学生作业
+          'xueshengchengji',   // 学生成绩
+          'examrecord',        // 考试记录
+          'examfailrecord',    // 错题本
+          'storeup'            // 收藏管理
+        ]
+        return studentMenus.includes(menuUrl)
+      }
+      
+      return false
+    },
+    
     async getMenuList() {
-      // 获取菜单列表的逻辑
-      let menus = await this.$http.get('menu/list')
-      this.menus = menus.data || []
+      try {
+        // 获取菜单列表的逻辑
+        let response = await this.$http.get('menu/list')
+        console.log('菜单数据:', response.data)
+        this.menus = response.data.data || []
+      } catch (error) {
+        console.error('获取菜单失败:', error)
+        this.menus = []
+      }
     },
+    
     goto(url) {
-      this.$router.push(url)
-      this.activeIndex = url
+      // 确保路由路径正确
+      const fullPath = url.startsWith('/') ? url : `/index/${url}`
+      console.log('跳转到:', fullPath)
+      this.$router.push(fullPath)
+      // 不需要手动设置 activeIndex，路由变化时会自动更新
     },
+    
+    // 更新激活状态
+    updateActiveIndex() {
+      const currentPath = this.$route.path
+      console.log('当前路径:', currentPath)
+      this.activeIndex = currentPath
+    },
+    
+    // 跳转到首页
+    gotoHome() {
+      this.$router.push('/index')
+    },
+    
+    // 跳转到个人中心
+    gotoCenter() {
+      this.$router.push('/index/center')
+    },
+    
+    // 获取菜单项的完整路径
+    getMenuPath(url) {
+      if (!url) return ''
+      // 如果URL已经是完整路径，直接返回
+      if (url.startsWith('/')) {
+        return url
+      }
+      // 否则添加前缀
+      return `/index/${url}`
+    },
+    
     toggleCollapse() {
       this.isCollapse = !this.isCollapse
       this.$emit('collapse-change', this.isCollapse)
@@ -99,10 +228,14 @@ export default {
 
 <style lang="scss" scoped>
 .sidebar-container {
+  width: 240px;
   height: 100%;
   background-color: #304156;
   position: relative;
   transition: width 0.3s;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
   
   .logo-container {
     height: 60px;
@@ -130,7 +263,6 @@ export default {
   
   .sidebar-menu {
     border: none;
-    height: calc(100% - 60px);
     
     &:not(.el-menu--collapse) {
       width: 240px;
@@ -196,7 +328,8 @@ export default {
 
 /* 滚动条样式 */
 .scrollbar-wrapper {
-  height: calc(100% - 60px);
+  flex: 1;
+  overflow: hidden;
   
   .el-scrollbar__wrap {
     overflow-x: hidden !important;
@@ -226,6 +359,10 @@ export default {
     .logo-text {
       display: none;
     }
+  }
+  
+  .sidebar-menu {
+    width: 64px;
   }
 }
 

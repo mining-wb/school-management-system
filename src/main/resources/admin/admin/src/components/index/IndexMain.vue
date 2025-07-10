@@ -104,6 +104,10 @@
 	.el-main {
 		background-color: #F6F8FA;
 		padding: 0 24px;
+		flex: 1;
+		overflow-y: auto;
+		overflow-x: hidden;
+		height: 100%;
 		// padding-top: 60px;
 	}
 

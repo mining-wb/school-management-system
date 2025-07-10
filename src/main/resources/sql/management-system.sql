@@ -390,12 +390,9 @@ CREATE TABLE `news`  (
 -- ----------------------------
 -- Records of news
 -- ----------------------------
-INSERT INTO `news` VALUES (121, '2025-01-15 11:06:15', '标题1', '简介1', 'http://localhost:8080/management-system/upload/news_picture1.jpg', '内容1');
-INSERT INTO `news` VALUES (122, '2025-01-15 11:06:15', '标题2', '简介2', 'http://localhost:8080/management-system/upload/news_picture2.jpg', '内容2');
-INSERT INTO `news` VALUES (123, '2025-01-15 11:06:15', '标题3', '简介3', 'http://localhost:8080/management-system/upload/news_picture3.jpg', '内容3');
-INSERT INTO `news` VALUES (124, '2025-01-15 11:06:15', '标题4', '简介4', 'http://localhost:8080/management-system/upload/news_picture4.jpg', '内容4');
-INSERT INTO `news` VALUES (125, '2025-01-15 11:06:15', '标题5', '简介5', 'http://localhost:8080/management-system/upload/news_picture5.jpg', '内容5');
-INSERT INTO `news` VALUES (126, '2025-01-15 11:06:15', '标题6', '简介6', 'http://localhost:8080/management-system/upload/news_picture6.jpg', '内容6');
+INSERT INTO `news` VALUES (121, '2025-01-15 11:06:15', '2025年夏季实训', '关于2025年夏季实训的相关通知', 'http://localhost:8080/management-system/upload/news_spring2025.jpg', '<p>各位同学：</p><p>2025年夏季实训将于2025年6月25日开始，请各位同学及时抵达。</p>');
+INSERT INTO `news` VALUES (122, '2025-01-15 11:06:15', '实训环境安排通知', '关于实训教学及住宿环境安排', 'http://localhost:8080/management-system/upload/news_picture1.jpg', '<p>各位同学：</p><p>实训环境如图。</p>');
+INSERT INTO `news` VALUES (123, '2025-01-15 11:06:15', '教师培训通知', '关于教师教学技能培训的通知', 'http://localhost:8080/management-system/upload/news_teacher_training.jpg', '<p>各位教师：</p><p>本期培训即将开始</p>');
 INSERT INTO `news` VALUES (1618458562469, '2025-01-15 11:49:21', '这里添加新的公告信息', '11111111', 'http://localhost:8080/management-system/upload/1618458548625.jpg', '<p><img src=\"http://localhost:8080/management-system/upload/1618458551719.jpg\">等会演示未登录状态的跳转</p>');
 
 -- ----------------------------
@@ -479,6 +476,43 @@ INSERT INTO `permission` VALUES (51, 49, 'audit:export', '导出日志', '导出
 INSERT INTO `permission` VALUES (52, 0, 'office:manage', '办公管理', '办公管理模块', 1, '/office', 'el-icon-office-building', 8, 1, '2025-06-26 21:22:23', '2025-06-26 21:22:23');
 INSERT INTO `permission` VALUES (53, 52, 'office:consult', '咨询', '咨询权限', 2, NULL, NULL, 1, 1, '2025-06-26 21:22:23', '2025-06-26 21:22:23');
 INSERT INTO `permission` VALUES (54, 52, 'office:apply', '申请', '申请权限', 2, NULL, NULL, 2, 1, '2025-06-26 21:22:23', '2025-06-26 21:22:23');
+INSERT INTO `permission` VALUES (55, 0, 'comment:manage', '评论管理', '评论管理模块', 1, '/comment', 'el-icon-chat-round', 9, 1, '2025-06-26 21:22:23', '2025-06-26 21:22:23');
+INSERT INTO `permission` VALUES (56, 55, 'comment:add', '新增评论', '新增评论权限', 2, NULL, NULL, 1, 1, '2025-06-26 21:22:23', '2025-06-26 21:22:23');
+INSERT INTO `permission` VALUES (57, 55, 'comment:edit', '编辑评论', '编辑评论权限', 2, NULL, NULL, 2, 1, '2025-06-26 21:22:23', '2025-06-26 21:22:23');
+INSERT INTO `permission` VALUES (58, 55, 'comment:delete', '删除评论', '删除评论权限', 2, NULL, NULL, 3, 1, '2025-06-26 21:22:23', '2025-06-26 21:22:23');
+INSERT INTO `permission` VALUES (59, 55, 'comment:view', '查看评论', '查看评论权限', 2, NULL, NULL, 4, 1, '2025-06-26 21:22:23', '2025-06-26 21:22:23');
+INSERT INTO `permission` VALUES (60, 55, 'comment:reply', '回复评论', '回复评论权限', 2, NULL, NULL, 5, 1, '2025-06-26 21:22:23', '2025-06-26 21:22:23');
+INSERT INTO `permission` VALUES (61, 0, 'teacher:manage', '教师管理', '教师管理模块', 1, '/teacher', 'el-icon-user', 10, 1, '2025-06-26 21:22:23', '2025-06-26 21:22:23');
+INSERT INTO `permission` VALUES (62, 61, 'teacher:add', '新增教师', '新增教师权限', 2, NULL, NULL, 1, 1, '2025-06-26 21:22:23', '2025-06-26 21:22:23');
+INSERT INTO `permission` VALUES (63, 61, 'teacher:edit', '编辑教师', '编辑教师权限', 2, NULL, NULL, 2, 1, '2025-06-26 21:22:23', '2025-06-26 21:22:23');
+INSERT INTO `permission` VALUES (64, 61, 'teacher:delete', '删除教师', '删除教师权限', 2, NULL, NULL, 3, 1, '2025-06-26 21:22:23', '2025-06-26 21:22:23');
+INSERT INTO `permission` VALUES (65, 61, 'teacher:view', '查看教师', '查看教师权限', 2, NULL, NULL, 4, 1, '2025-06-26 21:22:23', '2025-06-26 21:22:23');
+INSERT INTO `permission` VALUES (66, 0, 'student:manage', '学生管理', '学生管理模块', 1, '/student', 'el-icon-user', 11, 1, '2025-06-26 21:22:23', '2025-06-26 21:22:23');
+INSERT INTO `permission` VALUES (67, 66, 'student:add', '新增学生', '新增学生权限', 2, NULL, NULL, 1, 1, '2025-06-26 21:22:23', '2025-06-26 21:22:23');
+INSERT INTO `permission` VALUES (68, 66, 'student:edit', '编辑学生', '编辑学生权限', 2, NULL, NULL, 2, 1, '2025-06-26 21:22:23', '2025-06-26 21:22:23');
+INSERT INTO `permission` VALUES (69, 66, 'student:delete', '删除学生', '删除学生权限', 2, NULL, NULL, 3, 1, '2025-06-26 21:22:23', '2025-06-26 21:22:23');
+INSERT INTO `permission` VALUES (70, 66, 'student:view', '查看学生', '查看学生权限', 2, NULL, NULL, 4, 1, '2025-06-26 21:22:23', '2025-06-26 21:22:23');
+INSERT INTO `permission` VALUES (71, 0, 'question:manage', '试题管理', '试题管理模块', 1, '/question', 'el-icon-edit', 12, 1, '2025-06-26 21:22:23', '2025-06-26 21:22:23');
+INSERT INTO `permission` VALUES (72, 71, 'question:add', '新增试题', '新增试题权限', 2, NULL, NULL, 1, 1, '2025-06-26 21:22:23', '2025-06-26 21:22:23');
+INSERT INTO `permission` VALUES (73, 71, 'question:edit', '编辑试题', '编辑试题权限', 2, NULL, NULL, 2, 1, '2025-06-26 21:22:23', '2025-06-26 21:22:23');
+INSERT INTO `permission` VALUES (74, 71, 'question:delete', '删除试题', '删除试题权限', 2, NULL, NULL, 3, 1, '2025-06-26 21:22:23', '2025-06-26 21:22:23');
+INSERT INTO `permission` VALUES (75, 71, 'question:view', '查看试题', '查看试题权限', 2, NULL, NULL, 4, 1, '2025-06-26 21:22:23', '2025-06-26 21:22:23');
+INSERT INTO `permission` VALUES (76, 0, 'news:manage', '公告管理', '公告管理模块', 1, '/news', 'el-icon-bell', 13, 1, '2025-06-26 21:22:23', '2025-06-26 21:22:23');
+INSERT INTO `permission` VALUES (77, 76, 'news:add', '新增公告', '新增公告权限', 2, NULL, NULL, 1, 1, '2025-06-26 21:22:23', '2025-06-26 21:22:23');
+INSERT INTO `permission` VALUES (78, 76, 'news:edit', '编辑公告', '编辑公告权限', 2, NULL, NULL, 2, 1, '2025-06-26 21:22:23', '2025-06-26 21:22:23');
+INSERT INTO `permission` VALUES (79, 76, 'news:delete', '删除公告', '删除公告权限', 2, NULL, NULL, 3, 1, '2025-06-26 21:22:23', '2025-06-26 21:22:23');
+INSERT INTO `permission` VALUES (80, 76, 'news:view', '查看公告', '查看公告权限', 2, NULL, NULL, 4, 1, '2025-06-26 21:22:23', '2025-06-26 21:22:23');
+INSERT INTO `permission` VALUES (81, 0, 'config:manage', '系统配置', '系统配置管理模块', 1, '/config', 'el-icon-setting', 14, 1, '2025-06-26 21:22:23', '2025-06-26 21:22:23');
+INSERT INTO `permission` VALUES (82, 81, 'config:edit', '编辑配置', '编辑系统配置权限', 2, NULL, NULL, 1, 1, '2025-06-26 21:22:23', '2025-06-26 21:22:23');
+INSERT INTO `permission` VALUES (83, 81, 'config:view', '查看配置', '查看系统配置权限', 2, NULL, NULL, 2, 1, '2025-06-26 21:22:23', '2025-06-26 21:22:23');
+INSERT INTO `permission` VALUES (84, 0, 'storeup:manage', '收藏管理', '收藏管理模块', 1, '/storeup', 'el-icon-star-off', 15, 1, '2025-06-26 21:22:23', '2025-06-26 21:22:23');
+INSERT INTO `permission` VALUES (85, 84, 'storeup:add', '收藏', '收藏权限', 2, NULL, NULL, 1, 1, '2025-06-26 21:22:23', '2025-06-26 21:22:23');
+INSERT INTO `permission` VALUES (86, 84, 'storeup:delete', '删除收藏', '删除收藏权限', 2, NULL, NULL, 2, 1, '2025-06-26 21:22:23', '2025-06-26 21:22:23');
+INSERT INTO `permission` VALUES (87, 84, 'storeup:view', '查看收藏', '查看收藏权限', 2, NULL, NULL, 3, 1, '2025-06-26 21:22:23', '2025-06-26 21:22:23');
+INSERT INTO `permission` VALUES (88, 0, 'data:manage', '数据分析', '数据分析模块', 1, '/data', 'el-icon-data-analysis', 16, 1, '2025-06-26 21:22:23', '2025-06-26 21:22:23');
+INSERT INTO `permission` VALUES (89, 88, 'data:view', '查看数据', '查看数据权限', 2, NULL, NULL, 1, 1, '2025-06-26 21:22:23', '2025-06-26 21:22:23');
+INSERT INTO `permission` VALUES (90, 88, 'data:analyze', '分析数据', '分析数据权限', 2, NULL, NULL, 2, 1, '2025-06-26 21:22:23', '2025-06-26 21:22:23');
+INSERT INTO `permission` VALUES (91, 88, 'data:export', '导出数据', '导出数据权限', 2, NULL, NULL, 3, 1, '2025-06-26 21:22:23', '2025-06-26 21:22:23');
 
 -- ----------------------------
 -- Table structure for permission_cache_config
@@ -686,6 +720,101 @@ INSERT INTO `role_permission` VALUES (146, 6, 31, '2025-06-26 21:22:23');
 INSERT INTO `role_permission` VALUES (147, 6, 17, '2025-06-26 21:22:23');
 INSERT INTO `role_permission` VALUES (148, 6, 11, '2025-06-26 21:22:23');
 INSERT INTO `role_permission` VALUES (149, 6, 6, '2025-06-26 21:22:23');
+-- 超级管理员 拥有所有新权限
+INSERT INTO `role_permission` VALUES (150, 1, 55, '2025-06-26 21:22:23');
+INSERT INTO `role_permission` VALUES (151, 1, 56, '2025-06-26 21:22:23');
+INSERT INTO `role_permission` VALUES (152, 1, 57, '2025-06-26 21:22:23');
+INSERT INTO `role_permission` VALUES (153, 1, 58, '2025-06-26 21:22:23');
+INSERT INTO `role_permission` VALUES (154, 1, 59, '2025-06-26 21:22:23');
+INSERT INTO `role_permission` VALUES (155, 1, 60, '2025-06-26 21:22:23');
+INSERT INTO `role_permission` VALUES (156, 1, 61, '2025-06-26 21:22:23');
+INSERT INTO `role_permission` VALUES (157, 1, 62, '2025-06-26 21:22:23');
+INSERT INTO `role_permission` VALUES (158, 1, 63, '2025-06-26 21:22:23');
+INSERT INTO `role_permission` VALUES (159, 1, 64, '2025-06-26 21:22:23');
+INSERT INTO `role_permission` VALUES (160, 1, 65, '2025-06-26 21:22:23');
+INSERT INTO `role_permission` VALUES (161, 1, 66, '2025-06-26 21:22:23');
+INSERT INTO `role_permission` VALUES (162, 1, 67, '2025-06-26 21:22:23');
+INSERT INTO `role_permission` VALUES (163, 1, 68, '2025-06-26 21:22:23');
+INSERT INTO `role_permission` VALUES (164, 1, 69, '2025-06-26 21:22:23');
+INSERT INTO `role_permission` VALUES (165, 1, 70, '2025-06-26 21:22:23');
+INSERT INTO `role_permission` VALUES (166, 1, 71, '2025-06-26 21:22:23');
+INSERT INTO `role_permission` VALUES (167, 1, 72, '2025-06-26 21:22:23');
+INSERT INTO `role_permission` VALUES (168, 1, 73, '2025-06-26 21:22:23');
+INSERT INTO `role_permission` VALUES (169, 1, 74, '2025-06-26 21:22:23');
+INSERT INTO `role_permission` VALUES (170, 1, 75, '2025-06-26 21:22:23');
+INSERT INTO `role_permission` VALUES (171, 1, 76, '2025-06-26 21:22:23');
+INSERT INTO `role_permission` VALUES (172, 1, 77, '2025-06-26 21:22:23');
+INSERT INTO `role_permission` VALUES (173, 1, 78, '2025-06-26 21:22:23');
+INSERT INTO `role_permission` VALUES (174, 1, 79, '2025-06-26 21:22:23');
+INSERT INTO `role_permission` VALUES (175, 1, 80, '2025-06-26 21:22:23');
+INSERT INTO `role_permission` VALUES (176, 1, 81, '2025-06-26 21:22:23');
+INSERT INTO `role_permission` VALUES (177, 1, 82, '2025-06-26 21:22:23');
+INSERT INTO `role_permission` VALUES (178, 1, 83, '2025-06-26 21:22:23');
+INSERT INTO `role_permission` VALUES (179, 1, 84, '2025-06-26 21:22:23');
+INSERT INTO `role_permission` VALUES (180, 1, 85, '2025-06-26 21:22:23');
+INSERT INTO `role_permission` VALUES (181, 1, 86, '2025-06-26 21:22:23');
+INSERT INTO `role_permission` VALUES (182, 1, 87, '2025-06-26 21:22:23');
+INSERT INTO `role_permission` VALUES (183, 1, 88, '2025-06-26 21:22:23');
+INSERT INTO `role_permission` VALUES (184, 1, 89, '2025-06-26 21:22:23');
+INSERT INTO `role_permission` VALUES (185, 1, 90, '2025-06-26 21:22:23');
+INSERT INTO `role_permission` VALUES (186, 1, 91, '2025-06-26 21:22:23');
+-- 系统管理员 权限
+INSERT INTO `role_permission` VALUES (187, 2, 55, '2025-06-26 21:22:23');
+INSERT INTO `role_permission` VALUES (188, 2, 58, '2025-06-26 21:22:23');
+INSERT INTO `role_permission` VALUES (189, 2, 59, '2025-06-26 21:22:23');
+INSERT INTO `role_permission` VALUES (190, 2, 61, '2025-06-26 21:22:23');
+INSERT INTO `role_permission` VALUES (191, 2, 62, '2025-06-26 21:22:23');
+INSERT INTO `role_permission` VALUES (192, 2, 63, '2025-06-26 21:22:23');
+INSERT INTO `role_permission` VALUES (193, 2, 64, '2025-06-26 21:22:23');
+INSERT INTO `role_permission` VALUES (194, 2, 65, '2025-06-26 21:22:23');
+INSERT INTO `role_permission` VALUES (195, 2, 66, '2025-06-26 21:22:23');
+INSERT INTO `role_permission` VALUES (196, 2, 67, '2025-06-26 21:22:23');
+INSERT INTO `role_permission` VALUES (197, 2, 68, '2025-06-26 21:22:23');
+INSERT INTO `role_permission` VALUES (198, 2, 69, '2025-06-26 21:22:23');
+INSERT INTO `role_permission` VALUES (199, 2, 70, '2025-06-26 21:22:23');
+INSERT INTO `role_permission` VALUES (200, 2, 71, '2025-06-26 21:22:23');
+INSERT INTO `role_permission` VALUES (201, 2, 72, '2025-06-26 21:22:23');
+INSERT INTO `role_permission` VALUES (202, 2, 73, '2025-06-26 21:22:23');
+INSERT INTO `role_permission` VALUES (203, 2, 74, '2025-06-26 21:22:23');
+INSERT INTO `role_permission` VALUES (204, 2, 75, '2025-06-26 21:22:23');
+INSERT INTO `role_permission` VALUES (205, 2, 76, '2025-06-26 21:22:23');
+INSERT INTO `role_permission` VALUES (206, 2, 77, '2025-06-26 21:22:23');
+INSERT INTO `role_permission` VALUES (207, 2, 78, '2025-06-26 21:22:23');
+INSERT INTO `role_permission` VALUES (208, 2, 79, '2025-06-26 21:22:23');
+INSERT INTO `role_permission` VALUES (209, 2, 80, '2025-06-26 21:22:23');
+INSERT INTO `role_permission` VALUES (210, 2, 81, '2025-06-26 21:22:23');
+INSERT INTO `role_permission` VALUES (211, 2, 82, '2025-06-26 21:22:23');
+INSERT INTO `role_permission` VALUES (212, 2, 83, '2025-06-26 21:22:23');
+INSERT INTO `role_permission` VALUES (213, 2, 84, '2025-06-26 21:22:23');
+INSERT INTO `role_permission` VALUES (214, 2, 86, '2025-06-26 21:22:23');
+INSERT INTO `role_permission` VALUES (215, 2, 87, '2025-06-26 21:22:23');
+INSERT INTO `role_permission` VALUES (216, 2, 88, '2025-06-26 21:22:23');
+INSERT INTO `role_permission` VALUES (217, 2, 89, '2025-06-26 21:22:23');
+INSERT INTO `role_permission` VALUES (218, 2, 90, '2025-06-26 21:22:23');
+INSERT INTO `role_permission` VALUES (219, 2, 91, '2025-06-26 21:22:23');
+-- 教师 权限
+INSERT INTO `role_permission` VALUES (220, 4, 55, '2025-06-26 21:22:23');
+INSERT INTO `role_permission` VALUES (221, 4, 56, '2025-06-26 21:22:23');
+INSERT INTO `role_permission` VALUES (222, 4, 59, '2025-06-26 21:22:23');
+INSERT INTO `role_permission` VALUES (223, 4, 60, '2025-06-26 21:22:23');
+INSERT INTO `role_permission` VALUES (224, 4, 65, '2025-06-26 21:22:23');
+INSERT INTO `role_permission` VALUES (225, 4, 70, '2025-06-26 21:22:23');
+INSERT INTO `role_permission` VALUES (226, 4, 71, '2025-06-26 21:22:23');
+INSERT INTO `role_permission` VALUES (227, 4, 72, '2025-06-26 21:22:23');
+INSERT INTO `role_permission` VALUES (228, 4, 73, '2025-06-26 21:22:23');
+INSERT INTO `role_permission` VALUES (229, 4, 74, '2025-06-26 21:22:23');
+INSERT INTO `role_permission` VALUES (230, 4, 75, '2025-06-26 21:22:23');
+INSERT INTO `role_permission` VALUES (231, 4, 80, '2025-06-26 21:22:23');
+INSERT INTO `role_permission` VALUES (232, 4, 83, '2025-06-26 21:22:23');
+INSERT INTO `role_permission` VALUES (233, 4, 85, '2025-06-26 21:22:23');
+INSERT INTO `role_permission` VALUES (234, 4, 87, '2025-06-26 21:22:23');
+-- 学生 权限
+INSERT INTO `role_permission` VALUES (235, 5, 56, '2025-06-26 21:22:23');
+INSERT INTO `role_permission` VALUES (236, 5, 59, '2025-06-26 21:22:23');
+INSERT INTO `role_permission` VALUES (237, 5, 80, '2025-06-26 21:22:23');
+INSERT INTO `role_permission` VALUES (238, 5, 83, '2025-06-26 21:22:23');
+INSERT INTO `role_permission` VALUES (239, 5, 85, '2025-06-26 21:22:23');
+INSERT INTO `role_permission` VALUES (240, 5, 87, '2025-06-26 21:22:23');
 
 -- ----------------------------
 -- Table structure for storeup

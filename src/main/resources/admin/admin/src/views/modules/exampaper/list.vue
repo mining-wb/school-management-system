@@ -1,59 +1,30 @@
 <template>
   <div class="main-content">
     <!-- 列表页 -->
-    <div v-if="showFlag">
+    <div v-if="!showFlag">
       <el-form :inline="true" :model="searchForm" class="form-content">
         <el-row :gutter="20" class="slt" :style="{justifyContent:contents.searchBoxPosition=='1'?'flex-start':contents.searchBoxPosition=='2'?'center':'flex-end'}">
-                <el-form-item :label="contents.inputTitle == 1 ? '试卷名称' : ''">
-                  <el-input v-if="contents.inputIcon == 1 && contents.inputIconPosition == 1" prefix-icon="el-icon-search" v-model="searchForm.name" placeholder="试卷名称" clearable></el-input>
-                  <el-input v-if="contents.inputIcon == 1 && contents.inputIconPosition == 2" suffix-icon="el-icon-search" v-model="searchForm.name" placeholder="试卷名称" clearable></el-input>
-                  <el-input v-if="contents.inputIcon == 0" v-model="searchForm.name" placeholder="试卷名称" clearable></el-input>
-                </el-form-item>
+          <el-form-item :label="contents.inputTitle == 1 ? '试卷名称' : ''">
+            <el-input v-if="contents.inputIcon == 1 && contents.inputIconPosition == 1" prefix-icon="el-icon-search" v-model="searchForm.name" placeholder="试卷名称" clearable></el-input>
+            <el-input v-if="contents.inputIcon == 1 && contents.inputIconPosition == 2" suffix-icon="el-icon-search" v-model="searchForm.name" placeholder="试卷名称" clearable></el-input>
+            <el-input v-if="contents.inputIcon == 0" v-model="searchForm.name" placeholder="试卷名称" clearable></el-input>
+          </el-form-item>
           <el-form-item>
             <el-button v-if="contents.searchBtnIcon == 1 && contents.searchBtnIconPosition == 1" icon="el-icon-search" type="success" @click="search()">{{ contents.searchBtnFont == 1?'查询':'' }}</el-button>
             <el-button v-if="contents.searchBtnIcon == 1 && contents.searchBtnIconPosition == 2" type="success" @click="search()">{{ contents.searchBtnFont == 1?'查询':'' }}<i class="el-icon-search el-icon--right"/></el-button>
             <el-button v-if="contents.searchBtnIcon == 0" type="success" @click="search()">{{ contents.searchBtnFont == 1?'查询':'' }}</el-button>
           </el-form-item>
         </el-row>
-        <el-row class="ad" :style="{justifyContent:contents.btnAdAllBoxPosition=='1'?'flex-start':contents.btnAdAllBoxPosition=='2'?'center':'flex-end'}">
+        <el-row :gutter="20" class="ad" :style="{justifyContent:contents.btnAdAllBoxPosition=='1'?'flex-start':contents.btnAdAllBoxPosition=='2'?'center':'flex-end'}">
           <el-form-item>
-            <el-button
-              v-if="isAuth('exampaper','新增') && contents.btnAdAllIcon == 1 && contents.btnAdAllIconPosition == 1"
-              type="success"
-              icon="el-icon-plus"
-              @click="addOrUpdateHandler()"
-            >{{ contents.btnAdAllFont == 1?'新增':'' }}</el-button>
-            <el-button
-              v-if="isAuth('exampaper','新增') && contents.btnAdAllIcon == 1 && contents.btnAdAllIconPosition == 2"
-              type="success"
-              @click="addOrUpdateHandler()"
-            >{{ contents.btnAdAllFont == 1?'新增':'' }}<i class="el-icon-plus el-icon--right" /></el-button>
-            <el-button
-              v-if="isAuth('exampaper','新增') && contents.btnAdAllIcon == 0"
-              type="success"
-              @click="addOrUpdateHandler()"
-            >{{ contents.btnAdAllFont == 1?'新增':'' }}</el-button>
-            <el-button
-              v-if="isAuth('exampaper','删除') && contents.btnAdAllIcon == 1 && contents.btnAdAllIconPosition == 1 && contents.tableSelection"
-              :disabled="dataListSelections.length <= 0"
-              type="danger"
-              icon="el-icon-delete"
-              @click="deleteHandler()"
-            >{{ contents.btnAdAllFont == 1?'删除':'' }}</el-button>
-            <el-button
-              v-if="isAuth('exampaper','删除') && contents.btnAdAllIcon == 1 && contents.btnAdAllIconPosition == 2 && contents.tableSelection"
-              :disabled="dataListSelections.length <= 0"
-              type="danger"
-              @click="deleteHandler()"
-            >{{ contents.btnAdAllFont == 1?'删除':'' }}<i class="el-icon-delete el-icon--right" /></el-button>
-            <el-button
-              v-if="isAuth('exampaper','删除') && contents.btnAdAllIcon == 0 && contents.tableSelection"
-              :disabled="dataListSelections.length <= 0"
-              type="danger"
-              @click="deleteHandler()"
-            >{{ contents.btnAdAllFont == 1?'删除':'' }}</el-button>
-
-
+            <el-button v-if="contents.btnAdAllIcon == 1 && contents.btnAdAllIconPosition == 1 && isAuth('exampaper','新增')" icon="el-icon-plus" type="success" @click="addOrUpdateHandler()">{{ contents.btnAdAllFont == 1?'新增':'' }}</el-button>
+            <el-button v-if="contents.btnAdAllIcon == 1 && contents.btnAdAllIconPosition == 2 && isAuth('exampaper','新增')" type="success" @click="addOrUpdateHandler()">{{ contents.btnAdAllFont == 1?'新增':'' }}<i class="el-icon-plus el-icon--right"/></el-button>
+            <el-button v-if="contents.btnAdAllIcon == 0 && isAuth('exampaper','新增')" type="success" @click="addOrUpdateHandler()">{{ contents.btnAdAllFont == 1?'新增':'' }}</el-button>
+          </el-form-item>
+          <el-form-item>
+            <el-button v-if="contents.btnAdAllIcon == 1 && contents.btnAdAllIconPosition == 1 && isAuth('exampaper','删除')" icon="el-icon-delete" type="danger" :disabled="dataListSelections.length <= 0" @click="deleteHandler()">{{ contents.btnAdAllFont == 1?'批量删除':'' }}</el-button>
+            <el-button v-if="contents.btnAdAllIcon == 1 && contents.btnAdAllIconPosition == 2 && isAuth('exampaper','删除')" type="danger" :disabled="dataListSelections.length <= 0" @click="deleteHandler()">{{ contents.btnAdAllFont == 1?'批量删除':'' }}<i class="el-icon-delete el-icon--right"/></el-button>
+            <el-button v-if="contents.btnAdAllIcon == 0 && isAuth('exampaper','删除')" type="danger" :disabled="dataListSelections.length <= 0" @click="deleteHandler()">{{ contents.btnAdAllFont == 1?'批量删除':'' }}</el-button>
           </el-form-item>
         </el-row>
       </el-form>
@@ -70,54 +41,52 @@
             :data="dataList"
             v-loading="dataListLoading"
             @selection-change="selectionChangeHandler">
-            <el-table-column  v-if="contents.tableSelection"
-                type="selection"
-                header-align="center"
-                align="center"
-                width="50">
-            </el-table-column>
-            <el-table-column label="索引" v-if="contents.tableIndex" type="index" width="50" />
-                <el-table-column  :sortable="contents.tableSortable" :align="contents.tableAlign"
-                    prop="name"
-                    header-align="center"
-		    label="试卷名称">
-		     <template slot-scope="scope">
-                       {{scope.row.name}}
-                     </template>
-                </el-table-column>
-                <el-table-column  :sortable="contents.tableSortable" :align="contents.tableAlign"
-                    prop="time"
-                    header-align="center"
-		    label="考试时长(分钟)">
-		     <template slot-scope="scope">
-                       {{scope.row.time}}
-                     </template>
-                </el-table-column>
-                <el-table-column  :sortable="contents.tableSortable" :align="contents.tableAlign"
-                    prop="status"
-                    header-align="center"
-                    :formatter="exampaperStatusFormatter"
-		    label="试卷状态">
-                </el-table-column>
-            <el-table-column width="300" :align="contents.tableAlign"
-                header-align="center"
-                label="操作">
-                <template slot-scope="scope">
-                <el-button v-if="isAuth('exampaper','查看') && contents.tableBtnIcon == 1 && contents.tableBtnIconPosition == 1" type="success" icon="el-icon-tickets" size="mini" @click="addOrUpdateHandler(scope.row.id,'info')">{{ contents.tableBtnFont == 1?'详情':'' }}</el-button>
-                <el-button v-if="isAuth('exampaper','查看') && contents.tableBtnIcon == 1 && contents.tableBtnIconPosition == 2" type="success" size="mini" @click="addOrUpdateHandler(scope.row.id,'info')">{{ contents.tableBtnFont == 1?'详情':'' }}<i class="el-icon-tickets el-icon--right" /></el-button>
-                <el-button v-if="isAuth('exampaper','查看') && contents.tableBtnIcon == 0" type="success" size="mini" @click="addOrUpdateHandler(scope.row.id,'info')">{{ contents.tableBtnFont == 1?'详情':'' }}</el-button>
-                <el-button v-if="isAuth('exampaper','修改') && contents.tableBtnIcon == 1 && contents.tableBtnIconPosition == 1" type="primary" icon="el-icon-edit" size="mini" @click="addOrUpdateHandler(scope.row.id)">{{ contents.tableBtnFont == 1?'修改':'' }}</el-button>
-                <el-button v-if="isAuth('exampaper','修改') && contents.tableBtnIcon == 1 && contents.tableBtnIconPosition == 2" type="primary" size="mini" @click="addOrUpdateHandler(scope.row.id)">{{ contents.tableBtnFont == 1?'修改':'' }}<i class="el-icon-edit el-icon--right" /></el-button>
-                <el-button v-if="isAuth('exampaper','修改') && contents.tableBtnIcon == 0" type="primary" size="mini" @click="addOrUpdateHandler(scope.row.id)">{{ contents.tableBtnFont == 1?'修改':'' }}</el-button>
-
-
-
-
-                <el-button v-if="isAuth('exampaper','删除') && contents.tableBtnIcon == 1 && contents.tableBtnIconPosition == 1" type="danger" icon="el-icon-delete" size="mini" @click="deleteHandler(scope.row.id)">{{ contents.tableBtnFont == 1?'删除':'' }}</el-button>
-                <el-button v-if="isAuth('exampaper','删除') && contents.tableBtnIcon == 1 && contents.tableBtnIconPosition == 2" type="danger" size="mini" @click="deleteHandler(scope.row.id)">{{ contents.tableBtnFont == 1?'删除':'' }}<i class="el-icon-delete el-icon--right" /></el-button>
-                <el-button v-if="isAuth('exampaper','删除') && contents.tableBtnIcon == 0" type="danger" size="mini" @click="deleteHandler(scope.row.id)">{{ contents.tableBtnFont == 1?'删除':'' }}</el-button>
-                </template>
-            </el-table-column>
+          <el-table-column v-if="contents.tableSelection"
+              type="selection"
+              header-align="center"
+              align="center"
+              width="50">
+          </el-table-column>
+          <el-table-column label="索引" v-if="contents.tableIndex" type="index" width="50" />
+          <el-table-column :sortable="contents.tableSortable" :align="contents.tableAlign"
+              prop="name"
+              header-align="center"
+              label="试卷名称">
+            <template slot-scope="scope">
+              {{scope.row.name}}
+            </template>
+          </el-table-column>
+          <el-table-column :sortable="contents.tableSortable" :align="contents.tableAlign"
+              prop="time"
+              header-align="center"
+              label="考试时长">
+            <template slot-scope="scope">
+              {{scope.row.time}}分钟
+            </template>
+          </el-table-column>
+          <el-table-column :sortable="contents.tableSortable" :align="contents.tableAlign"
+              prop="status"
+              header-align="center"
+              label="状态">
+            <template slot-scope="scope">
+              <el-tag v-if="scope.row.status==0" type="warning">未发布</el-tag>
+              <el-tag v-if="scope.row.status==1" type="success">已发布</el-tag>
+            </template>
+          </el-table-column>
+          <el-table-column :sortable="contents.tableSortable" :align="contents.tableAlign"
+              prop="addtime"
+              header-align="center"
+              label="创建时间">
+            <template slot-scope="scope">
+              {{scope.row.addtime}}
+            </template>
+          </el-table-column>
+          <el-table-column fixed="right" header-align="center" align="center" width="150" label="操作">
+            <template slot-scope="scope">
+              <el-button v-if="isAuth('exampaper','修改')" type="primary" icon="el-icon-edit" size="small" @click="addOrUpdateHandler(scope.row.id)">修改</el-button>
+              <el-button v-if="isAuth('exampaper','删除')" type="danger" icon="el-icon-delete" size="small" @click="deleteHandler(scope.row.id)">删除</el-button>
+            </template>
+          </el-table-column>
         </el-table>
         <el-pagination
           clsss="pages"
@@ -136,19 +105,18 @@
       </div>
     </div>
     <!-- 添加/修改页面  将父组件的search方法传递给子组件-->
-    <add-or-update v-if="addOrUpdateFlag" :parent="this" ref="addOrUpdate"></add-or-update>
-
-
-
+    <add-or-update v-if="showFlag" :parent="this" ref="addOrUpdate"></add-or-update>
   </div>
 </template>
+
 <script>
 import AddOrUpdate from "./add-or-update";
+import { isAuth } from '@/utils/utils'
 export default {
   data() {
     return {
       searchForm: {
-        key: ""
+        name: ''
       },
       form:{},
       dataList: [],
@@ -157,16 +125,11 @@ export default {
       totalPage: 0,
       dataListLoading: false,
       dataListSelections: [],
-      showFlag: true,
-      sfshVisiable: false,
-      shForm: {},
-      chartVisiable: false,
+      showFlag: false,
       addOrUpdateFlag:false,
       contents:{"searchBtnFontColor":"#333","pagePosition":"2","inputFontSize":"14px","inputBorderRadius":"4px","tableBtnDelFontColor":"#333","tableBtnIconPosition":"1","searchBtnHeight":"40px","inputIconColor":"#C0C4CC","searchBtnBorderRadius":"4px","tableStripe":true,"btnAdAllWarnFontColor":"#333","tableBtnDelBgColor":"rgba(235, 70, 232, 0.6)","searchBtnIcon":"1","tableSize":"medium","searchBtnBorderStyle":"solid","tableSelection":true,"searchBtnBorderWidth":"1px","tableContentFontSize":"14px","searchBtnBgColor":"rgba(51, 226, 232, 0.84)","inputTitleSize":"14px","btnAdAllBorderColor":"#DCDFE6","pageJumper":true,"btnAdAllIconPosition":"1","searchBoxPosition":"3","tableBtnDetailFontColor":"#333","tableBtnHeight":"40px","pagePager":true,"searchBtnBorderColor":"#DCDFE6","tableHeaderFontColor":"rgba(29, 45, 78, 1)","inputTitle":"1","tableBtnBorderRadius":"8px","btnAdAllFont":"1","btnAdAllDelFontColor":"#333","tableBtnIcon":"1","btnAdAllHeight":"40px","btnAdAllWarnBgColor":"rgba(232, 88, 177, 0.74)","btnAdAllBorderWidth":"1px","tableStripeFontColor":"#606266","tableBtnBorderStyle":"solid","inputHeight":"40px","btnAdAllBorderRadius":"4px","btnAdAllDelBgColor":"rgba(235, 58, 58, 0.78)","pagePrevNext":true,"btnAdAllAddBgColor":"rgba(62, 237, 225, 1)","searchBtnFont":"1","tableIndex":true,"btnAdAllIcon":"1","tableSortable":true,"pageSizes":true,"tableFit":true,"pageBtnBG":true,"searchBtnFontSize":"14px","tableBtnEditBgColor":"rgba(106, 204, 131, 0.74)","inputBorderWidth":"1px","inputFontPosition":"1","inputFontColor":"#333","pageEachNum":10,"tableHeaderBgColor":"rgba(73, 161, 234, 1)","inputTitleColor":"rgba(12, 121, 125, 0.92)","btnAdAllBoxPosition":"3","tableBtnDetailBgColor":"rgba(238, 217, 100, 0.82)","inputIcon":"0","searchBtnIconPosition":"1","btnAdAllFontSize":"14px","inputBorderStyle":"solid","inputBgColor":"rgba(220, 206, 206, 0.28)","pageStyle":false,"pageTotal":true,"btnAdAllAddFontColor":"rgba(38, 91, 227, 1)","tableBtnFont":"1","tableContentFontColor":"#606266","inputBorderColor":"#DCDFE6","tableShowHeader":true,"tableBtnFontSize":"14px","tableBtnBorderColor":"#DCDFE6","inputIconPosition":"1","tableBorder":true,"btnAdAllBorderStyle":"solid","tableBtnBorderWidth":"1px","tableStripeBgColor":"#F5F7FA","tableBtnEditFontColor":"#333","tableAlign":"center"},
-      layouts: '',
-
-
-    };
+      layouts: ''
+    }
   },
   created() {
     this.init();
@@ -182,22 +145,10 @@ export default {
     }
   },
   components: {
-    AddOrUpdate,
+    AddOrUpdate
   },
   methods: {
-    exampaperStatusFormatter: function(row, column) {
-      var temp = ''
-      // 处理逻辑 保存接口 数据，进行匹配 name
-      switch (row.status-0) {
-        case 0:
-          temp = '禁用'
-          break
-        case 1:
-          temp = '启用'
-          break
-      }
-      return temp
-    },
+    isAuth,
     contentStyleChange() {
       this.contentSearchStyleChange()
       this.contentBtnAdAllStyleChange()
@@ -242,7 +193,6 @@ export default {
             el.style.lineHeight = this.contents.inputHeight
           })
         },10)
-
       })
     },
     // 搜索按钮
@@ -283,16 +233,6 @@ export default {
           el.style.borderRadius = this.contents.btnAdAllBorderRadius
           el.style.backgroundColor = this.contents.btnAdAllDelBgColor
         })
-        document.querySelectorAll('.form-content .ad .el-button--warning').forEach(el=>{
-          el.style.height = this.contents.btnAdAllHeight
-          el.style.color = this.contents.btnAdAllWarnFontColor
-          el.style.fontSize = this.contents.btnAdAllFontSize
-          el.style.borderWidth = this.contents.btnAdAllBorderWidth
-          el.style.borderStyle = this.contents.btnAdAllBorderStyle
-          el.style.borderColor = this.contents.btnAdAllBorderColor
-          el.style.borderRadius = this.contents.btnAdAllBorderRadius
-          el.style.backgroundColor = this.contents.btnAdAllWarnBgColor
-        })
       })
     },
     // 表格
@@ -322,46 +262,11 @@ export default {
     },
     // 表格按钮
     contentTableBtnStyleChange(){
-      // this.$nextTick(()=>{
-      //   setTimeout(()=>{
-      //     document.querySelectorAll('.table-content .tables .el-table__body .el-button--success').forEach(el=>{
-      //       el.style.height = this.contents.tableBtnHeight
-      //       el.style.color = this.contents.tableBtnDetailFontColor
-      //       el.style.fontSize = this.contents.tableBtnFontSize
-      //       el.style.borderWidth = this.contents.tableBtnBorderWidth
-      //       el.style.borderStyle = this.contents.tableBtnBorderStyle
-      //       el.style.borderColor = this.contents.tableBtnBorderColor
-      //       el.style.borderRadius = this.contents.tableBtnBorderRadius
-      //       el.style.backgroundColor = this.contents.tableBtnDetailBgColor
-      //     })
-      //     document.querySelectorAll('.table-content .tables .el-table__body .el-button--primary').forEach(el=>{
-      //       el.style.height = this.contents.tableBtnHeight
-      //       el.style.color = this.contents.tableBtnEditFontColor
-      //       el.style.fontSize = this.contents.tableBtnFontSize
-      //       el.style.borderWidth = this.contents.tableBtnBorderWidth
-      //       el.style.borderStyle = this.contents.tableBtnBorderStyle
-      //       el.style.borderColor = this.contents.tableBtnBorderColor
-      //       el.style.borderRadius = this.contents.tableBtnBorderRadius
-      //       el.style.backgroundColor = this.contents.tableBtnEditBgColor
-      //     })
-      //     document.querySelectorAll('.table-content .tables .el-table__body .el-button--danger').forEach(el=>{
-      //       el.style.height = this.contents.tableBtnHeight
-      //       el.style.color = this.contents.tableBtnDelFontColor
-      //       el.style.fontSize = this.contents.tableBtnFontSize
-      //       el.style.borderWidth = this.contents.tableBtnBorderWidth
-      //       el.style.borderStyle = this.contents.tableBtnBorderStyle
-      //       el.style.borderColor = this.contents.tableBtnBorderColor
-      //       el.style.borderRadius = this.contents.tableBtnBorderRadius
-      //       el.style.backgroundColor = this.contents.tableBtnDelBgColor
-      //     })
-
-      //   }, 50)
-      // })
+      // 表格按钮样式处理
     },
     // 分页
     contentPageStyleChange(){
       let arr = []
-
       if(this.contents.pageTotal) arr.push('total')
       if(this.contents.pageSizes) arr.push('sizes')
       if(this.contents.pagePrevNext){
@@ -373,9 +278,7 @@ export default {
       this.layouts = arr.join()
       this.contents.pageEachNum = 10
     },
-
-    init () {
-    },
+    init() {},
     search() {
       this.pageIndex = 1;
       this.getDataList();
@@ -383,20 +286,16 @@ export default {
     // 获取数据列表
     getDataList() {
       this.dataListLoading = true;
-      let params = {
+      var params = {
         page: this.pageIndex,
         limit: this.pageSize,
-        sort: 'id',
-      }
-      // 添加教师工号筛选
-      if(this.$storage.get('role') === 'jiaoshi') {
-        params['jiaoshigonghao'] = this.$storage.get('adminName');
-      }
-      if(this.searchForm.name!='' && this.searchForm.name!=undefined){
-        params['name'] = '%' + this.searchForm.name + '%'
+        sort: "id"
+      };
+      if(this.searchForm.name){
+        params['name'] = `%${this.searchForm.name}%`
       }
       this.$http({
-        url: "exampaper/page",
+        url: this.$api.exampaperpage,
         method: "get",
         params: params
       }).then(({ data }) => {
@@ -406,15 +305,8 @@ export default {
         } else {
           this.dataList = [];
           this.totalPage = 0;
-          this.$message.error(data.msg);
         }
         this.dataListLoading = false;
-      }).catch(error => {
-        console.error('获取数据失败:', error);
-        this.dataList = [];
-        this.totalPage = 0;
-        this.dataListLoading = false;
-        this.$message.error('获取数据失败，请检查网络连接');
       });
     },
     // 每页数
@@ -433,22 +325,13 @@ export default {
       this.dataListSelections = val;
     },
     // 添加/修改
-    addOrUpdateHandler(id,type) {
-      this.showFlag = false;
-      this.addOrUpdateFlag = true;
-      this.crossAddOrUpdateFlag = false;
-      if(type!='info'){
-        type = 'else';
-      }
+    addOrUpdateHandler(id) {
+      this.showFlag = true;
       this.$nextTick(() => {
-        this.$refs.addOrUpdate.init(id,type);
+        this.$refs.addOrUpdate.init(id);
       });
     },
-    // 查看评论
-    // 下载
-    download(file){
-      window.open(`${file}`)
-    },
+
     // 删除
     deleteHandler(id) {
       var ids = id
@@ -462,7 +345,7 @@ export default {
         type: "warning"
       }).then(() => {
         this.$http({
-          url: "exampaper/delete",
+          url: this.$api.exampaperdelete,
           method: "post",
           data: ids
         }).then(({ data }) => {
@@ -480,9 +363,8 @@ export default {
           }
         });
       });
-    },
+    }
   }
-
 };
 </script>
 <style lang="scss" scoped>

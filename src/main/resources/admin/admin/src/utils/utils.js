@@ -61,6 +61,24 @@ export function isAuth(tableName, key) {
             '删除': 'homework:delete',
             '管理': 'homework:manage'
         },
+        // 课程评论管理
+        'discusskechengxinxi': {
+            '查看': 'comment:view',
+            '新增': 'comment:add',
+            '修改': 'comment:edit',
+            '删除': 'comment:delete',
+            '回复': 'comment:reply',
+            '管理': 'comment:manage'
+        },
+        // 作业评论管理
+        'discusskechengzuoye': {
+            '查看': 'comment:view',
+            '新增': 'comment:add',
+            '修改': 'comment:edit',
+            '删除': 'comment:delete',
+            '回复': 'comment:reply',
+            '管理': 'comment:manage'
+        },
         // 试卷管理
         'exampaper': {
             '查看': 'exam:view',
@@ -129,6 +147,51 @@ export function isAuth(tableName, key) {
             '修改': 'permission:edit',
             '删除': 'permission:delete',
             '管理': 'permission:manage'
+        },
+        // 数据监控分析
+        'fenxi': {
+            '查看': 'data:view',
+            '分析': 'data:analyze',
+            '导出': 'data:export',
+            '管理': 'data:manage'
+        },
+        // 系统配置
+        'config': {
+            '查看': 'config:view',
+            '修改': 'config:edit',
+            '管理': 'config:manage'
+        },
+        // 公告管理
+        'news': {
+            '查看': 'news:view',
+            '新增': 'news:add',
+            '修改': 'news:edit',
+            '删除': 'news:delete',
+            '管理': 'news:manage'
+        },
+        // 教师管理
+        'jiaoshi': {
+            '查看': 'teacher:view',
+            '新增': 'teacher:add',
+            '修改': 'teacher:edit',
+            '删除': 'teacher:delete',
+            '管理': 'teacher:manage'
+        },
+        // 学生管理
+        'xuesheng': {
+            '查看': 'student:view',
+            '新增': 'student:add',
+            '修改': 'student:edit',
+            '删除': 'student:delete',
+            '管理': 'student:manage'
+        },
+        // 试题管理
+        'examquestion': {
+            '查看': 'question:view',
+            '新增': 'question:add',
+            '修改': 'question:edit',
+            '删除': 'question:delete',
+            '管理': 'question:manage'
         }
     };
     

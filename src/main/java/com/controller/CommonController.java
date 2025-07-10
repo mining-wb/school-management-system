@@ -34,6 +34,8 @@ import com.utils.BaiduUtil;
 import com.utils.FileUtil;
 import com.utils.R;
 
+import javax.servlet.http.HttpServletRequest;
+
 /**
  * 通用接口
  */
@@ -256,48 +258,328 @@ public class CommonController{
 	
 	@IgnoreAuth
 	@RequestMapping("/menu/list")
-	public R menuList() {
+	public R menuList(HttpServletRequest request) {
 		List<Map<String, Object>> menuList = new ArrayList<>();
 		
-		// 课程管理
-		Map<String, Object> kechengMenu = new HashMap<>();
-		kechengMenu.put("menuId", "1");
-		kechengMenu.put("name", "课程管理");
-		kechengMenu.put("url", "kechengxinxi");
-		kechengMenu.put("icon", "el-icon-notebook-2");
-		menuList.add(kechengMenu);
+		// 获取当前用户信息
+		String role = (String) request.getSession().getAttribute("role");
+		String tableName = (String) request.getSession().getAttribute("tableName");
 		
-		// 作业管理
-		Map<String, Object> zuoyeMenu = new HashMap<>();
-		zuoyeMenu.put("menuId", "2");
-		zuoyeMenu.put("name", "作业管理");
-		zuoyeMenu.put("url", "kechengzuoye");
-		zuoyeMenu.put("icon", "el-icon-edit-outline");
-		menuList.add(zuoyeMenu);
+		// 如果没有角色信息，返回空菜单
+		if (role == null && tableName == null) {
+			return R.ok().put("data", menuList);
+		}
 		
-		// 考试管理
-		Map<String, Object> examMenu = new HashMap<>();
-		examMenu.put("menuId", "3");
-		examMenu.put("name", "考试管理");
-		examMenu.put("url", "exampaper");
-		examMenu.put("icon", "el-icon-s-order");
-		menuList.add(examMenu);
-		
-		// 教师管理
-		Map<String, Object> teacherMenu = new HashMap<>();
-		teacherMenu.put("menuId", "4");
-		teacherMenu.put("name", "教师管理");
-		teacherMenu.put("url", "jiaoshi");
-		teacherMenu.put("icon", "el-icon-user");
-		menuList.add(teacherMenu);
-		
-		// 学生管理
-		Map<String, Object> studentMenu = new HashMap<>();
-		studentMenu.put("menuId", "5");
-		studentMenu.put("name", "学生管理");
-		studentMenu.put("url", "xuesheng");
-		studentMenu.put("icon", "el-icon-user-solid");
-		menuList.add(studentMenu);
+		// 超级管理员和管理员显示所有菜单
+		if ("管理员".equals(role) || "users".equals(tableName) || "SUPER_ADMIN".equals(role)) {
+			// 课程管理
+			Map<String, Object> kechengMenu = new HashMap<>();
+			kechengMenu.put("menuId", "1");
+			kechengMenu.put("name", "课程管理");
+			kechengMenu.put("url", "kechengxinxi");
+			kechengMenu.put("icon", "el-icon-notebook-2");
+			menuList.add(kechengMenu);
+			
+			// 作业管理
+			Map<String, Object> zuoyeMenu = new HashMap<>();
+			zuoyeMenu.put("menuId", "2");
+			zuoyeMenu.put("name", "作业管理");
+			zuoyeMenu.put("url", "kechengzuoye");
+			zuoyeMenu.put("icon", "el-icon-edit-outline");
+			menuList.add(zuoyeMenu);
+			
+			// 课程评论管理
+			Map<String, Object> commentMenu = new HashMap<>();
+			commentMenu.put("menuId", "3");
+			commentMenu.put("name", "课程评论管理");
+			commentMenu.put("url", "discusskechengxinxi");
+			commentMenu.put("icon", "el-icon-chat-line-square");
+			menuList.add(commentMenu);
+			
+			// 作业评论管理
+			Map<String, Object> homeworkCommentMenu = new HashMap<>();
+			homeworkCommentMenu.put("menuId", "4");
+			homeworkCommentMenu.put("name", "作业评论管理");
+			homeworkCommentMenu.put("url", "discusskechengzuoye");
+			homeworkCommentMenu.put("icon", "el-icon-chat-dot-square");
+			menuList.add(homeworkCommentMenu);
+			
+			// 试卷管理
+			Map<String, Object> examMenu = new HashMap<>();
+			examMenu.put("menuId", "5");
+			examMenu.put("name", "试卷管理");
+			examMenu.put("url", "exampaper");
+			examMenu.put("icon", "el-icon-s-order");
+			menuList.add(examMenu);
+			
+			// 试题管理
+			Map<String, Object> questionMenu = new HashMap<>();
+			questionMenu.put("menuId", "6");
+			questionMenu.put("name", "试题管理");
+			questionMenu.put("url", "examquestion");
+			questionMenu.put("icon", "el-icon-edit");
+			menuList.add(questionMenu);
+			
+			// 教师管理
+			Map<String, Object> teacherMenu = new HashMap<>();
+			teacherMenu.put("menuId", "7");
+			teacherMenu.put("name", "教师管理");
+			teacherMenu.put("url", "jiaoshi");
+			teacherMenu.put("icon", "el-icon-user");
+			menuList.add(teacherMenu);
+			
+			// 学生管理
+			Map<String, Object> studentMenu = new HashMap<>();
+			studentMenu.put("menuId", "8");
+			studentMenu.put("name", "学生管理");
+			studentMenu.put("url", "xuesheng");
+			studentMenu.put("icon", "el-icon-user-solid");
+			menuList.add(studentMenu);
+			
+			// 学生选课管理
+			Map<String, Object> xuankeMenu = new HashMap<>();
+			xuankeMenu.put("menuId", "9");
+			xuankeMenu.put("name", "学生选课管理");
+			xuankeMenu.put("url", "xueshengxuanke");
+			xuankeMenu.put("icon", "el-icon-tickets");
+			menuList.add(xuankeMenu);
+			
+			// 学生作业管理
+			Map<String, Object> xueshengzuoyeMenu = new HashMap<>();
+			xueshengzuoyeMenu.put("menuId", "10");
+			xueshengzuoyeMenu.put("name", "学生作业管理");
+			xueshengzuoyeMenu.put("url", "xueshengzuoye");
+			xueshengzuoyeMenu.put("icon", "el-icon-document");
+			menuList.add(xueshengzuoyeMenu);
+			
+			// 学生成绩管理
+			Map<String, Object> chengjiMenu = new HashMap<>();
+			chengjiMenu.put("menuId", "11");
+			chengjiMenu.put("name", "学生成绩管理");
+			chengjiMenu.put("url", "xueshengchengji");
+			chengjiMenu.put("icon", "el-icon-data-line");
+			menuList.add(chengjiMenu);
+			
+			// 考试记录管理
+			Map<String, Object> examRecordMenu = new HashMap<>();
+			examRecordMenu.put("menuId", "12");
+			examRecordMenu.put("name", "考试记录管理");
+			examRecordMenu.put("url", "examrecord");
+			examRecordMenu.put("icon", "el-icon-document-checked");
+			menuList.add(examRecordMenu);
+			
+			// 错题本管理
+			Map<String, Object> failRecordMenu = new HashMap<>();
+			failRecordMenu.put("menuId", "13");
+			failRecordMenu.put("name", "错题本管理");
+			failRecordMenu.put("url", "examfailrecord");
+			failRecordMenu.put("icon", "el-icon-warning");
+			menuList.add(failRecordMenu);
+			
+			// 用户管理
+			Map<String, Object> usersMenu = new HashMap<>();
+			usersMenu.put("menuId", "14");
+			usersMenu.put("name", "用户管理");
+			usersMenu.put("url", "users");
+			usersMenu.put("icon", "el-icon-user");
+			menuList.add(usersMenu);
+			
+			// 角色管理
+			Map<String, Object> roleMenu = new HashMap<>();
+			roleMenu.put("menuId", "15");
+			roleMenu.put("name", "角色管理");
+			roleMenu.put("url", "role");
+			roleMenu.put("icon", "el-icon-s-check");
+			menuList.add(roleMenu);
+			
+			// 权限管理
+			Map<String, Object> permissionMenu = new HashMap<>();
+			permissionMenu.put("menuId", "16");
+			permissionMenu.put("name", "权限管理");
+			permissionMenu.put("url", "permission");
+			permissionMenu.put("icon", "el-icon-s-tools");
+			menuList.add(permissionMenu);
+			
+			// 数据监控分析
+			Map<String, Object> analysisMenu = new HashMap<>();
+			analysisMenu.put("menuId", "17");
+			analysisMenu.put("name", "数据监控分析");
+			analysisMenu.put("url", "fenxi");
+			analysisMenu.put("icon", "el-icon-monitor");
+			menuList.add(analysisMenu);
+			
+			// 系统配置
+			Map<String, Object> configMenu = new HashMap<>();
+			configMenu.put("menuId", "18");
+			configMenu.put("name", "系统配置");
+			configMenu.put("url", "config");
+			configMenu.put("icon", "el-icon-setting");
+			menuList.add(configMenu);
+			
+			// 公告管理
+			Map<String, Object> newsMenu = new HashMap<>();
+			newsMenu.put("menuId", "19");
+			newsMenu.put("name", "公告管理");
+			newsMenu.put("url", "news");
+			newsMenu.put("icon", "el-icon-bell");
+			menuList.add(newsMenu);
+			
+		} else if ("jiaoshi".equals(tableName) || "教师".equals(role) || "TEACHER".equals(role)) {
+			// 教师权限菜单
+			// 课程管理
+			Map<String, Object> kechengMenu = new HashMap<>();
+			kechengMenu.put("menuId", "1");
+			kechengMenu.put("name", "课程管理");
+			kechengMenu.put("url", "kechengxinxi");
+			kechengMenu.put("icon", "el-icon-notebook-2");
+			menuList.add(kechengMenu);
+			
+			// 作业管理
+			Map<String, Object> zuoyeMenu = new HashMap<>();
+			zuoyeMenu.put("menuId", "2");
+			zuoyeMenu.put("name", "作业管理");
+			zuoyeMenu.put("url", "kechengzuoye");
+			zuoyeMenu.put("icon", "el-icon-edit-outline");
+			menuList.add(zuoyeMenu);
+			
+			// 课程评论管理
+			Map<String, Object> commentMenu = new HashMap<>();
+			commentMenu.put("menuId", "3");
+			commentMenu.put("name", "课程评论管理");
+			commentMenu.put("url", "discusskechengxinxi");
+			commentMenu.put("icon", "el-icon-chat-line-square");
+			menuList.add(commentMenu);
+			
+			// 作业评论管理
+			Map<String, Object> homeworkCommentMenu = new HashMap<>();
+			homeworkCommentMenu.put("menuId", "4");
+			homeworkCommentMenu.put("name", "作业评论管理");
+			homeworkCommentMenu.put("url", "discusskechengzuoye");
+			homeworkCommentMenu.put("icon", "el-icon-chat-dot-square");
+			menuList.add(homeworkCommentMenu);
+			
+			// 试卷管理
+			Map<String, Object> examMenu = new HashMap<>();
+			examMenu.put("menuId", "5");
+			examMenu.put("name", "试卷管理");
+			examMenu.put("url", "exampaper");
+			examMenu.put("icon", "el-icon-s-order");
+			menuList.add(examMenu);
+			
+			// 试题管理
+			Map<String, Object> questionMenu = new HashMap<>();
+			questionMenu.put("menuId", "6");
+			questionMenu.put("name", "试题管理");
+			questionMenu.put("url", "examquestion");
+			questionMenu.put("icon", "el-icon-edit");
+			menuList.add(questionMenu);
+			
+			// 学生选课管理
+			Map<String, Object> xuankeMenu = new HashMap<>();
+			xuankeMenu.put("menuId", "7");
+			xuankeMenu.put("name", "学生选课管理");
+			xuankeMenu.put("url", "xueshengxuanke");
+			xuankeMenu.put("icon", "el-icon-tickets");
+			menuList.add(xuankeMenu);
+			
+			// 学生作业管理
+			Map<String, Object> xueshengzuoyeMenu = new HashMap<>();
+			xueshengzuoyeMenu.put("menuId", "8");
+			xueshengzuoyeMenu.put("name", "学生作业管理");
+			xueshengzuoyeMenu.put("url", "xueshengzuoye");
+			xueshengzuoyeMenu.put("icon", "el-icon-document");
+			menuList.add(xueshengzuoyeMenu);
+			
+			// 学生成绩管理
+			Map<String, Object> chengjiMenu = new HashMap<>();
+			chengjiMenu.put("menuId", "9");
+			chengjiMenu.put("name", "学生成绩管理");
+			chengjiMenu.put("url", "xueshengchengji");
+			chengjiMenu.put("icon", "el-icon-data-line");
+			menuList.add(chengjiMenu);
+			
+			// 考试记录管理
+			Map<String, Object> examRecordMenu = new HashMap<>();
+			examRecordMenu.put("menuId", "10");
+			examRecordMenu.put("name", "考试记录管理");
+			examRecordMenu.put("url", "examrecord");
+			examRecordMenu.put("icon", "el-icon-document-checked");
+			menuList.add(examRecordMenu);
+			
+			// 错题本管理
+			Map<String, Object> failRecordMenu = new HashMap<>();
+			failRecordMenu.put("menuId", "11");
+			failRecordMenu.put("name", "错题本管理");
+			failRecordMenu.put("url", "examfailrecord");
+			failRecordMenu.put("icon", "el-icon-warning");
+			menuList.add(failRecordMenu);
+			
+		} else if ("xuesheng".equals(tableName) || "学生".equals(role) || "STUDENT".equals(role)) {
+			// 学生权限菜单
+			// 课程信息（只读）
+			Map<String, Object> kechengMenu = new HashMap<>();
+			kechengMenu.put("menuId", "1");
+			kechengMenu.put("name", "课程信息");
+			kechengMenu.put("url", "kechengxinxi");
+			kechengMenu.put("icon", "el-icon-notebook-2");
+			menuList.add(kechengMenu);
+			
+			// 课程作业（只读）
+			Map<String, Object> zuoyeMenu = new HashMap<>();
+			zuoyeMenu.put("menuId", "2");
+			zuoyeMenu.put("name", "课程作业");
+			zuoyeMenu.put("url", "kechengzuoye");
+			zuoyeMenu.put("icon", "el-icon-edit-outline");
+			menuList.add(zuoyeMenu);
+			
+			// 学生选课
+			Map<String, Object> xuankeMenu = new HashMap<>();
+			xuankeMenu.put("menuId", "3");
+			xuankeMenu.put("name", "我的选课");
+			xuankeMenu.put("url", "xueshengxuanke");
+			xuankeMenu.put("icon", "el-icon-tickets");
+			menuList.add(xuankeMenu);
+			
+			// 学生作业
+			Map<String, Object> xueshengzuoyeMenu = new HashMap<>();
+			xueshengzuoyeMenu.put("menuId", "4");
+			xueshengzuoyeMenu.put("name", "我的作业");
+			xueshengzuoyeMenu.put("url", "xueshengzuoye");
+			xueshengzuoyeMenu.put("icon", "el-icon-document");
+			menuList.add(xueshengzuoyeMenu);
+			
+			// 学生成绩
+			Map<String, Object> chengjiMenu = new HashMap<>();
+			chengjiMenu.put("menuId", "5");
+			chengjiMenu.put("name", "我的成绩");
+			chengjiMenu.put("url", "xueshengchengji");
+			chengjiMenu.put("icon", "el-icon-data-line");
+			menuList.add(chengjiMenu);
+			
+			// 考试记录
+			Map<String, Object> examRecordMenu = new HashMap<>();
+			examRecordMenu.put("menuId", "6");
+			examRecordMenu.put("name", "考试记录");
+			examRecordMenu.put("url", "examrecord");
+			examRecordMenu.put("icon", "el-icon-document-checked");
+			menuList.add(examRecordMenu);
+			
+			// 错题本
+			Map<String, Object> failRecordMenu = new HashMap<>();
+			failRecordMenu.put("menuId", "7");
+			failRecordMenu.put("name", "错题本");
+			failRecordMenu.put("url", "examfailrecord");
+			failRecordMenu.put("icon", "el-icon-warning");
+			menuList.add(failRecordMenu);
+			
+			// 我的收藏
+			Map<String, Object> storeupMenu = new HashMap<>();
+			storeupMenu.put("menuId", "8");
+			storeupMenu.put("name", "我的收藏");
+			storeupMenu.put("url", "storeup");
+			storeupMenu.put("icon", "el-icon-star-on");
+			menuList.add(storeupMenu);
+		}
 		
 		return R.ok().put("data", menuList);
 	}

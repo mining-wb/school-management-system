@@ -79,6 +79,21 @@ export default {
           ]
         },
         {
+          name: '评论管理',
+          path: '/comment',
+          icon: 'el-icon-chat-line-square',
+          children: [
+            {
+              name: '课程评论',
+              path: '/discusskechengxinxi'
+            },
+            {
+              name: '作业评论',
+              path: '/discusskechengzuoye'
+            }
+          ]
+        },
+        {
           name: '考试管理',
           path: '/exam',
           icon: 'el-icon-edit-outline',
