@@ -121,7 +121,7 @@
                     <div  :style='{"padding":"10px","boxShadow":"0 0 6px","margin":"0 0 10px 0","borderColor":"rgba(255, 0, 0, 0.3)","backgroundColor":"#fff","borderRadius":"4px","borderWidth":"0 0 1px 0","borderStyle":"solid"}' class="layui-form-item" pane>
 						<label  :style='{"width":"110px","padding":"0 12px 0 0","fontSize":"14px","color":"#333","textAlign":"left"}' class="layui-form-label">课程章节：</label>
 						<div class="layui-input-block">
-							<input :style='{"padding":"0 12px","boxShadow":"0 0 6px ","borderColor":"#DCDFE6","backgroundColor":"#fff","color":"#333","borderRadius":"4px","textAlign":"left","borderWidth":"1px","fontSize":"14px","borderStyle":"solid","height":"40px"}' v-model="detail.kechengzhangjie" type="text" :readonly="ro.kechengzhangjie" name="kechengzhangjie" id="kechengzhangjie" autocomplete="off" class="layui-input">
+							<input :style='{"padding":"0 12px","boxShadow":"0 0 6px ","borderColor":"#DCDFE6","backgroundColor":"#f5f5f5","color":"#333","borderRadius":"4px","textAlign":"left","borderWidth":"1px","fontSize":"14px","borderStyle":"solid","height":"40px"}' v-model="detail.kechengzhangjie" type="text" readonly name="kechengzhangjie" id="kechengzhangjie" autocomplete="off" class="layui-input">
 						</div>
 					</div>
                     <div :style='{"padding":"10px","boxShadow":"0 0 6px","margin":"0 0 10px 0","borderColor":"rgba(255, 0, 0, 0.3)","backgroundColor":"#fff","borderRadius":"4px","borderWidth":"0 0 1px 0","borderStyle":"solid"}' class="layui-form-item" pane>
@@ -131,7 +131,7 @@
 								<img id="kechengtupianImg" style="width: 100px;height: 100px;border-radius: 50%;border: 2px solid #EEEEEE;" :src="detail.kechengtupian">
 								<input type="hidden" :value="detail.kechengtupian" id="kechengtupian" name="kechengtupian" />
 							</div>
-							<button v-if="!ro.kechengtupian" :style='{"padding":"0 10px","boxShadow":"0 0 6px rgba(255,0,0,.5)","margin":"0 10px 0 0","borderColor":"#ccc","backgroundColor":"rgba(219, 90, 107, 1)","color":"#fff","borderRadius":"8px","borderWidth":"0","width":"auto","fontSize":"14px","borderStyle":"solid","height":"44px"}' type="button" class="layui-btn btn-theme" id="kechengtupianUpload">
+							<button v-if="!ro.kechengtupian" :style='{"padding":"0 10px","boxShadow":"0 0 6px rgba(0,255,0,.5)","margin":"0 10px 0 0","borderColor":"#ccc","backgroundColor":"rgba(40, 167, 69, 1)","color":"#fff","borderRadius":"8px","borderWidth":"0","width":"auto","fontSize":"14px","borderStyle":"solid","height":"44px"}' type="button" class="layui-btn btn-theme" id="kechengtupianUpload">
 								<i v-if="true" :style='{"color":"#fff","show":true,"fontSize":"14px"}' class="layui-icon">&#xe67c;</i>上传课程图片
 							</button>
 						</div>
@@ -139,13 +139,13 @@
                     <div  :style='{"padding":"10px","boxShadow":"0 0 6px","margin":"0 0 10px 0","borderColor":"rgba(255, 0, 0, 0.3)","backgroundColor":"#fff","borderRadius":"4px","borderWidth":"0 0 1px 0","borderStyle":"solid"}' class="layui-form-item" pane>
 						<label  :style='{"width":"110px","padding":"0 12px 0 0","fontSize":"14px","color":"#333","textAlign":"left"}' class="layui-form-label">教师工号：</label>
 						<div class="layui-input-block">
-							<input :style='{"padding":"0 12px","boxShadow":"0 0 6px ","borderColor":"#DCDFE6","backgroundColor":"#fff","color":"#333","borderRadius":"4px","textAlign":"left","borderWidth":"1px","fontSize":"14px","borderStyle":"solid","height":"40px"}' v-model="detail.jiaoshigonghao" type="text" :readonly="ro.jiaoshigonghao" name="jiaoshigonghao" id="jiaoshigonghao" autocomplete="off" class="layui-input">
+							<input :style='{"padding":"0 12px","boxShadow":"0 0 6px ","borderColor":"#DCDFE6","backgroundColor":"#f5f5f5","color":"#333","borderRadius":"4px","textAlign":"left","borderWidth":"1px","fontSize":"14px","borderStyle":"solid","height":"40px"}' v-model="detail.jiaoshigonghao" type="text" readonly name="jiaoshigonghao" id="jiaoshigonghao" autocomplete="off" class="layui-input">
 						</div>
 					</div>
                     <div  :style='{"padding":"10px","boxShadow":"0 0 6px","margin":"0 0 10px 0","borderColor":"rgba(255, 0, 0, 0.3)","backgroundColor":"#fff","borderRadius":"4px","borderWidth":"0 0 1px 0","borderStyle":"solid"}' class="layui-form-item" pane>
 						<label  :style='{"width":"110px","padding":"0 12px 0 0","fontSize":"14px","color":"#333","textAlign":"left"}' class="layui-form-label">教师姓名：</label>
 						<div class="layui-input-block">
-							<input :style='{"padding":"0 12px","boxShadow":"0 0 6px ","borderColor":"#DCDFE6","backgroundColor":"#fff","color":"#333","borderRadius":"4px","textAlign":"left","borderWidth":"1px","fontSize":"14px","borderStyle":"solid","height":"40px"}' v-model="detail.jiaoshixingming" type="text" :readonly="ro.jiaoshixingming" name="jiaoshixingming" id="jiaoshixingming" autocomplete="off" class="layui-input">
+							<input :style='{"padding":"0 12px","boxShadow":"0 0 6px ","borderColor":"#DCDFE6","backgroundColor":"#f5f5f5","color":"#333","borderRadius":"4px","textAlign":"left","borderWidth":"1px","fontSize":"14px","borderStyle":"solid","height":"40px"}' v-model="detail.jiaoshixingming" type="text" readonly name="jiaoshixingming" id="jiaoshixingming" autocomplete="off" class="layui-input">
 						</div>
 					</div>
                     <div :style='{"padding":"10px","boxShadow":"0 0 6px","margin":"0 0 10px 0","borderColor":"rgba(255, 0, 0, 0.3)","backgroundColor":"#fff","borderRadius":"4px","borderWidth":"0 0 1px 0","borderStyle":"solid"}' class="layui-form-item" pane>
@@ -157,7 +157,7 @@
 								</video>
 								<input type="hidden" :value="detail.kechengshipin" id="kechengshipin" name="kechengshipin" />
 							</div>
-							<button :style='{"padding":"0 10px","boxShadow":"0 0 6px rgba(255,0,0,.5)","margin":"0 10px 0 0","borderColor":"#ccc","backgroundColor":"rgba(219, 90, 107, 1)","color":"#fff","borderRadius":"8px","borderWidth":"0","width":"auto","fontSize":"14px","borderStyle":"solid","height":"44px"}' type="button" class="layui-btn btn-theme" id="kechengshipinUpload">
+							<button :style='{"padding":"0 10px","boxShadow":"0 0 6px rgba(0,255,0,.5)","margin":"0 10px 0 0","borderColor":"#ccc","backgroundColor":"rgba(40, 167, 69, 1)","color":"#fff","borderRadius":"8px","borderWidth":"0","width":"auto","fontSize":"14px","borderStyle":"solid","height":"44px"}' type="button" class="layui-btn btn-theme" id="kechengshipinUpload">
 								<i v-if="true"  :style='{"color":"#fff","show":true,"fontSize":"14px"}' class="layui-icon">&#xe67c;</i>上传学习视频
 							</button>
 						</div>
@@ -166,7 +166,7 @@
 						<label  :style='{"width":"110px","padding":"0 12px 0 0","fontSize":"14px","color":"#333","textAlign":"left"}' class="layui-form-label">课程课件：</label>
 						<div class="layui-input-inline">
 							<input type="hidden" :value="detail.kechengkejian" id="kechengkejian" name="kechengkejian" />
-                            <button :style='{"padding":"0 10px","boxShadow":"0 0 6px rgba(255,0,0,.5)","margin":"0 10px 0 0","borderColor":"#ccc","backgroundColor":"rgba(219, 90, 107, 1)","color":"#fff","borderRadius":"8px","borderWidth":"0","width":"auto","fontSize":"14px","borderStyle":"solid","height":"44px"}' type="button" class="layui-btn btn-theme" id="kechengkejianUpload">
+                            <button :style='{"padding":"0 10px","boxShadow":"0 0 6px rgba(0,255,0,.5)","margin":"0 10px 0 0","borderColor":"#ccc","backgroundColor":"rgba(40, 167, 69, 1)","color":"#fff","borderRadius":"8px","borderWidth":"0","width":"auto","fontSize":"14px","borderStyle":"solid","height":"44px"}' type="button" class="layui-btn btn-theme" id="kechengkejianUpload">
 								<i v-if="true"  :style='{"color":"#fff","show":true,"fontSize":"14px"}' class="layui-icon">&#xe67c;</i>上学习资料
 							</button>
 							<a :style='{"padding":"0 10px","boxShadow":"0 0 6px ","margin":"0 10px 0 0","borderColor":"#ccc","backgroundColor":"rgba(0, 224, 158, 1)","color":"rgba(224, 240, 233, 1)","borderRadius":"8px","borderWidth":"1px","width":"auto","fontSize":"14px","borderStyle":"solid","height":"44px"}' style="display:block;text-decoration: none;line-height: 44px;" download="课程课件" :href="detail.kechengkejian"><i v-if="true" :style='{"color":"#333","show":true,"fontSize":"14px"}' class="layui-icon layui-icon-download-circle"></i> 点击下载课程课件</a>
@@ -347,14 +347,14 @@
 				});
 
 				// 上传图片
-				var kechengtupianUpload = upload.render({
+				                var kechengtupianUpload = upload.render({
 					//绑定元素
 					elem: '#kechengtupianUpload',
 					//上传接口
 					url: http.baseurl + 'file/upload',
 					// 请求头
 					headers: {
-						Token: sessionStorage.getItem('Token')
+						Token: sessionStorage.getItem('Token') || 'anonymous'
 					},
 					// 允许上传时校验的文件类型
 					accept: 'images',
@@ -400,7 +400,7 @@
 					url: http.baseurl + 'file/upload',
 					// 请求头
 					headers: {
-						Token: sessionStorage.getItem('Token')
+						Token: sessionStorage.getItem('Token') || 'anonymous'
 					},
 					// 允许上传时校验的文件类型
 					accept: 'video',
@@ -445,7 +445,7 @@
 					url: http.baseurl + 'file/upload',
 					// 请求头
 					headers: {
-						Token: sessionStorage.getItem('Token')
+						Token: sessionStorage.getItem('Token') || 'anonymous'
 					},
 					// 允许上传时校验的文件类型
 					accept: 'file',

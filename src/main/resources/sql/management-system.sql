@@ -77,9 +77,9 @@ CREATE TABLE `config`  (
 -- ----------------------------
 -- Records of config
 -- ----------------------------
-INSERT INTO `config` VALUES (1, 'picture1', 'http://localhost:8080/management-system/upload/picture1.jpg');
-INSERT INTO `config` VALUES (2, 'picture2', 'http://localhost:8080/management-system/upload/picture2.jpg');
-INSERT INTO `config` VALUES (3, 'picture3', 'http://localhost:8080/management-system/upload/picture3.jpg');
+INSERT INTO `config` VALUES (1, 'picture1', 'http://192.168.197.40:8080/management-system/upload/picture1.jpg');
+INSERT INTO `config` VALUES (2, 'picture2', 'http://192.168.197.40:8080/management-system/upload/picture2.jpg');
+INSERT INTO `config` VALUES (3, 'picture3', 'http://192.168.197.40:8080/management-system/upload/picture3.jpg');
 INSERT INTO `config` VALUES (6, 'homepage', NULL);
 
 -- ----------------------------
@@ -256,12 +256,12 @@ CREATE TABLE `jiaoshi`  (
 -- ----------------------------
 -- Records of jiaoshi
 -- ----------------------------
-INSERT INTO `jiaoshi` VALUES (11, '2025-01-15 11:06:15', '教师1', '123456', '教师姓名1', '女', 'http://localhost:8080/management-system/upload/jiaoshi_zhaopian1.jpg', '职称1', '13823888881', '773890001@qq.com');
-INSERT INTO `jiaoshi` VALUES (12, '2025-01-15 11:06:15', '教师2', '123456', '教师姓名2', '女', 'http://localhost:8080/management-system//upload/jiaoshi_zhaopian2.jpg', '职称2', '13823888882', '773890002@qq.com');
-INSERT INTO `jiaoshi` VALUES (13, '2025-01-15 11:06:15', '教师3', '123456', '教师姓名3', '男', 'http://localhost:8080/management-system//upload/jiaoshi_zhaopian3.jpg', '职称3', '13823888883', '773890003@qq.com');
-INSERT INTO `jiaoshi` VALUES (14, '2025-01-15 11:06:15', '教师4', '123456', '教师姓名4', '男', 'http://localhost:8080/management-system//upload/jiaoshi_zhaopian4.jpg', '职称4', '13823888884', '773890004@qq.com');
-INSERT INTO `jiaoshi` VALUES (15, '2025-01-15 11:06:15', '教师5', '123456', '教师姓名5', '男', 'http://localhost:8080/management-system//upload/jiaoshi_zhaopian5.jpg', '职称5', '13823888885', '773890005@qq.com');
-INSERT INTO `jiaoshi` VALUES (16, '2025-01-15 11:06:15', '教师6', '123456', '教师姓名6', '男', 'http://localhost:8080/management-system/upload/jiaoshi_zhaopian6.jpg', '职称6', '13823888886', '773890006@qq.com');
+INSERT INTO `jiaoshi` VALUES (11, '2025-01-15 11:06:15', '教师1', '123456', '教师姓名1', '女', 'http://192.168.197.40:8080/management-system/upload/jiaoshi_zhaopian1.jpg', '职称1', '13823888881', '773890001@qq.com');
+INSERT INTO `jiaoshi` VALUES (12, '2025-01-15 11:06:15', '教师2', '123456', '教师姓名2', '女', 'http://192.168.197.40:8080/management-system/upload/jiaoshi_zhaopian2.jpg', '职称2', '13823888882', '773890002@qq.com');
+INSERT INTO `jiaoshi` VALUES (13, '2025-01-15 11:06:15', '教师3', '123456', '教师姓名3', '男', 'http://192.168.197.40:8080/management-system/upload/jiaoshi_zhaopian3.jpg', '职称3', '13823888883', '773890003@qq.com');
+INSERT INTO `jiaoshi` VALUES (14, '2025-01-15 11:06:15', '教师4', '123456', '教师姓名4', '男', 'http://192.168.197.40:8080/management-system/upload/jiaoshi_zhaopian4.jpg', '职称4', '13823888884', '773890004@qq.com');
+INSERT INTO `jiaoshi` VALUES (15, '2025-01-15 11:06:15', '教师5', '123456', '教师姓名5', '男', 'http://192.168.197.40:8080/management-system/upload/jiaoshi_zhaopian5.jpg', '职称5', '13823888885', '773890005@qq.com');
+INSERT INTO `jiaoshi` VALUES (16, '2025-01-15 11:06:15', '教师6', '123456', '教师姓名6', '男', 'http://192.168.197.40:8080/management-system/upload/jiaoshi_zhaopian6.jpg', '职称6', '13823888886', '773890006@qq.com');
 INSERT INTO `jiaoshi` VALUES (1618458218595, '2025-01-15 11:43:38', '000', '000', '李老师', NULL, NULL, '助教', '16459878652', '12@265.com');
 
 -- ----------------------------
@@ -288,12 +288,12 @@ CREATE TABLE `kechengxinxi`  (
 -- ----------------------------
 -- Records of kechengxinxi
 -- ----------------------------
-INSERT INTO `kechengxinxi` VALUES (31, '2025-01-15 11:06:15', '课程章节1', '班级名称1', 'http://localhost:8080/management-system/upload/kechengxinxi_kechengtupian1.jpg', 'http://localhost:8080/management-system/upload/1618457679300.mp4', '<p><img src=\"http://localhost:8080/management-system/upload/1618457661297.jpg\"></p>', 'http://localhost:8080/management-system/upload/1618457667208.docx', '教师1', '教师姓名1', '773890001@qq.com', '2025-07-05 18:42:26', 12);
-INSERT INTO `kechengxinxi` VALUES (32, '2025-01-15 11:06:15', '课程章节2', '班级名称2', 'http://localhost:8080/management-system/upload/kechengxinxi_kechengtupian2.jpg', 'http://localhost:8080/management-system/upload/1618457707739.mp4', '<p><img src=\"http://localhost:8080/management-system/upload/1618457722050.jpeg\"></p>', 'http://localhost:8080/management-system/upload/1618457711548.docx', '教师工号2', '教师姓名2', '773890002@qq.com', '2025-07-05 11:56:00', 7);
-INSERT INTO `kechengxinxi` VALUES (33, '2025-01-15 11:06:15', '课程章节3', '班级名称3', 'http://localhost:8080/management-system/upload/kechengxinxi_kechengtupian3.jpg', '', '课程详情3', '', '教师工号3', '教师姓名3', '773890003@qq.com', '2025-01-15 11:06:15', 3);
-INSERT INTO `kechengxinxi` VALUES (34, '2025-01-15 11:06:15', '课程章节4', '班级名称4', 'http://localhost:8080/management-system/upload/kechengxinxi_kechengtupian4.jpg', '', '课程详情4', '', '教师工号4', '教师姓名4', '773890004@qq.com', '2025-01-15 11:06:15', 4);
-INSERT INTO `kechengxinxi` VALUES (35, '2025-01-15 11:06:15', '课程章节5', '班级名称5', 'http://localhost:8080/management-system/upload/kechengxinxi_kechengtupian5.jpg', '', '课程详情5', '', '教师工号5', '教师姓名5', '773890005@qq.com', '2025-01-15 11:06:15', 5);
-INSERT INTO `kechengxinxi` VALUES (36, '2025-01-15 11:06:15', '课程章节6', '班级名称6', 'http://localhost:8080/management-system/upload/kechengxinxi_kechengtupian6.jpg', '', '课程详情6', '', '教师工号6', '教师姓名6', '773890006@qq.com', '2025-01-15 11:06:15', 6);
+INSERT INTO `kechengxinxi` VALUES (31, '2025-01-15 11:06:15', '课程章节1', '班级名称1', 'http://192.168.197.40:8080/management-system/upload/kechengxinxi_kechengtupian1.jpg', 'http://192.168.197.40:8080/management-system/upload/1618457679300.mp4', '<p><img src=\"http://192.168.197.40:8080/management-system/upload/1618457661297.jpg\"></p>', 'http://192.168.197.40:8080/management-system/upload/1618457667208.docx', '教师1', '教师姓名1', '773890001@qq.com', '2025-07-05 18:42:26', 12);
+INSERT INTO `kechengxinxi` VALUES (32, '2025-01-15 11:06:15', '课程章节2', '班级名称2', 'http://192.168.197.40:8080/management-system/upload/kechengxinxi_kechengtupian2.jpg', 'http://192.168.197.40:8080/management-system/upload/1618457707739.mp4', '<p><img src=\"http://192.168.197.40:8080/management-system/upload/1618457722050.jpeg\"></p>', 'http://192.168.197.40:8080/management-system/upload/1618457711548.docx', '教师工号2', '教师姓名2', '773890002@qq.com', '2025-07-05 11:56:00', 7);
+INSERT INTO `kechengxinxi` VALUES (33, '2025-01-15 11:06:15', '课程章节3', '班级名称3', 'http://192.168.197.40:8080/management-system/upload/kechengxinxi_kechengtupian3.jpg', '', '课程详情3', '', '教师工号3', '教师姓名3', '773890003@qq.com', '2025-01-15 11:06:15', 3);
+INSERT INTO `kechengxinxi` VALUES (34, '2025-01-15 11:06:15', '课程章节4', '班级名称4', 'http://192.168.197.40:8080/management-system/upload/kechengxinxi_kechengtupian4.jpg', '', '课程详情4', '', '教师工号4', '教师姓名4', '773890004@qq.com', '2025-01-15 11:06:15', 4);
+INSERT INTO `kechengxinxi` VALUES (35, '2025-01-15 11:06:15', '课程章节5', '班级名称5', 'http://192.168.197.40:8080/management-system/upload/kechengxinxi_kechengtupian5.jpg', '', '课程详情5', '', '教师工号5', '教师姓名5', '773890005@qq.com', '2025-01-15 11:06:15', 5);
+INSERT INTO `kechengxinxi` VALUES (36, '2025-01-15 11:06:15', '课程章节6', '班级名称6', 'http://192.168.197.40:8080/management-system/upload/kechengxinxi_kechengtupian6.jpg', '', '课程详情6', '', '教师工号6', '教师姓名6', '773890006@qq.com', '2025-01-15 11:06:15', 6);
 
 -- ----------------------------
 -- Table structure for kechengzuoye
@@ -319,12 +319,12 @@ CREATE TABLE `kechengzuoye`  (
 -- ----------------------------
 -- Records of kechengzuoye
 -- ----------------------------
-INSERT INTO `kechengzuoye` VALUES (41, '2025-01-15 11:06:15', '作业名称1', '课程章节1', '班级名称1', 'http://localhost:8080/management-system/upload/kechengzuoye_zuoyetupian1.jpg', '作业要求1', '<p>主观题目1</p>', '2025-01-15', 'http://localhost:8080/management-system/upload/1618457732960.docx', '教师1', '教师姓名1', '773890001@qq.com');
-INSERT INTO `kechengzuoye` VALUES (42, '2025-01-15 11:06:15', '作业名称2', '课程章节2', '班级名称2', 'http://localhost:8080/management-system/upload/kechengzuoye_zuoyetupian2.jpg', '作业要求2', '主观题目2', '2025-01-15', '', '教师工号2', '教师姓名2', '773890002@qq.com');
-INSERT INTO `kechengzuoye` VALUES (43, '2025-01-15 11:06:15', '作业名称3', '课程章节3', '班级名称3', 'http://localhost:8080/management-system/upload/kechengzuoye_zuoyetupian3.jpg', '作业要求3', '主观题目3', '2025-01-15', '', '教师工号3', '教师姓名3', '773890003@qq.com');
-INSERT INTO `kechengzuoye` VALUES (44, '2025-01-15 11:06:15', '作业名称4', '课程章节4', '班级名称4', 'http://localhost:8080/management-system/upload/kechengzuoye_zuoyetupian4.jpg', '作业要求4', '主观题目4', '2025-01-15', '', '教师工号4', '教师姓名4', '773890004@qq.com');
-INSERT INTO `kechengzuoye` VALUES (45, '2025-01-15 11:06:15', '作业名称5', '课程章节5', '班级名称5', 'http://localhost:8080/management-system/upload/kechengzuoye_zuoyetupian5.jpg', '作业要求5', '主观题目5', '2025-01-15', '', '教师工号5', '教师姓名5', '773890005@qq.com');
-INSERT INTO `kechengzuoye` VALUES (46, '2025-01-15 11:06:15', '作业名称6', '课程章节6', '班级名称6', 'http://localhost:8080/management-system/upload/kechengzuoye_zuoyetupian6.jpg', '作业要求6', '主观题目6', '2025-01-15', '', '教师工号6', '教师姓名6', '773890006@qq.com');
+INSERT INTO `kechengzuoye` VALUES (41, '2025-01-15 11:06:15', '作业名称1', '课程章节1', '班级名称1', 'http://192.168.197.40:8080/management-system/upload/kechengzuoye_zuoyetupian1.jpg', '作业要求1', '<p>主观题目1</p>', '2025-01-15', 'http://192.168.197.40:8080/management-system/upload/1618457732960.docx', '教师1', '教师姓名1', '773890001@qq.com');
+INSERT INTO `kechengzuoye` VALUES (42, '2025-01-15 11:06:15', '作业名称2', '课程章节2', '班级名称2', 'http://192.168.197.40:8080/management-system/upload/kechengzuoye_zuoyetupian2.jpg', '作业要求2', '主观题目2', '2025-01-15', '', '教师工号2', '教师姓名2', '773890002@qq.com');
+INSERT INTO `kechengzuoye` VALUES (43, '2025-01-15 11:06:15', '作业名称3', '课程章节3', '班级名称3', 'http://192.168.197.40:8080/management-system/upload/kechengzuoye_zuoyetupian3.jpg', '作业要求3', '主观题目3', '2025-01-15', '', '教师工号3', '教师姓名3', '773890003@qq.com');
+INSERT INTO `kechengzuoye` VALUES (44, '2025-01-15 11:06:15', '作业名称4', '课程章节4', '班级名称4', 'http://192.168.197.40:8080/management-system/upload/kechengzuoye_zuoyetupian4.jpg', '作业要求4', '主观题目4', '2025-01-15', '', '教师工号4', '教师姓名4', '773890004@qq.com');
+INSERT INTO `kechengzuoye` VALUES (45, '2025-01-15 11:06:15', '作业名称5', '课程章节5', '班级名称5', 'http://192.168.197.40:8080/management-system/upload/kechengzuoye_zuoyetupian5.jpg', '作业要求5', '主观题目5', '2025-01-15', '', '教师工号5', '教师姓名5', '773890005@qq.com');
+INSERT INTO `kechengzuoye` VALUES (46, '2025-01-15 11:06:15', '作业名称6', '课程章节6', '班级名称6', 'http://192.168.197.40:8080/management-system/upload/kechengzuoye_zuoyetupian6.jpg', '作业要求6', '主观题目6', '2025-01-15', '', '教师工号6', '教师姓名6', '773890006@qq.com');
 
 -- ----------------------------
 -- Table structure for mfa_config
@@ -390,10 +390,10 @@ CREATE TABLE `news`  (
 -- ----------------------------
 -- Records of news
 -- ----------------------------
-INSERT INTO `news` VALUES (121, '2025-01-15 11:06:15', '2025年夏季实训', '关于2025年夏季实训的相关通知', 'http://localhost:8080/management-system/upload/news_spring2025.jpg', '<p>各位同学：</p><p>2025年夏季实训将于2025年6月25日开始，请各位同学及时抵达。</p>');
-INSERT INTO `news` VALUES (122, '2025-01-15 11:06:15', '实训环境安排通知', '关于实训教学及住宿环境安排', 'http://localhost:8080/management-system/upload/news_picture1.jpg', '<p>各位同学：</p><p>实训环境如图。</p>');
-INSERT INTO `news` VALUES (123, '2025-01-15 11:06:15', '教师培训通知', '关于教师教学技能培训的通知', 'http://localhost:8080/management-system/upload/news_teacher_training.jpg', '<p>各位教师：</p><p>本期培训即将开始</p>');
-INSERT INTO `news` VALUES (1618458562469, '2025-01-15 11:49:21', '这里添加新的公告信息', '11111111', 'http://localhost:8080/management-system/upload/1618458548625.jpg', '<p><img src=\"http://localhost:8080/management-system/upload/1618458551719.jpg\">等会演示未登录状态的跳转</p>');
+INSERT INTO `news` VALUES (121, '2025-01-15 11:06:15', '2025年夏季实训', '关于2025年夏季实训的相关通知', 'http://192.168.197.40:8080/management-system/upload/news_spring2025.jpg', '<p>各位同学：</p><p>2025年夏季实训将于2025年6月25日开始，请各位同学及时抵达。</p>');
+INSERT INTO `news` VALUES (122, '2025-01-15 11:06:15', '实训环境安排通知', '关于实训教学及住宿环境安排', 'http://192.168.197.40:8080/management-system/upload/news_picture1.jpg', '<p>各位同学：</p><p>实训环境如图。</p>');
+INSERT INTO `news` VALUES (123, '2025-01-15 11:06:15', '教师培训通知', '关于教师教学技能培训的通知', 'http://192.168.197.40:8080/management-system/upload/news_teacher_training.jpg', '<p>各位教师：</p><p>本期培训即将开始</p>');
+INSERT INTO `news` VALUES (1618458562469, '2025-01-15 11:49:21', '这里添加新的公告信息', '11111111', 'http://192.168.197.40:8080/management-system/upload/1618458548625.jpg', '<p><img src=\"http://192.168.197.40:8080/management-system/upload/1618458551719.jpg\">等会演示未登录状态的跳转</p>');
 
 -- ----------------------------
 -- Table structure for permission
@@ -834,8 +834,8 @@ CREATE TABLE `storeup`  (
 -- ----------------------------
 -- Records of storeup
 -- ----------------------------
-INSERT INTO `storeup` VALUES (1618458030851, '2025-01-15 11:40:30', 1618457931834, 31, 'kechengxinxi', '课程章节1', 'http://localhost:8080/management-system/upload/kechengxinxi_kechengtupian1.jpg');
-INSERT INTO `storeup` VALUES (1618458052366, '2025-01-15 11:40:52', 1618457931834, 32, 'kechengxinxi', '课程章节2', 'http://localhost:8080/management-system/upload/kechengxinxi_kechengtupian2.jpg');
+INSERT INTO `storeup` VALUES (1618458030851, '2025-01-15 11:40:30', 1618457931834, 31, 'kechengxinxi', '课程章节1', 'http://192.168.197.40:8080/management-system/upload/kechengxinxi_kechengtupian1.jpg');
+INSERT INTO `storeup` VALUES (1618458052366, '2025-01-15 11:40:52', 1618457931834, 32, 'kechengxinxi', '课程章节2', 'http://192.168.197.40:8080/management-system/upload/kechengxinxi_kechengtupian2.jpg');
 
 -- ----------------------------
 -- Table structure for token
@@ -950,13 +950,13 @@ CREATE TABLE `xuesheng`  (
 -- ----------------------------
 -- Records of xuesheng
 -- ----------------------------
-INSERT INTO `xuesheng` VALUES (21, '2025-01-15 11:06:15', '学生1', '123456', '学生姓名1', '男', 'http://localhost:8080/management-system/upload/xuesheng_touxiang1.jpg', '13823888881', '班级1', '773890001@qq.com');
-INSERT INTO `xuesheng` VALUES (22, '2025-01-15 11:06:15', '学生2', '123456', '学生姓名2', '男', 'http://localhost:8080/management-system/upload/xuesheng_touxiang2.jpg', '13823888882', '班级2', '773890002@qq.com');
-INSERT INTO `xuesheng` VALUES (23, '2025-01-15 11:06:15', '学生3', '123456', '学生姓名3', '男', 'http://localhost:8080/management-system/upload/xuesheng_touxiang3.jpg', '13823888883', '班级3', '773890003@qq.com');
-INSERT INTO `xuesheng` VALUES (24, '2025-01-15 11:06:15', '学生4', '123456', '学生姓名4', '男', 'http://localhost:8080/management-system/upload/xuesheng_touxiang4.jpg', '13823888884', '班级4', '773890004@qq.com');
-INSERT INTO `xuesheng` VALUES (25, '2025-01-15 11:06:15', '学生5', '123456', '学生姓名5', '男', 'http://localhost:8080/management-system/upload/xuesheng_touxiang5.jpg', '13823888885', '班级5', '773890005@qq.com');
-INSERT INTO `xuesheng` VALUES (26, '2025-01-15 11:06:15', '学生6', '123456', '学生姓名6', '男', 'http://localhost:8080/management-system/upload/xuesheng_touxiang6.jpg', '13823888886', '班级6', '773890006@qq.com');
-INSERT INTO `xuesheng` VALUES (1618457931834, '2025-01-15 11:38:51', '001', '001', '小吴', '男', 'http://localhost:8080/management-system/upload/1618457945389.jpeg', '13456545981', '一班', '16@12.com');
+INSERT INTO `xuesheng` VALUES (21, '2025-01-15 11:06:15', '学生1', '123456', '学生姓名1', '男', 'http://192.168.197.40:8080/management-system/upload/xuesheng_touxiang1.jpg', '13823888881', '班级1', '773890001@qq.com');
+INSERT INTO `xuesheng` VALUES (22, '2025-01-15 11:06:15', '学生2', '123456', '学生姓名2', '男', 'http://192.168.197.40:8080/management-system/upload/xuesheng_touxiang2.jpg', '13823888882', '班级2', '773890002@qq.com');
+INSERT INTO `xuesheng` VALUES (23, '2025-01-15 11:06:15', '学生3', '123456', '学生姓名3', '男', 'http://192.168.197.40:8080/management-system/upload/xuesheng_touxiang3.jpg', '13823888883', '班级3', '773890003@qq.com');
+INSERT INTO `xuesheng` VALUES (24, '2025-01-15 11:06:15', '学生4', '123456', '学生姓名4', '男', 'http://192.168.197.40:8080/management-system/upload/xuesheng_touxiang4.jpg', '13823888884', '班级4', '773890004@qq.com');
+INSERT INTO `xuesheng` VALUES (25, '2025-01-15 11:06:15', '学生5', '123456', '学生姓名5', '男', 'http://192.168.197.40:8080/management-system/upload/xuesheng_touxiang5.jpg', '13823888885', '班级5', '773890005@qq.com');
+INSERT INTO `xuesheng` VALUES (26, '2025-01-15 11:06:15', '学生6', '123456', '学生姓名6', '男', 'http://192.168.197.40:8080/management-system/upload/xuesheng_touxiang6.jpg', '13823888886', '班级6', '773890006@qq.com');
+INSERT INTO `xuesheng` VALUES (1618457931834, '2025-01-15 11:38:51', '001', '001', '小吴', '男', 'http://192.168.197.40:8080/management-system/upload/1618457945389.jpeg', '13456545981', '一班', '16@12.com');
 
 -- ----------------------------
 -- Table structure for xueshengchengji
@@ -983,12 +983,12 @@ CREATE TABLE `xueshengchengji`  (
 -- ----------------------------
 -- Records of xueshengchengji
 -- ----------------------------
-INSERT INTO `xueshengchengji` VALUES (71, '2025-01-15 11:06:15', '作业名称1', 'http://localhost:8080/management-system/upload/1618457768775.jpg', 1, 1, 2, '不及格', '成绩评语1', '学号1', '学生姓名1', '班级1', '教师工号1', '教师姓名1');
-INSERT INTO `xueshengchengji` VALUES (72, '2025-01-15 11:06:15', '作业名称2', 'http://localhost:8080/management-system/upload/1618457781629.jpg', 30, 30, 60, '及格', '成绩评语2', '学号2', '学生姓名2', '班级2', '教师工号2', '教师姓名2');
-INSERT INTO `xueshengchengji` VALUES (73, '2025-01-15 11:06:15', '作业名称3', 'http://localhost:8080/management-system/upload/1618457797027.jpg', 3, 3, 6, '良好', '成绩评语3', '学号3', '学生姓名3', '班级3', '教师工号3', '教师姓名3');
-INSERT INTO `xueshengchengji` VALUES (74, '2025-01-15 11:06:15', '作业名称4', 'http://localhost:8080/management-system/upload/1618457809487.jpg', 4, 4, 8, '优秀', '成绩评语4', '学号4', '学生姓名4', '班级4', '教师工号4', '教师姓名4');
-INSERT INTO `xueshengchengji` VALUES (75, '2025-01-15 11:06:15', '作业名称5', 'http://localhost:8080/management-system/upload/1618457819952.jpg', 5, 5, 10, '优秀', '成绩评语5', '学号5', '学生姓名5', '班级5', '教师工号5', '教师姓名5');
-INSERT INTO `xueshengchengji` VALUES (1618458335657, '2025-01-15 11:45:34', '作业名称1', 'http://localhost:8080/management-system/upload/kechengzuoye_zuoyetupian1.jpg', 70, 50, 120, '良好', '这里添加学生的主观题客观题成绩', '001', '小吴', '一班', '教师1', '教师姓名1');
+INSERT INTO `xueshengchengji` VALUES (71, '2025-01-15 11:06:15', '作业名称1', 'http://192.168.197.40:8080/management-system/upload/1618457768775.jpg', 1, 1, 2, '不及格', '成绩评语1', '学号1', '学生姓名1', '班级1', '教师工号1', '教师姓名1');
+INSERT INTO `xueshengchengji` VALUES (72, '2025-01-15 11:06:15', '作业名称2', 'http://192.168.197.40:8080/management-system/upload/1618457781629.jpg', 30, 30, 60, '及格', '成绩评语2', '学号2', '学生姓名2', '班级2', '教师工号2', '教师姓名2');
+INSERT INTO `xueshengchengji` VALUES (73, '2025-01-15 11:06:15', '作业名称3', 'http://192.168.197.40:8080/management-system/upload/1618457797027.jpg', 3, 3, 6, '良好', '成绩评语3', '学号3', '学生姓名3', '班级3', '教师工号3', '教师姓名3');
+INSERT INTO `xueshengchengji` VALUES (74, '2025-01-15 11:06:15', '作业名称4', 'http://192.168.197.40:8080/management-system/upload/1618457809487.jpg', 4, 4, 8, '优秀', '成绩评语4', '学号4', '学生姓名4', '班级4', '教师工号4', '教师姓名4');
+INSERT INTO `xueshengchengji` VALUES (75, '2025-01-15 11:06:15', '作业名称5', 'http://192.168.197.40:8080/management-system/upload/1618457819952.jpg', 5, 5, 10, '优秀', '成绩评语5', '学号5', '学生姓名5', '班级5', '教师工号5', '教师姓名5');
+INSERT INTO `xueshengchengji` VALUES (1618458335657, '2025-01-15 11:45:34', '作业名称1', 'http://192.168.197.40:8080/management-system/upload/kechengzuoye_zuoyetupian1.jpg', 70, 50, 120, '良好', '这里添加学生的主观题客观题成绩', '001', '小吴', '一班', '教师1', '教师姓名1');
 
 -- ----------------------------
 -- Table structure for xueshengxuanke
@@ -1017,13 +1017,13 @@ CREATE TABLE `xueshengxuanke`  (
 -- ----------------------------
 -- Records of xueshengxuanke
 -- ----------------------------
-INSERT INTO `xueshengxuanke` VALUES (51, '2025-01-15 11:06:15', '课程章节1', 'http://localhost:8080/management-system/upload/xueshengxuanke_kechengtupian1.jpg', '教师工号1', '教师姓名1', '', '', '2025-01-15 11:06:15', '选课备注1', '学号1', '学生姓名1', '班级1', '13823888881', '是', '');
-INSERT INTO `xueshengxuanke` VALUES (52, '2025-01-15 11:06:15', '课程章节2', 'http://localhost:8080/management-system/upload/xueshengxuanke_kechengtupian2.jpg', '教师工号2', '教师姓名2', '', '', '2025-01-15 11:06:15', '选课备注2', '学号2', '学生姓名2', '班级2', '13823888882', '是', '');
-INSERT INTO `xueshengxuanke` VALUES (53, '2025-01-15 11:06:15', '课程章节3', 'http://localhost:8080/management-system/upload/xueshengxuanke_kechengtupian3.jpg', '教师工号3', '教师姓名3', '', '', '2025-01-15 11:06:15', '选课备注3', '学号3', '学生姓名3', '班级3', '13823888883', '是', '');
-INSERT INTO `xueshengxuanke` VALUES (54, '2025-01-15 11:06:15', '课程章节4', 'http://localhost:8080/management-system/upload/xueshengxuanke_kechengtupian4.jpg', '教师工号4', '教师姓名4', '', '', '2025-01-15 11:06:15', '选课备注4', '学号4', '学生姓名4', '班级4', '13823888884', '是', '');
-INSERT INTO `xueshengxuanke` VALUES (55, '2025-01-15 11:06:15', '课程章节5', 'http://localhost:8080/management-system/upload/xueshengxuanke_kechengtupian5.jpg', '教师工号5', '教师姓名5', '', '', '2025-01-15 11:06:15', '选课备注5', '学号5', '学生姓名5', '班级5', '13823888885', '是', '');
-INSERT INTO `xueshengxuanke` VALUES (56, '2025-01-15 11:06:15', '课程章节6', 'http://localhost:8080/management-system/upload/xueshengxuanke_kechengtupian6.jpg', '教师工号6', '教师姓名6', '', '', '2025-01-15 11:06:15', '选课备注6', '学号6', '学生姓名6', '班级6', '13823888886', '是', '');
-INSERT INTO `xueshengxuanke` VALUES (1618458037322, '2025-01-15 11:40:36', '课程章节1', 'http://localhost:8080/management-system/upload/kechengxinxi_kechengtupian1.jpg', '教师1', '教师姓名1', 'http://localhost:8080/management-system/upload/1618457679300.mp4', 'http://localhost:8080/management-system/upload/1618457667208.docx', '2025-01-15 11:40:33', '11111', '001', '小吴', '一班', '13456545981', '是', '这里查看回复学生的选课');
+INSERT INTO `xueshengxuanke` VALUES (51, '2025-01-15 11:06:15', '课程章节1', 'http://192.168.197.40:8080/management-system/upload/xueshengxuanke_kechengtupian1.jpg', '教师工号1', '教师姓名1', '', '', '2025-01-15 11:06:15', '选课备注1', '学号1', '学生姓名1', '班级1', '13823888881', '是', '');
+INSERT INTO `xueshengxuanke` VALUES (52, '2025-01-15 11:06:15', '课程章节2', 'http://192.168.197.40:8080/management-system/upload/xueshengxuanke_kechengtupian2.jpg', '教师工号2', '教师姓名2', '', '', '2025-01-15 11:06:15', '选课备注2', '学号2', '学生姓名2', '班级2', '13823888882', '是', '');
+INSERT INTO `xueshengxuanke` VALUES (53, '2025-01-15 11:06:15', '课程章节3', 'http://192.168.197.40:8080/management-system/upload/xueshengxuanke_kechengtupian3.jpg', '教师工号3', '教师姓名3', '', '', '2025-01-15 11:06:15', '选课备注3', '学号3', '学生姓名3', '班级3', '13823888883', '是', '');
+INSERT INTO `xueshengxuanke` VALUES (54, '2025-01-15 11:06:15', '课程章节4', 'http://192.168.197.40:8080/management-system/upload/xueshengxuanke_kechengtupian4.jpg', '教师工号4', '教师姓名4', '', '', '2025-01-15 11:06:15', '选课备注4', '学号4', '学生姓名4', '班级4', '13823888884', '是', '');
+INSERT INTO `xueshengxuanke` VALUES (55, '2025-01-15 11:06:15', '课程章节5', 'http://192.168.197.40:8080/management-system/upload/xueshengxuanke_kechengtupian5.jpg', '教师工号5', '教师姓名5', '', '', '2025-01-15 11:06:15', '选课备注5', '学号5', '学生姓名5', '班级5', '13823888885', '是', '');
+INSERT INTO `xueshengxuanke` VALUES (56, '2025-01-15 11:06:15', '课程章节6', 'http://192.168.197.40:8080/management-system/upload/xueshengxuanke_kechengtupian6.jpg', '教师工号6', '教师姓名6', '', '', '2025-01-15 11:06:15', '选课备注6', '学号6', '学生姓名6', '班级6', '13823888886', '是', '');
+INSERT INTO `xueshengxuanke` VALUES (1618458037322, '2025-01-15 11:40:36', '课程章节1', 'http://192.168.197.40:8080/management-system/upload/kechengxinxi_kechengtupian1.jpg', '教师1', '教师姓名1', 'http://192.168.197.40:8080/management-system/upload/1618457679300.mp4', 'http://192.168.197.40:8080/management-system/upload/1618457667208.docx', '2025-01-15 11:40:33', '11111', '001', '小吴', '一班', '13456545981', '是', '这里查看回复学生的选课');
 
 -- ----------------------------
 -- Table structure for xueshengzuoye

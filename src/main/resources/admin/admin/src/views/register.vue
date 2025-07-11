@@ -414,7 +414,7 @@ export default {
 					
 					::v-deep .el-input__inner {
 						height: 40px;
-						color: rgba(239, 18, 77, 1);
+						color: #333;
 						font-size: 14px;
 						border-width: 1px;
 						border-style: solid;

@@ -45,6 +45,7 @@ public class FileController{
 	/**
 	 * 上传文件
 	 */
+	@IgnoreAuth
 	@RequestMapping("/upload")
 	public R upload(@RequestParam("file") MultipartFile file,String type) throws Exception {
 		if (file.isEmpty()) {

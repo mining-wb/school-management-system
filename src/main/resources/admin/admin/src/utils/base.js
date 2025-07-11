@@ -1,10 +1,10 @@
 const base = {
     get() {
         return {
-            url : "http://192.168.240.40:8080/management-system/",
+            url : "http://192.168.197.40:8080/management-system/",
             name: "management-system",
             // 退出到首页链接
-            indexUrl: 'http://192.168.240.40:8080/management-system/front/index.html'
+            indexUrl: 'http://192.168.197.40:8080/management-system/front/index.html'
         };
     },
     getProjectName(){

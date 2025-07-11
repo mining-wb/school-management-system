@@ -394,8 +394,8 @@ color: rgba(233, 121, 19, 1) !important;
 				},
 				// 跨表
 				onAcrossTap(acrossTable){
-					localStorage.setItem('crossTable',`kechengzuoye`);
-					localStorage.setItem('crossObj', JSON.stringify(this.detail));
+					sessionStorage.setItem('crossTable',`kechengzuoye`);
+					sessionStorage.setItem('crossObj', JSON.stringify(this.detail));
 					jump(`../${acrossTable}/add.html?corss=true`);
 				},
 

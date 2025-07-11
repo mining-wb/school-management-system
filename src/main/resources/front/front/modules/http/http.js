@@ -2,9 +2,9 @@ layui.define(['jquery', 'layer'], function(exports) { //提示：模块也可以
 	"use strict";
 	var jquery = layui.jquery,
 		layer = layui.layer,
-		        baseurl = "http://192.168.240.40:8080/management-system/";
+		        baseurl = "http://192.168.197.40:8080/management-system/";
         	var http = {
-		        domain : "http://192.168.240.40:8080/management-system/",
+		        domain : "http://192.168.197.40:8080/management-system/",
         		baseurl: baseurl,
 		/**
 		 * 获取传递参数值(修改支持中文)
